@@ -1,0 +1,285 @@
+{
+  "totalAddedToProject": 19,
+  "totalProjectSheetsAfterSave": 128,
+  "serverSpriteSheetCap": 128,
+  "pendingNotSavedDueToCap": [
+    "叹气",
+    "忍痛",
+    "不屑",
+    "迷茫",
+    "沉默"
+  ],
+  "allDistinct": true,
+  "onlySingleFrameDrafts": true,
+  "noAnimationOrHoldingFrames": true,
+  "allPreviousSheetsAndLayersUntouched": true,
+  "recoveryExtraCopyVerified": true,
+  "effects": [
+    {
+      "name": "求饶",
+      "sheetIndex": 109,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 28,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "b9300cff460c351646a3ed4e7df7c2197797db20439247090e944965c2b78202"
+    },
+    {
+      "name": "憋哭",
+      "sheetIndex": 110,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 28,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "756685bb69b5d6dd7a33a5ec958b9e8a9943d6915a5c92b9cec47439b2de3b89"
+    },
+    {
+      "name": "撒娇",
+      "sheetIndex": 111,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 22,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "1de9bb49b101be0a4e3c1e4298de7031dc94e6ec614dd24981396b6ff925cd4a"
+    },
+    {
+      "name": "憨笑",
+      "sheetIndex": 112,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 32,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "b692298e3da0f2754e90f915fdefcf4509ee4557646bef43037497727f931bdd"
+    },
+    {
+      "name": "狂喜",
+      "sheetIndex": 113,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 42,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "b3b477ef66144d22892caa1da4a03d0e53a7273da38ea63fa3382f3fb8769b94"
+    },
+    {
+      "name": "滑稽",
+      "sheetIndex": 114,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 32,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "1b2daef0a01b9e0a93718390c3a0df645676df1e64d128ff6df7c755f9f7f5b4"
+    },
+    {
+      "name": "怀疑",
+      "sheetIndex": 115,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 28,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "a348abfd433fb73a0c68a1d3400adf02019aa27ac84166bd1e58b0992882d96f"
+    },
+    {
+      "name": "疑惑",
+      "sheetIndex": 116,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 14,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "349cb83979c60ae530bf4c0faae8eb73bf4c566998a9eb1d29466b7c937f605f"
+    },
+    {
+      "name": "心虚",
+      "sheetIndex": 117,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 20,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "eb2390ac65a1e22d056fa6ead709f74fd14dd2c7295f222e5a71f0971f1e2247"
+    },
+    {
+      "name": "无奈",
+      "sheetIndex": 118,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 19,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "7ff9bdc036f96a18f4ef4a4c10ba475a4ebc85115f784f4e0bddee4a47ff1ccb"
+    },
+    {
+      "name": "打哈欠",
+      "sheetIndex": 119,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 20,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "d7c9393f5fed770388702defbdf17ce56f70e7c45248cf0468bd7cd01f7c11d6"
+    },
+    {
+      "name": "慌张",
+      "sheetIndex": 120,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 34,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "33b45ef2b1387a6f3ce35653dd0256d4004aba3438c67bd56b6176b11ec30931"
+    },
+    {
+      "name": "惊恐",
+      "sheetIndex": 121,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 52,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "887f32018b675e64094350d3d43a7e7e289e310227b27053065663742c3efc7a"
+    },
+    {
+      "name": "崩溃",
+      "sheetIndex": 122,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 28,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "a1627a4c843de04b0e64bd57be2b0bfea1bd97bd53e936f8962858f794ec01de"
+    },
+    {
+      "name": "傲娇",
+      "sheetIndex": 123,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 18,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "0d7a998993fa458166b319d355d4084749b4cee8f7e29ce8ccaeab2cc0e58cb7"
+    },
+    {
+      "name": "装傻",
+      "sheetIndex": 124,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 12,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "698bc601a1eef894926788cc1df85a812ab187cdcfe571035ca0037876c08818"
+    },
+    {
+      "name": "忍笑",
+      "sheetIndex": 125,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 22,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "0993ad9e2dea461e8194d439ee02b118b246e946743c4d5f5e515e88cbe64339"
+    },
+    {
+      "name": "惊呆",
+      "sheetIndex": 126,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 22,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "284a289e63c3374003253364b5f71460c6a93972e1726adffa957c3c15c64cde"
+    },
+    {
+      "name": "阴险",
+      "sheetIndex": 127,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 19,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "e2bf07e679d79913279d6b5c14cbdab2dbd41de3dfa943a5c9d4d543d45bed64"
+    }
+  ]
+}

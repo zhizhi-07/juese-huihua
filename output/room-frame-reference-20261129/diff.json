@@ -1,0 +1,30 @@
+{
+  "modifiedExisting": [
+    {
+      "sheet": "房屋结构 · 8×8完整拼接图集",
+      "index": 2,
+      "width": 80,
+      "height": 96
+    },
+    {
+      "sheet": "踢脚线 · 8×8横竖转角",
+      "index": 4,
+      "width": 64,
+      "height": 64
+    }
+  ],
+  "unchangedExistingWall": true,
+  "addedSheets": [
+    "参考房间 · 8×8逐块拼接库",
+    "参考房间 · 框架与现有墙面"
+  ],
+  "addedLayers": [
+    "逐块拼接库 · 原像素",
+    "现有墙面 · 原像素铺贴",
+    "原图木框 · 含同高踢脚线"
+  ],
+  "addedAssemblyObjects": 219,
+  "wallObjects": 72,
+  "woodObjects": 147,
+  "restorationOnExtraCopyPassed": true
+}

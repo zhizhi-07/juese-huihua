@@ -1,0 +1,24 @@
+{
+  "projectId": "scene-1a780be8-8eaf-458c-a512-e461907c5db0",
+  "fetchedAt": "2026-12-06T07:09:28.085Z",
+  "beforeEtag": "\"d0d96ce274b95100c33f21e7f08a14b3766b26e8b08ffba07f92fe9f9a1a07fa\"",
+  "beforeSha256": "d0d96ce274b95100c33f21e7f08a14b3766b26e8b08ffba07f92fe9f9a1a07fa",
+  "beforeSheetCount": 104,
+  "beforeLayerCount": 212,
+  "savedAt": "2026-12-06T07:09:29.993Z",
+  "afterEtag": "\"063ab6d3a457845afd7ec3cea6e72d8fe0312e1557b870fed9207b376a60fc5f\"",
+  "afterSha256": "063ab6d3a457845afd7ec3cea6e72d8fe0312e1557b870fed9207b376a60fc5f",
+  "afterSheetCount": 103,
+  "afterLayerCount": 210,
+  "updatedSheets": [
+    "拉屎",
+    "烦躁",
+    "吓到",
+    "微醺",
+    "放屁",
+    "热死"
+  ],
+  "deletedSheets": [
+    "飞吻"
+  ]
+}

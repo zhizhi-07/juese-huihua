@@ -1,0 +1,1 @@
+PASS: real Edge UI, scene-only, expansion pixel/alpha preservation, all frames and hidden HD layers, crop warning/cancel, undo/redo, duration/other material unchanged, mocked ETag save/reload; no real project writes

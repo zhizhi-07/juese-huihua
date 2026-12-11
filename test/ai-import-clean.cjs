@@ -1,0 +1,4 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');global.window=global;global.document={addEventListener(){}};global.ImageData=class{constructor(w,h){this.width=w;this.height=h;this.data=new Uint8ClampedArray(w*h*4)}};vm.runInThisContext(fs.readFileSync('js/pixel-import.js','utf8'));
+const img=new ImageData(4,1);img.data.set([200,200,200,255,203,201,200,255,40,40,55,255,0,0,0,0]);const a=PE.cleanAIImage(img,4,1);assert.deepEqual([...a.data.slice(0,4)],[...a.data.slice(4,8)]);assert.equal(a.data[8],40);assert.equal(a.data[15],0);const b=PE.cleanAIImage(img,2,1);assert.equal(b.width,2);assert.equal(b.data[0],200);assert.equal(b.data[4],40);
+const major=new ImageData(3,1);major.data.set([220,0,0,255,220,0,0,255,0,0,200,255]);assert.equal(PE.cleanAIImage(major,1,1).data[0],220);console.log('PASS: near colors merged, dark outline retained, transparency retained, area majority and output size');
+

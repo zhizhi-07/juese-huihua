@@ -1,0 +1,1 @@
+PASS: 80x96 = 10x12 cells of 8x8, no margins or separation, 116 nonempty cells; 256 matching-connection edge tests; alpha only 0/255.

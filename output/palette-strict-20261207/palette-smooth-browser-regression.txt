@@ -1,0 +1,8 @@
+PASS: actual user JPG upload; original preview byte-exact; strict structure preview equals algorithm and all RGB belong to96, alpha and dimensions retained; strict96 membership; explicit8 colors; placed layer pixel-exact; no page errors or live API writes. {
+  allValid: true,
+  exact: true,
+  colors: 73,
+  width: 220,
+  height: 220,
+  alpha: true
+}

@@ -1,0 +1,143 @@
+{
+  "frames": 21,
+  "canvas": [
+    16,
+    16
+  ],
+  "durationUnchanged": true,
+  "allSheetMetadataUnchanged": true,
+  "onlyTargetFramePixelsChanged": true,
+  "dotPixelsPositionsAndColorsUnchanged": true,
+  "templateSource": "reference first tile",
+  "transitionSilhouettesPreserved": true,
+  "editorCompositeAndExportExact": true,
+  "recoveryExtraCopyVerified": true,
+  "stats": [
+    {
+      "frame": 0,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 1,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 2,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 3,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 4,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 5,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 6,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 7,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 8,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 9,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 10,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 11,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 12,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 13,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 14,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 15,
+      "duration": 120,
+      "dotPixels": 12,
+      "mode": "exact-reference-border"
+    },
+    {
+      "frame": 16,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 17,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 18,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 19,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    },
+    {
+      "frame": 20,
+      "duration": 120,
+      "dotPixels": 0,
+      "mode": "existing-transition-shape-new-colors"
+    }
+  ]
+}

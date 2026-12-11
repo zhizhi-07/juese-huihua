@@ -27,9 +27,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       const c=document.createElement('canvas');c.width=w;c.height=h;
       const blank=c.toDataURL();
       data={version:'1.0',name:name.trim(),bgColor:'#b8c8c3',palette:app.project.palette,
-        currentSheetIndex:0,currentActionIndex:0,currentFrameIndex:0,currentLayerIndex:1,
+        currentSheetIndex:0,currentActionIndex:0,currentFrameIndex:0,currentLayerIndex:-1,
         spriteSheets:[{name:'场景画布',frameWidth:w,frameHeight:h,columns:1,rows:1,imageDataURL:blank,actions:[{name:'场景',direction:'none',frames:[{sheetIndex:0,sourceX:0,sourceY:0,width:w,height:h}]}]}],
-        layers:['地面','家具与设施','装饰'].map(name=>({name,sheetIndex:0,visible:true,locked:false,opacity:1,frameData:{'0_0_0':{width:w,height:h,dataURL:blank}}}))};
+        layers:[]};
     }else{
       if(character){
         const status=await fetch(p.base+'/api/status',{headers:p.headers,cache:'no-store'});

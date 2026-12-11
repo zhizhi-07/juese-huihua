@@ -1,0 +1,175 @@
+{
+  "etag": "\"4e24b51dbe37f7d606d9410bcdc66a677b703fa5c2c867526074e67634cc70c5\"",
+  "sha256": "4e24b51dbe37f7d606d9410bcdc66a677b703fa5c2c867526074e67634cc70c5",
+  "fetchedAt": "2026-12-06T04:02:57.637Z",
+  "additions": [
+    {
+      "name": "拉屎",
+      "si": 31,
+      "li": 67,
+      "ei": 68,
+      "nonZeroPixels": 46
+    },
+    {
+      "name": "憋不住",
+      "si": 32,
+      "li": 69,
+      "ei": 70,
+      "nonZeroPixels": 25
+    },
+    {
+      "name": "放屁",
+      "si": 33,
+      "li": 71,
+      "ei": 72,
+      "nonZeroPixels": 38
+    },
+    {
+      "name": "吐了",
+      "si": 34,
+      "li": 73,
+      "ei": 74,
+      "nonZeroPixels": 31
+    },
+    {
+      "name": "睡觉",
+      "si": 35,
+      "li": 75,
+      "ei": 76,
+      "nonZeroPixels": 22
+    },
+    {
+      "name": "流口水",
+      "si": 36,
+      "li": 77,
+      "ei": 78,
+      "nonZeroPixels": 19
+    },
+    {
+      "name": "好累",
+      "si": 37,
+      "li": 79,
+      "ei": 80,
+      "nonZeroPixels": 18
+    },
+    {
+      "name": "委屈",
+      "si": 38,
+      "li": 81,
+      "ei": 82,
+      "nonZeroPixels": 20
+    },
+    {
+      "name": "大哭",
+      "si": 39,
+      "li": 83,
+      "ei": 84,
+      "nonZeroPixels": 44
+    },
+    {
+      "name": "烦躁",
+      "si": 40,
+      "li": 85,
+      "ei": 86,
+      "nonZeroPixels": 20
+    },
+    {
+      "name": "晕了",
+      "si": 41,
+      "li": 87,
+      "ei": 88,
+      "nonZeroPixels": 20
+    },
+    {
+      "name": "吓到",
+      "si": 42,
+      "li": 89,
+      "ei": 90,
+      "nonZeroPixels": 30
+    },
+    {
+      "name": "嫌弃",
+      "si": 43,
+      "li": 91,
+      "ei": 92,
+      "nonZeroPixels": 16
+    },
+    {
+      "name": "鬼脸",
+      "si": 44,
+      "li": 93,
+      "ei": 94,
+      "nonZeroPixels": 16
+    },
+    {
+      "name": "微醺",
+      "si": 45,
+      "li": 95,
+      "ei": 96,
+      "nonZeroPixels": 22
+    },
+    {
+      "name": "发抖",
+      "si": 46,
+      "li": 97,
+      "ei": 98,
+      "nonZeroPixels": 21
+    },
+    {
+      "name": "闭嘴",
+      "si": 47,
+      "li": 99,
+      "ei": 100,
+      "nonZeroPixels": 16
+    },
+    {
+      "name": "石化",
+      "si": 48,
+      "li": 101,
+      "ei": 102,
+      "nonZeroPixels": 34
+    },
+    {
+      "name": "？",
+      "si": 49,
+      "li": 103,
+      "ei": 104,
+      "nonZeroPixels": 18
+    },
+    {
+      "name": "！？",
+      "si": 50,
+      "li": 105,
+      "ei": 106,
+      "nonZeroPixels": 26
+    },
+    {
+      "name": "爱心",
+      "si": 51,
+      "li": 107,
+      "ei": 108,
+      "nonZeroPixels": 32
+    },
+    {
+      "name": "点赞",
+      "si": 52,
+      "li": 109,
+      "ei": 110,
+      "nonZeroPixels": 48
+    },
+    {
+      "name": "发财",
+      "si": 53,
+      "li": 111,
+      "ei": 112,
+      "nonZeroPixels": 52
+    },
+    {
+      "name": "火大",
+      "si": 54,
+      "li": 113,
+      "ei": 114,
+      "nonZeroPixels": 48
+    }
+  ]
+}

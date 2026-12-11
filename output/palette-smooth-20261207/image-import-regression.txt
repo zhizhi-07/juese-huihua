@@ -1,0 +1,2 @@
+PASS: Otterisk 96 membership, exact colors, alpha, transparency, conversion and keep-source bypass
+PASS: exact crop and transparency; distinct resizing modes; bounds; non-destructive placement; drag/nudge; undo/redo; locked-region rejection; saved PNG pixels.

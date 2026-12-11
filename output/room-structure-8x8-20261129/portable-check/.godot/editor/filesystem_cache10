@@ -1,0 +1,7 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1795917131
+check.gd::GDScript::232624672389377195::1795917131::0::1::::<>SceneTree<><>0<>0<><>::
+::res://Pack/::1795917131
+RoomStructureDemo.tscn::PackedScene::-1::1795917131::0::1::::<><><>0<>0<><>::res://Pack/Structure_8x8.png
+Structure_8x8.png::CompressedTexture2D::6977288804505144941::1795916872::1795917136::1::::<><><>0<>0<>f6d38c9b7a3ead16ecaa012dd3d8c833<>res://.godot/imported/Structure_8x8.png-8af790faca4ae847a67417024f75a577.ctex::
+Structure_8x8.tres::TileSet::-1::1795917131::0::1::::<><><>0<>0<><>::res://Pack/Structure_8x8.png

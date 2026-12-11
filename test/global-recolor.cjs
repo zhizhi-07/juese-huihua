@@ -1,0 +1,33 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+global.window = global;
+global.document = { addEventListener() {} };
+global.ImageData = class {
+  constructor(data, width, height) { this.data = data; this.width = width; this.height = height; }
+};
+for (const file of ['core', 'history', 'global-recolor']) vm.runInThisContext(fs.readFileSync(`js/${file}.js`, 'utf8'));
+const red = { r: 255, g: 0, b: 0 }, blue = { r: 0, g: 0, b: 255 };
+const image = () => new ImageData(new Uint8ClampedArray([255,0,0,128,255,0,0,0,254,0,0,255]),3,1);
+const layer = opts => Object.assign({ frameData: new Map([['0_0_0', image()], ['1_0_0', image()]]) }, opts);
+const layers = [layer({visible:false}), layer({locked:true}), layer({inheritedBase:true}), layer({isGroup:true,locked:true}), layer({parent:3}), layer({})];
+const hd = layers[5].frameData.get('0_0_0'); hd.placement={x:0,y:0,w:3,h:1};
+const frame = { locked:false, lockedRegions:[], isPixelLocked:()=>false };
+const project = { layers, spriteSheets:[{actions:[{frames:[frame]}]},{actions:[{frames:[frame]}]}] };
+const app = { project, history:new PE.HistoryManager() };
+const before = layers.map(l=>Array.from(l.frameData,([k,v])=>[k,Array.from(v.data),v.placement]));
+assert.equal(PE.GlobalRecolor.replace(app,red,blue),4);
+assert.deepEqual(Array.from(layers[0].frameData.get('0_0_0').data),[0,0,255,128,255,0,0,0,254,0,0,255]);
+assert.deepEqual(layers[5].frameData.get('0_0_0').placement,hd.placement);
+assert.equal(app.history.undoStack.length,1);
+app.history.undo(project);
+assert.deepEqual(layers.map(l=>Array.from(l.frameData,([k,v])=>[k,Array.from(v.data),v.placement])),before);
+app.history.redo(project);
+assert.equal(layers[0].frameData.get('1_0_0').data[2],255);
+assert.equal(PE.GlobalRecolor.replace(app,blue,blue),0);
+assert.equal(app.history.undoStack.length,1);
+app.history.undo(project);
+frame.lockedRegions=[{x:0,y:0,w:1,h:1}]; frame.isPixelLocked=x=>x===0;
+assert.equal(PE.GlobalRecolor.replace(app,red,blue),0);
+assert.throws(()=>PE.GlobalRecolor.replace(app,{r:NaN,g:0,b:0},blue),/颜色无效/);
+console.log('PASS: all frames/sheets, hidden layers, HD placement/alpha, exact match, protected layers/groups/regions, atomic undo/redo, no-op, validation');

@@ -1,0 +1,125 @@
+{
+  "modifiedExistingFields": [],
+  "appendedSheets": [
+    {
+      "name": "横向支架 · 原画复原",
+      "versions": [
+        {
+          "name": "原图双梁 · 43px",
+          "sheetIndex": 2,
+          "sourceX": 0,
+          "sourceY": 0,
+          "width": 43,
+          "height": 15,
+          "duration": 0
+        },
+        {
+          "name": "长双梁 · 48px无缝",
+          "sheetIndex": 2,
+          "sourceX": 0,
+          "sourceY": 15,
+          "width": 48,
+          "height": 15,
+          "duration": 0
+        },
+        {
+          "name": "中双梁 · 32px无缝",
+          "sheetIndex": 2,
+          "sourceX": 0,
+          "sourceY": 30,
+          "width": 32,
+          "height": 15,
+          "duration": 0
+        },
+        {
+          "name": "短双梁 · 16px无缝",
+          "sheetIndex": 2,
+          "sourceX": 0,
+          "sourceY": 45,
+          "width": 16,
+          "height": 15,
+          "duration": 0
+        },
+        {
+          "name": "粗主梁 · 16px拼接",
+          "sheetIndex": 2,
+          "sourceX": 0,
+          "sourceY": 60,
+          "width": 16,
+          "height": 8,
+          "duration": 0
+        },
+        {
+          "name": "细横梁 · 16px拼接",
+          "sheetIndex": 2,
+          "sourceX": 0,
+          "sourceY": 68,
+          "width": 16,
+          "height": 5,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "竖向支架 · 原画复原",
+      "versions": [
+        {
+          "name": "原图转角柱 · 88px含底脚",
+          "sheetIndex": 3,
+          "sourceX": 0,
+          "sourceY": 0,
+          "width": 10,
+          "height": 88,
+          "duration": 0
+        },
+        {
+          "name": "长立柱 · 48px无缝",
+          "sheetIndex": 3,
+          "sourceX": 0,
+          "sourceY": 88,
+          "width": 6,
+          "height": 48,
+          "duration": 0
+        },
+        {
+          "name": "中立柱 · 32px无缝",
+          "sheetIndex": 3,
+          "sourceX": 0,
+          "sourceY": 136,
+          "width": 6,
+          "height": 32,
+          "duration": 0
+        },
+        {
+          "name": "短立柱 · 16px无缝",
+          "sheetIndex": 3,
+          "sourceX": 0,
+          "sourceY": 168,
+          "width": 6,
+          "height": 16,
+          "duration": 0
+        },
+        {
+          "name": "亮面顶柱 · 16px拼接",
+          "sheetIndex": 3,
+          "sourceX": 0,
+          "sourceY": 184,
+          "width": 6,
+          "height": 16,
+          "duration": 0
+        }
+      ]
+    }
+  ],
+  "appendedLayers": [
+    {
+      "name": "横梁",
+      "sheetIndex": 2
+    },
+    {
+      "name": "立柱",
+      "sheetIndex": 3
+    }
+  ],
+  "restoreExtraCopyVerified": true
+}

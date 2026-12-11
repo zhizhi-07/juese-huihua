@@ -1,0 +1,345 @@
+{
+  "tileSize": 8,
+  "width": 80,
+  "height": 96,
+  "columns": 10,
+  "rows": 12,
+  "masks": [
+    {
+      "kind": "main",
+      "mask": 0,
+      "atlasX": 0,
+      "atlasY": 0,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 1,
+      "atlasX": 2,
+      "atlasY": 0,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 2,
+      "atlasX": 4,
+      "atlasY": 0,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 3,
+      "atlasX": 6,
+      "atlasY": 0,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 4,
+      "atlasX": 0,
+      "atlasY": 2,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 5,
+      "atlasX": 2,
+      "atlasY": 2,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 6,
+      "atlasX": 4,
+      "atlasY": 2,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 7,
+      "atlasX": 6,
+      "atlasY": 2,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 8,
+      "atlasX": 0,
+      "atlasY": 4,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 9,
+      "atlasX": 2,
+      "atlasY": 4,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 10,
+      "atlasX": 4,
+      "atlasY": 4,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 11,
+      "atlasX": 6,
+      "atlasY": 4,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 12,
+      "atlasX": 0,
+      "atlasY": 6,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 13,
+      "atlasX": 2,
+      "atlasY": 6,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 14,
+      "atlasX": 4,
+      "atlasY": 6,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "main",
+      "mask": 15,
+      "atlasX": 6,
+      "atlasY": 6,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "helper",
+      "name": "主梁/细梁单格",
+      "atlasX": 8,
+      "atlasY": 0,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "helper",
+      "name": "亮柱/暗柱单格",
+      "atlasX": 8,
+      "atlasY": 2,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "helper",
+      "name": "亮柱脚/暗柱脚",
+      "atlasX": 8,
+      "atlasY": 4,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "helper",
+      "name": "双层横梁",
+      "atlasX": 8,
+      "atlasY": 6,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "shadow",
+      "mask": 3,
+      "atlasX": 4,
+      "atlasY": 8,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "shadow",
+      "mask": 6,
+      "atlasX": 6,
+      "atlasY": 8,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "shadow",
+      "mask": 12,
+      "atlasX": 4,
+      "atlasY": 10,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "shadow",
+      "mask": 9,
+      "atlasX": 6,
+      "atlasY": 10,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "skirting",
+      "mask": 0,
+      "atlasX": 0,
+      "atlasY": 8,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 1,
+      "atlasX": 1,
+      "atlasY": 8,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 2,
+      "atlasX": 2,
+      "atlasY": 8,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 3,
+      "atlasX": 3,
+      "atlasY": 8,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 4,
+      "atlasX": 0,
+      "atlasY": 9,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 5,
+      "atlasX": 1,
+      "atlasY": 9,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 6,
+      "atlasX": 2,
+      "atlasY": 9,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 7,
+      "atlasX": 3,
+      "atlasY": 9,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 8,
+      "atlasX": 0,
+      "atlasY": 10,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 9,
+      "atlasX": 1,
+      "atlasY": 10,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 10,
+      "atlasX": 2,
+      "atlasY": 10,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 11,
+      "atlasX": 3,
+      "atlasY": 10,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 12,
+      "atlasX": 0,
+      "atlasY": 11,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 13,
+      "atlasX": 1,
+      "atlasY": 11,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 14,
+      "atlasX": 2,
+      "atlasY": 11,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "skirting",
+      "mask": 15,
+      "atlasX": 3,
+      "atlasY": 11,
+      "widthCells": 1,
+      "heightCells": 1
+    },
+    {
+      "kind": "helper",
+      "name": "踢脚线横竖延长段",
+      "atlasX": 8,
+      "atlasY": 8,
+      "widthCells": 2,
+      "heightCells": 2
+    },
+    {
+      "kind": "helper",
+      "name": "原画左右错层端头及下横梁收口",
+      "atlasX": 8,
+      "atlasY": 10,
+      "widthCells": 2,
+      "heightCells": 2
+    }
+  ]
+}

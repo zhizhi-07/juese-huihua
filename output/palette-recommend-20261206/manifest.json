@@ -1,0 +1,30 @@
+{
+  "index": {
+    "before": "33bfff5b1287bb5783eb1c5b4ab43af87f48d4c5d69dce3c3d608f5e2917880c",
+    "after": "dcccb4a47b8702312805972eb5b6123f64084b5c55fd3484497f0e60b61cb669"
+  },
+  "added": [
+    {
+      "file": "js/palette-recommend.js",
+      "sha256": "2d962a5df8ff8ecc7d62b4b653b86c1472642df1d3ae96c9045078c6941bb51b"
+    },
+    {
+      "file": "css/palette-recommend.css",
+      "sha256": "c1cb4beeb37226641c6ad5bc23705df520949b2d58cf6513e03a76a18175b5fc"
+    }
+  ],
+  "unchanged": [
+    {
+      "file": "js/pixel-import.js",
+      "sha256": "46b0af062d3a6c6f72ad245101bc44c82e5aaa65471ebade7d424e09895e8f3a"
+    },
+    {
+      "file": "js/layer-color-adjust.js",
+      "sha256": "a800a4a8d649d00d685207c460275f3175c60580605a60f7d1bb43f88cfff6b8"
+    },
+    {
+      "file": "js/tools.js",
+      "sha256": "33ac0b3ceb06671f2ad3782a24457470b6d6a43a535043716ef6156cd879c9fb"
+    }
+  ]
+}

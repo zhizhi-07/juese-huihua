@@ -1,0 +1,14 @@
+{
+  "jobId": "20261202-barber-02-int",
+  "theme": "理发店",
+  "stage": "interior-scene",
+  "background": "scene",
+  "referenceImages": [
+    "assets/scene-workflow-refs/int-01-kitchen.png",
+    "assets/scene-workflow-refs/int-02-bookstore.png",
+    "assets/scene-workflow-refs/int-03-flowershop.png"
+  ],
+  "prompt": "Generate a cozy top-down 3/4 pixel art barbershop (理发店) interior room strictly matching the exact art style, chunky pixel density, wooden plank floor, cream wallpaper back wall, wooden wall framing, muted Otterisk color palette, dark #2f3b3d outlines, and EXACT compact 16x16 character-to-furniture scale of the 3 reference interiors. CRITICAL SCALE RULE: Every piece of furniture must be compact and proportional to a 16x16 pixel character (same compact scale as the chairs, counter, shelves, and potted plants in int-02-bookstore.png and int-03-flowershop.png — do NOT make oversized giant furniture). Place well-spaced, non-overlapping barbershop furniture inside the room with a bottom doorway entrance: 1) Two compact wall-mounted barber mirrors with small vanity ledges along the back wall; 2) Two compact swivel barber chairs below the mirrors; 3) One small shampoo washbasin/sink station; 4) One compact reception counter with a tiny cash register; 5) One small towel & hair-care bottle shelf; 6) One cozy 2-seat waiting bench and a tiny side table; 7) One small potted plant, a tiny trash bin, and a dusty-red/striped welcome mat at the bottom doorway. NO characters/people, NO text labels, NO watermark, crisp unblurred square pixels.",
+  "outputPath": "bridge/image-jobs/outbox/20261202-barber-02-int.png",
+  "donePath": "bridge/image-jobs/outbox/20261202-barber-02-int.done.json"
+}

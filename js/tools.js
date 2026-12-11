@@ -17,6 +17,7 @@ window.PE = window.PE || {};
       this.primaryColor = { r: 0, g: 0, b: 0, a: 255 };
       this.brushSize = 1;
       this.pixelPerfect = true; // 去双拐角：斜线不再留 L 形双像素
+      this.fillEraser = false; // 填充工具使用透明色（橡皮填充）
       this.isDrawing = false;
       this.selection = null; // {x, y, w, h} or null
       this.selectionData = null; // ImageData of copied selection
@@ -37,6 +38,7 @@ window.PE = window.PE || {};
       this._rectStroke = null;
       this._shape = null; // 直线 / 矩形 / 椭圆的拖拽预览状态
       this._perfect = null; // 像素完美笔画的当前笔迹
+      this._fillColor = null; // 滑动连续填充期间锁定的填充色
       this._suspendClip = false; // 粘贴等内部操作临时脱离选区裁剪
     }
 
@@ -90,6 +92,7 @@ window.PE = window.PE || {};
       if (this._transform) this.clearSelection();
       if (this._shape) this.cancelShape();
       this._perfect = null;
+      this._fillColor = null;
       this.currentTool = name;
       if (name !== 'select' && name !== 'move' && this.selection) {
         // Keep selection active or allow tools to edit within/without as needed
@@ -234,8 +237,16 @@ window.PE = window.PE || {};
         }
 
         case 'fill': {
-          if (layer.locked || PE.isProtectedHandLayer(layer) || !layer.visible || frame.locked) return;
-          const color = (button === 2) ? { r: 0, g: 0, b: 0, a: 0 } : this.primaryColor;
+          if (layer.locked || PE.isProtectedHandLayer(layer) || layer.isGroup || !layer.visible || frame.locked) return;
+          const erase = button === 2 || this.fillEraser;
+          const color = erase ? { r: 0, g: 0, b: 0, a: 0 } : { ...this.primaryColor };
+          this.isDrawing = true;
+          this.lastX = px;
+          this.lastY = py;
+          this._fillColor = color;
+          if (this.historyManager) {
+            this.historyManager.beginBatch(erase ? '橡皮填充' : '油漆桶填充');
+          }
           this.fillArea(layerIdx, frameKey, px, py, color.r, color.g, color.b, color.a);
           if (this.canvasManager) this.canvasManager.render();
           break;
@@ -343,6 +354,16 @@ window.PE = window.PE || {};
             this.lastY = py;
             if (this.canvasManager) this.canvasManager.render();
           }
+        } else if (this.currentTool === 'fill' && this._fillColor) {
+          if (this.lastX !== px || this.lastY !== py) {
+            const c = this._fillColor;
+            for (const pt of this._bresenhamLine(this.lastX, this.lastY, px, py)) {
+              this.fillArea(layerIdx, frameKey, pt.x, pt.y, c.r, c.g, c.b, c.a);
+            }
+            this.lastX = px;
+            this.lastY = py;
+            if (this.canvasManager) this.canvasManager.render();
+          }
         } else if (this.currentTool === 'select' && this._isSelecting) {
           const image=this.project.getCurrentLayer()?.getFrameData(frameKey),r=image?.placement;
           if(r){const point=this._imagePoint(px,py,image);this.setSelection(Math.min(point.x,this._selectStartX),Math.min(point.y,this._selectStartY),Math.abs(point.x-this._selectStartX)+r.w/image.width,Math.abs(point.y-this._selectStartY)+r.h/image.height);return;}
@@ -397,8 +418,9 @@ window.PE = window.PE || {};
         this.lastX = -1;
         this.lastY = -1;
         this._perfect = null;
+        this._fillColor = null;
 
-        if (this.currentTool === 'pencil' || this.currentTool === 'eraser') {
+        if (this.currentTool === 'pencil' || this.currentTool === 'eraser' || this.currentTool === 'fill') {
           if (this.historyManager) {
             this.historyManager.commitBatch();
           }
@@ -643,7 +665,7 @@ window.PE = window.PE || {};
         if(point.x<0||point.y<0||point.x>=session.original.width||point.y>=session.original.height)return;
         const tools=new ToolManager();tools.init(session.project,null,session.history);tools.setTool(this.currentTool);tools.setColor(this.primaryColor);tools.setBrushSize(this.brushSize);
         // 子工具必须继承画笔开关，否则高清图片图层会一直按默认值（像素完美开启）作画。
-        tools.pixelPerfect=this.pixelPerfect;tools.symmetry=this.symmetry;tools.freeImagePlacement=this.freeImagePlacement;
+        tools.pixelPerfect=this.pixelPerfect;tools.fillEraser=this.fillEraser;tools.symmetry=this.symmetry;tools.freeImagePlacement=this.freeImagePlacement;
         // 高清图层在源像素坐标上作画：把帧坐标的镜像中线换算成源图坐标，边画边镜像才对得上。
         const mirrorState=this.project.getCurrentLayer?.()?.mirror;
         if(mirrorState?.enabled){

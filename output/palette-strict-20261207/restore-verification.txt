@@ -1,0 +1,2 @@
+PASS: original file SHA256 restored on D:\CodexTemp\palette-strict-20261207\restore-verification; WARNING: this pre-fix backup includes the rejected unlimited-color mode.
+Exit: 0

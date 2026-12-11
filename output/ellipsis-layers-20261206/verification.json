@@ -1,0 +1,34 @@
+{
+  "layers": [
+    "气泡",
+    "表情"
+  ],
+  "frames": 21,
+  "expressionPixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "compositeExactAllFrames": true,
+  "metadataUnchanged": true,
+  "recoveryExtraCopyVerified": true,
+  "readbackExact": true
+}

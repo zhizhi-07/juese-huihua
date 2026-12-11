@@ -1,0 +1,167 @@
+diff --git a/output/palette-detail-fix-20261206/before/pixel-import.js b/js/pixel-import.js
+index f2b14eb..c6b808c 100644
+--- a/output/palette-detail-fix-20261206/before/pixel-import.js
++++ b/js/pixel-import.js
+@@ -12,54 +12,26 @@ PE._rgbToOklab=function(r,g,b){
+ };
+ PE._otterisk96Lab=PE.otterisk96.map(rgb=>{const lab=PE._rgbToOklab(rgb[0],rgb[1],rgb[2]);return {rgb,lab,c:Math.hypot(lab[1],lab[2]),key:(rgb[0]<<16)|(rgb[1]<<8)|rgb[2]};});
+ PE.adaptOtterisk96=function(image){
+-  const d=image.data,labList=PE._otterisk96Lab,exactMap=new Map(labList.map(p=>[p.key,p.rgb]));
+-  // 1. Collect histogram of non-exact colors
+-  const hist=new Map();
++  const d=image.data,labList=PE._otterisk96Lab;
++  const mapped=new Map(labList.map(p=>[p.key,p.rgb]));
++  // Map each source color independently; frequency must not erase small details.
+   for(let i=0;i<d.length;i+=4){
+     if(!d[i+3])continue;
+     const key=(d[i]<<16)|(d[i+1]<<8)|d[i+2];
+-    if(exactMap.has(key))continue;
+-    const rec=hist.get(key);
+-    if(rec)rec.count++;
+-    else{const lab=PE._rgbToOklab(d[i],d[i+1],d[i+2]);hist.set(key,{key,lab,c:Math.hypot(lab[1],lab[2]),count:1});}
+-  }
+-  // 2. Greedy OKLAB clustering: keep neutral grays strictly separate from chromatic colors
+-  // so neutral gray details (e.g. can tops) never get pulled into a nearby blue/colored cluster.
+-  const sorted=[...hist.values()].sort((a,b)=>b.count-a.count);
+-  const clusters=[],maxD2=0.052*0.052;
+-  for(const item of sorted){
+-    const isNeutral=item.c<0.024;
+-    let bestC=null,bestD2=maxD2;
+-    for(const c of clusters){
+-      if(c.isNeutral!==isNeutral)continue;
+-      const dL=item.lab[0]-c.lab[0],da=item.lab[1]-c.lab[1],db=item.lab[2]-c.lab[2];
+-      const dist2=1.4*dL*dL+3.2*(da*da+db*db);
+-      if(dist2<=bestD2){bestD2=dist2;bestC=c;}
+-    }
+-    if(bestC){
+-      const w0=bestC.count,w1=item.count,wt=w0+w1;
+-      for(let k=0;k<3;k++)bestC.lab[k]=(bestC.lab[k]*w0+item.lab[k]*w1)/wt;
+-      bestC.count=wt;bestC.keys.push(item.key);
+-    }else clusters.push({lab:item.lab.slice(),isNeutral,count:item.count,keys:[item.key]});
+-  }
+-  // 3. Map each cluster center once in OKLAB with hue & neutral-gray protection
+-  const mapped=new Map(exactMap);
+-  for(const c of clusters){
+-    const cSrc=Math.hypot(c.lab[1],c.lab[2]);
+-    let best=Infinity,chosen=labList[0].rgb;
+-    for(const p of labList){
+-      const dL=p.lab[0]-c.lab[0],da=p.lab[1]-c.lab[1],db=p.lab[2]-c.lab[2];
+-      let dist=dL*dL+2.2*(da*da+db*db);
+-      if(cSrc>0.042&&p.c<0.016)dist+=0.012;
+-      if(c.isNeutral&&p.c>0.025)dist+=0.015;
+-      if(dist<best){best=dist;chosen=p.rgb;}
++    let chosen=mapped.get(key);
++    if(!chosen){
++      const lab=PE._rgbToOklab(d[i],d[i+1],d[i+2]),cSrc=Math.hypot(lab[1],lab[2]);
++      let best=Infinity;
++      for(const p of labList){
++        const dL=p.lab[0]-lab[0],da=p.lab[1]-lab[1],db=p.lab[2]-lab[2];
++        let dist=dL*dL+2.2*(da*da+db*db);
++        if(cSrc>0.042&&p.c<0.016)dist+=0.012;
++        if(cSrc<0.024&&p.c>0.025)dist+=0.015;
++        if(dist<best){best=dist;chosen=p.rgb;}
++      }
++      mapped.set(key,chosen);
+     }
+-    for(const key of c.keys)mapped.set(key,chosen);
+-  }
+-  for(let i=0;i<d.length;i+=4){
+-    if(!d[i+3])continue;
+-    const col=mapped.get((d[i]<<16)|(d[i+1]<<8)|d[i+2]);
+-    if(col)d.set(col,i);
++    d.set(chosen,i);
+   }
+   return image;
+ };
+@@ -105,67 +77,10 @@ PE.pruneRareColors=function(image,maxColors=0){
+   }
+   return image;
+ };
+-// Otterisk 96 Cozy Storybook mode: lifts muted midtones into pastel ramps, preserves warm cream highlights, unifies dark outlines to #2f3b3d, and prunes rare anti-alias fringe colors.
++// Keep the legacy mode ID, but never lift, merge or force dark colors by default.
+ PE.adaptOtterisk96Cozy=function(image,maxColors=0){
+-  const w=image.width||0,h=image.height||0,d=image.data,labList=PE._otterisk96Lab,outlineRGB=[0x2f,0x3b,0x3d];
+-  const isEdge=(x,y)=>!w||!h?false:x===0||y===0||x===w-1||y===h-1||d[((y-1)*w+x)*4+3]<128||d[((y+1)*w+x)*4+3]<128||d[(y*w+x-1)*4+3]<128||d[(y*w+x+1)*4+3]<128;
+-  const outlineMask=new Uint8Array(d.length/4),hist=new Map();
+-  for(let i=0,px=0;i<d.length;i+=4,px++){
+-    if(!d[i+3])continue;
+-    const lab=PE._rgbToOklab(d[i],d[i+1],d[i+2]),c=Math.hypot(lab[1],lab[2]);
+-    const x=w?px%w:0,y=w?Math.floor(px/w):0;
+-    // Lock all dark outlines (interior very dark OR dark outer-contour pixels) cleanly to #2f3b3d
+-    if(lab[0]<0.39||(isEdge(x,y)&&lab[0]<0.56)){outlineMask[px]=1;continue;}
+-    const key=(d[i]<<16)|(d[i+1]<<8)|d[i+2],rec=hist.get(key);
+-    if(rec)rec.count++;
+-    else{
+-      // Midtone-only gentle lift so warm cream highlights (>0.80) stay warm instead of bleaching to cold white
+-      const midWeight=Math.max(0,1-Math.abs(lab[0]-0.58)/0.28);
+-      const L=Math.min(0.96,lab[0]+0.055*midWeight),boost=c>=0.024?1.08:1.0;
+-      const lifted=[L,lab[1]*boost,lab[2]*boost];
+-      hist.set(key,{key,lab:lifted,origC:c,count:1});
+-    }
+-  }
+-  const sorted=[...hist.values()].sort((a,b)=>b.count-a.count);
+-  const clusters=[],maxD2=0.068*0.068;
+-  for(const item of sorted){
+-    const isNeutral=item.origC<0.026;
+-    let bestC=null,bestD2=maxD2;
+-    for(const c of clusters){
+-      if(c.isNeutral!==isNeutral)continue;
+-      // Never merge opposite/orthogonal hue families (e.g. green stripes into blue-gray shelves)
+-      if(!isNeutral&&(item.lab[1]*c.lab[1]+item.lab[2]*c.lab[2])<0.0004)continue;
+-      const dL=item.lab[0]-c.lab[0],da=item.lab[1]-c.lab[1],db=item.lab[2]-c.lab[2];
+-      const dist2=1.6*dL*dL+2.6*(da*da+db*db);
+-      if(dist2<=bestD2){bestD2=dist2;bestC=c;}
+-    }
+-    if(bestC){
+-      const w0=bestC.count,w1=item.count,wt=w0+w1;
+-      for(let k=0;k<3;k++)bestC.lab[k]=(bestC.lab[k]*w0+item.lab[k]*w1)/wt;
+-      bestC.count=wt;bestC.keys.push(item.key);
+-    }else clusters.push({lab:item.lab.slice(),isNeutral,count:item.count,keys:[item.key]});
+-  }
+-  const mapped=new Map();
+-  for(const c of clusters){
+-    const cSrc=Math.hypot(c.lab[1],c.lab[2]);
+-    let best=Infinity,chosen=labList[0].rgb;
+-    for(const p of labList){
+-      if(p.key===0x2f3b3d)continue;
+-      const dL=p.lab[0]-c.lab[0],da=p.lab[1]-c.lab[1],db=p.lab[2]-c.lab[2];
+-      let dist=dL*dL+2.2*(da*da+db*db);
+-      if(cSrc>0.042&&p.c<0.016)dist+=0.014;
+-      if(c.isNeutral&&p.c>0.025)dist+=0.018;
+-      if(dist<best){best=dist;chosen=p.rgb;}
+-    }
+-    for(const key of c.keys)mapped.set(key,chosen);
+-  }
+-  for(let i=0,px=0;i<d.length;i+=4,px++){
+-    if(!d[i+3])continue;
+-    if(outlineMask[px]){d.set(outlineRGB,i);continue;}
+-    const col=mapped.get((d[i]<<16)|(d[i+1]<<8)|d[i+2]);
+-    if(col)d.set(col,i);
+-  }
+-  return PE.pruneRareColors(image,maxColors);
++  const adapted=PE.adaptOtterisk96(image);
++  return maxColors>0?PE.pruneRareColors(adapted,maxColors):adapted;
+ };
+ PE.quantizeImage=function(image,maxColors){
+   if(!Number.isInteger(maxColors)||(maxColors!==0&&(maxColors<2||maxColors>64)))throw new Error('颜色数量需为 0（保留原色）或 2–64');
+@@ -475,9 +390,9 @@ document.addEventListener('DOMContentLoaded',()=>{
+     </section>
+     <details class="import-more"><summary>更多选项（抠图 / 色卡 / 翻转 / 裁选坐标 / 3×4 精灵格）</summary>
+       <div class="pixel-import-controls">
+-        <label>色板 <select data-palette aria-label="输出色板"><option value="original">原色</option><option value="otterisk-96-cozy">Otterisk 96 治愈氛围（#2f3b3d描边）</option><option value="otterisk-96">Otterisk 96 标准适配</option><option value="hair-gray">灰色去色（保留阴影）</option><option value="hair-gray-three">头发规则灰色（三色）</option></select></label>
+-        <button type="button" data-adapt class="studio-button">Otterisk 治愈氛围</button>
+-        <label>颜色数 <select data-colors aria-label="颜色数量"><option value="0" selected>自动精简</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option><option>64</option></select></label>
++        <label>色板 <select data-palette aria-label="输出色板"><option value="original">原色</option><option value="otterisk-96-cozy">Otterisk 96 逐色适配（保留细节）</option><option value="otterisk-96">Otterisk 96 标准适配</option><option value="hair-gray">灰色去色（保留阴影）</option><option value="hair-gray-three">头发规则灰色（三色）</option></select></label>
++        <button type="button" data-adapt class="studio-button">Otterisk 96 逐色适配</button>
++        <label>颜色数 <select data-colors aria-label="颜色数量"><option value="0" selected>不额外减色</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option><option>64</option></select></label>
+         <button type="button" data-flip-x class="studio-button" aria-pressed="false">水平翻转</button>
+         <button type="button" data-flip-y class="studio-button" aria-pressed="false">上下翻转</button>
+       </div>
+@@ -587,6 +502,7 @@ document.addEventListener('DOMContentLoaded',()=>{
+       drawSource();
+       submit.textContent='新建独立素材（'+pixels.width+' × '+pixels.height+'）';
+       const f=app.project.getCurrentFrame(),fits=f&&!f.locked&&w<=f.width&&h<=f.height;
++      if(!isExact&&!hd.checked&&palette.value.startsWith('otterisk-96'))summaryText+='；Otterisk 96 逐色适配'+(Number(colors.value)>0?'（主动限制 '+colors.value+' 色）':'（不额外减色）');
+       status.textContent=summaryText+(fits?'':'；比当前画布 '+(f?f.width+' × '+f.height:'')+' 大，可直接点「新建独立素材」保存为独立画布');
+       submit.disabled=false;place.disabled=!fits;
+     }catch(error){sizeBadge.textContent='参数需调整';status.textContent=error.message;}

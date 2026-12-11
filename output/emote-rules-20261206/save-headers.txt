@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+ETag: "34c243efdc5044a1cf267d9a1520910b4b620336a8e3a9ddedc2b193825d88c6"
+Date: Sun, 06 Dec 2026 03:03:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 96
+

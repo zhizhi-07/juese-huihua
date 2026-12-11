@@ -1,0 +1,262 @@
+{
+  "colors": {
+    "K": "#2f3b3d",
+    "S": "#ccc1be",
+    "R": "#b04a58",
+    "T": "#cc6764"
+  },
+  "eyes": [
+    [
+      4,
+      5,
+      "S"
+    ],
+    [
+      5,
+      5,
+      "K"
+    ],
+    [
+      6,
+      5,
+      "S"
+    ],
+    [
+      9,
+      5,
+      "S"
+    ],
+    [
+      10,
+      5,
+      "K"
+    ],
+    [
+      11,
+      5,
+      "S"
+    ],
+    [
+      4,
+      6,
+      "K"
+    ],
+    [
+      6,
+      6,
+      "K"
+    ],
+    [
+      9,
+      6,
+      "K"
+    ],
+    [
+      11,
+      6,
+      "K"
+    ]
+  ],
+  "frames": [
+    {
+      "fi": 0,
+      "active": false,
+      "dy": null,
+      "mouth": "none",
+      "duration": 150,
+      "asset": "trial_00",
+      "bubbleSourceFrame": 0
+    },
+    {
+      "fi": 1,
+      "active": false,
+      "dy": null,
+      "mouth": "none",
+      "duration": 150,
+      "asset": "trial_01",
+      "bubbleSourceFrame": 1
+    },
+    {
+      "fi": 2,
+      "active": false,
+      "dy": null,
+      "mouth": "none",
+      "duration": 150,
+      "asset": "trial_02",
+      "bubbleSourceFrame": 2
+    },
+    {
+      "fi": 3,
+      "active": true,
+      "dy": -1,
+      "mouth": "compact",
+      "duration": 200,
+      "asset": "trial_03",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 4,
+      "active": true,
+      "dy": 0,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_04",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 5,
+      "active": true,
+      "dy": -1,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_05",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 6,
+      "active": true,
+      "dy": 0,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_06",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 7,
+      "active": true,
+      "dy": -1,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_07",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 8,
+      "active": true,
+      "dy": 0,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_08",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 9,
+      "active": true,
+      "dy": -1,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_09",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 10,
+      "active": true,
+      "dy": 0,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_10",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 11,
+      "active": true,
+      "dy": -1,
+      "mouth": "compact",
+      "duration": 200,
+      "asset": "trial_11",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 12,
+      "active": true,
+      "dy": 0,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_12",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 13,
+      "active": true,
+      "dy": -1,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_13",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 14,
+      "active": true,
+      "dy": 0,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_14",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 15,
+      "active": true,
+      "dy": -1,
+      "mouth": "compact",
+      "duration": 200,
+      "asset": "trial_15",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 16,
+      "active": true,
+      "dy": 0,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_16",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 17,
+      "active": true,
+      "dy": -1,
+      "mouth": "compact",
+      "duration": 200,
+      "asset": "trial_17",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 18,
+      "active": true,
+      "dy": 0,
+      "mouth": "wide",
+      "duration": 200,
+      "asset": "trial_18",
+      "bubbleSourceFrame": 4
+    },
+    {
+      "fi": 19,
+      "active": false,
+      "dy": null,
+      "mouth": "none",
+      "duration": 150,
+      "asset": "trial_19",
+      "bubbleSourceFrame": 13
+    },
+    {
+      "fi": 20,
+      "active": false,
+      "dy": null,
+      "mouth": "none",
+      "duration": 150,
+      "asset": "trial_20",
+      "bubbleSourceFrame": 14
+    },
+    {
+      "fi": 21,
+      "active": false,
+      "dy": null,
+      "mouth": "none",
+      "duration": 150,
+      "asset": "trial_21",
+      "bubbleSourceFrame": 15
+    }
+  ],
+  "sourceGif": "C:/Users/Administrator/Desktop/iTChrV.gif",
+  "savedProjectUnchanged": true
+}

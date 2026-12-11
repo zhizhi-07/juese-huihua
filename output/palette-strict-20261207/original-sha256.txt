@@ -1,0 +1,8 @@
+04733cee2a398c611fb13e1c4cdec72d29cf1dca78b35f67190ece7e3344e5a6  js/pixel-import.js [before]
+9eea71addf568d3f2a8e89ed7c65f336b9d960b1eec8db85b4e657b2dd1f98ff  index.html [before]
+bfef02202ce85d577b324cfb68ffaded5afcc1ea97f845bf624a9735ad55aa78  test/palette-detail.cjs [before]
+fd89de3c7a5d94ac29e71a3a9be44a51d411bb8d1f9d83069405a2bee4582893  test/palette-smooth.cjs [before]
+a9dae17040d070d19767a5fa3f9552ee1020a3957351dac9008552c7a6a89abd  test/palette-smooth-real.cjs [before]
+9ff8e4b935d8bc3cfb384e4360319769c4e4815015aa9f12f02b4545b3819d11  test/palette-smooth-browser.cjs [before]
+139248452cfcc2a35b2841456c3664e07b15b6d7f43430536443b261b7e6e206  C:/Users/Administrator/Desktop/unnamed (2).jpg [read-only]
+2d962a5df8ff8ecc7d62b4b653b86c1472642df1d3ae96c9045078c6941bb51b  js/palette-recommend.js [unchanged]

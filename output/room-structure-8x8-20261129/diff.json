@@ -1,0 +1,14 @@
+{
+  "unchangedExistingData": true,
+  "addedSheets": [
+    "房屋结构 · 8×8完整拼接图集",
+    "房屋结构 · 80×96模板原位重画",
+    "踢脚线 · 8×8横竖转角"
+  ],
+  "addedLayers": [
+    "结构木料 · 8×8",
+    "结构木料 · 模板原位",
+    "踢脚线 · 横竖与收口"
+  ],
+  "restorationOnExtraCopyPassed": true
+}

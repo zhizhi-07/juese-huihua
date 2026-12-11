@@ -1,0 +1,70 @@
+{
+  "actualAnimationScheduler": true,
+  "allEffectsSameInterval": true,
+  "perFrameTimingNotUsed": true,
+  "reports": [
+    {
+      "name": "无语",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 28,
+      "intervalMs": 120,
+      "stops": true
+    },
+    {
+      "name": "高兴",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 19,
+      "intervalMs": 120,
+      "stops": true
+    },
+    {
+      "name": "惊讶",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 15,
+      "intervalMs": 120,
+      "stops": true
+    },
+    {
+      "name": "微笑",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 20,
+      "intervalMs": 120,
+      "stops": true
+    },
+    {
+      "name": "呆滞",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 19,
+      "intervalMs": 120,
+      "stops": true
+    },
+    {
+      "name": "平静",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 19,
+      "intervalMs": 120,
+      "stops": true
+    },
+    {
+      "name": "困倦",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 21,
+      "intervalMs": 120,
+      "stops": true
+    },
+    {
+      "name": "难过",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 20,
+      "intervalMs": 120,
+      "stops": true
+    },
+    {
+      "name": "生气",
+      "frameIntervalsAllSame": true,
+      "intervalCount": 19,
+      "intervalMs": 120,
+      "stops": true
+    }
+  ]
+}

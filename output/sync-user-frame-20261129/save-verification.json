@@ -1,0 +1,19 @@
+{
+  "putStatus": 200,
+  "getStatus": 200,
+  "beforeSha256": "e29519a227ba2563e5305a530fe051ce0975663a7f9b3ce9a1b02667dcb1fed8",
+  "afterSha256": "d892b53092c60cd42e3a91a8cd99e5a1aae622e32dcff7513daac1e4d1984d48",
+  "beforeETag": "\"e29519a227ba2563e5305a530fe051ce0975663a7f9b3ce9a1b02667dcb1fed8\"",
+  "afterETag": "\"d892b53092c60cd42e3a91a8cd99e5a1aae622e32dcff7513daac1e4d1984d48\"",
+  "houseTemplateSize": [
+    80,
+    96
+  ],
+  "tileSize": 8,
+  "woodLayerUnchanged": true,
+  "wallLayerUnchanged": true,
+  "userWoodPngSha256": "bf09bef486f9694844e3e0a3ff5b9b44f0660f3c17b845b7c254d314388605f5",
+  "assemblyObjects": 219,
+  "extraCopyRestorationPassed": true,
+  "readbackEqualsCandidate": true
+}

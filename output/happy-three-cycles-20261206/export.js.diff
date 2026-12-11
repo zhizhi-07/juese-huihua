@@ -1,0 +1,20 @@
+diff --git a/output/happy-three-cycles-20261206/code-before/export.js b/js/export.js
+index 9e377f1..6e1235f 100644
+--- a/output/happy-three-cycles-20261206/code-before/export.js
++++ b/js/export.js
+@@ -523,6 +523,7 @@ window.PE = window.PE || {};
+           const actData = {
+             name: act.name || '',
+             direction: act.direction || '',
++            ...(typeof act.loop === 'boolean' ? { loop: act.loop } : {}),
+             frames: []
+           };
+ 
+@@ -719,6 +720,7 @@ window.PE = window.PE || {};
+ 
+           action.name = aData.name || `动作_${ai}`;
+           action.direction = aData.direction || '';
++          if (typeof aData.loop === 'boolean') action.loop = aData.loop;
+           action.frames = [];
+ 
+           const rawFrames = aData.frames || [];

@@ -1,0 +1,1 @@
+已将9—16帧的三个点按用户7、8帧下移1像素；所有气泡描边与点改为家具规范#2f3b3d。其他像素/尺寸/时长不变。备份before.json，回读api-readback.json，校验verification.json。恢复时仅在当前ETag等于verification.json保存版时用该ETag PUT before.json；否则先合并，禁止覆盖后续稿。额外副本恢复已验证，未刷新前台。

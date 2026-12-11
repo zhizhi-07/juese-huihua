@@ -1,0 +1,135 @@
+[
+  {
+    "name": "无语",
+    "beforeFrames": 28,
+    "currentFrames": 28,
+    "removedOrChangedOldFrames": [],
+    "newOrChangedFrames": [],
+    "pureDeletion": true
+  },
+  {
+    "name": "高兴",
+    "beforeFrames": 19,
+    "currentFrames": 19,
+    "removedOrChangedOldFrames": [],
+    "newOrChangedFrames": [],
+    "pureDeletion": true
+  },
+  {
+    "name": "惊讶",
+    "beforeFrames": 15,
+    "currentFrames": 15,
+    "removedOrChangedOldFrames": [],
+    "newOrChangedFrames": [],
+    "pureDeletion": true
+  },
+  {
+    "name": "微笑",
+    "beforeFrames": 20,
+    "currentFrames": 20,
+    "removedOrChangedOldFrames": [],
+    "newOrChangedFrames": [],
+    "pureDeletion": true
+  },
+  {
+    "name": "呆滞",
+    "beforeFrames": 19,
+    "currentFrames": 17,
+    "removedOrChangedOldFrames": [
+      {
+        "oldFrame": 4,
+        "note": "平静"
+      },
+      {
+        "oldFrame": 5,
+        "note": "平静"
+      },
+      {
+        "oldFrame": 6,
+        "note": "眼皮下沉"
+      },
+      {
+        "oldFrame": 7,
+        "note": "眼皮下沉"
+      }
+    ],
+    "newOrChangedFrames": [
+      {
+        "newFrame": 4,
+        "note": "眼皮下沉"
+      },
+      {
+        "newFrame": 5,
+        "note": "眼皮下沉"
+      }
+    ],
+    "pureDeletion": false
+  },
+  {
+    "name": "平静",
+    "beforeFrames": 19,
+    "currentFrames": 19,
+    "removedOrChangedOldFrames": [],
+    "newOrChangedFrames": [],
+    "pureDeletion": true
+  },
+  {
+    "name": "困倦",
+    "beforeFrames": 21,
+    "currentFrames": 21,
+    "removedOrChangedOldFrames": [],
+    "newOrChangedFrames": [],
+    "pureDeletion": true
+  },
+  {
+    "name": "难过",
+    "beforeFrames": 20,
+    "currentFrames": 18,
+    "removedOrChangedOldFrames": [
+      {
+        "oldFrame": 4,
+        "note": "平静"
+      },
+      {
+        "oldFrame": 5,
+        "note": "平静"
+      }
+    ],
+    "newOrChangedFrames": [],
+    "pureDeletion": true
+  },
+  {
+    "name": "生气",
+    "beforeFrames": 19,
+    "currentFrames": 17,
+    "removedOrChangedOldFrames": [
+      {
+        "oldFrame": 4,
+        "note": "平静"
+      },
+      {
+        "oldFrame": 5,
+        "note": "平静"
+      },
+      {
+        "oldFrame": 10,
+        "note": "短促左颤"
+      },
+      {
+        "oldFrame": 11,
+        "note": "短促右颤"
+      }
+    ],
+    "newOrChangedFrames": [
+      {
+        "newFrame": 8,
+        "note": "短促左颤"
+      },
+      {
+        "newFrame": 9,
+        "note": "短促右颤"
+      }
+    ],
+    "pureDeletion": false
+  }
+]

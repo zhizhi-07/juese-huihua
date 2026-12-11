@@ -1,0 +1,105 @@
+{
+  "effects": [
+    {
+      "name": "无语",
+      "gesture": "三个点依次跳动，点波浪三遍",
+      "frames": 20,
+      "totalMs": 3490,
+      "fixedActiveBubblePixels": true,
+      "targetExpressionExact": true,
+      "completeAppearAndDisappear": true,
+      "actualPlayerStopsTransparent": true,
+      "editorPngAndAtlasExact": true,
+      "gifSinglePlayFinalClear": true
+    },
+    {
+      "name": "惊讶",
+      "gesture": "平静→眼睛半睁→完全睁大并停留，不反复退回平静",
+      "frames": 10,
+      "totalMs": 2140,
+      "fixedActiveBubblePixels": true,
+      "targetExpressionExact": true,
+      "completeAppearAndDisappear": true,
+      "actualPlayerStopsTransparent": true,
+      "editorPngAndAtlasExact": true,
+      "gifSinglePlayFinalClear": true
+    },
+    {
+      "name": "微笑",
+      "gesture": "平静→嘴角轻扬→完整微笑，眨一次眼后停留",
+      "frames": 13,
+      "totalMs": 2350,
+      "fixedActiveBubblePixels": true,
+      "targetExpressionExact": true,
+      "completeAppearAndDisappear": true,
+      "actualPlayerStopsTransparent": true,
+      "editorPngAndAtlasExact": true,
+      "gifSinglePlayFinalClear": true
+    },
+    {
+      "name": "呆滞",
+      "gesture": "目光下沉、嘴线变平拉宽，形成呆滞后停留",
+      "frames": 10,
+      "totalMs": 2300,
+      "fixedActiveBubblePixels": true,
+      "targetExpressionExact": true,
+      "completeAppearAndDisappear": true,
+      "actualPlayerStopsTransparent": true,
+      "editorPngAndAtlasExact": true,
+      "gifSinglePlayFinalClear": true
+    },
+    {
+      "name": "平静",
+      "gesture": "保持平静，只自然眨眼一次",
+      "frames": 12,
+      "totalMs": 2150,
+      "fixedActiveBubblePixels": true,
+      "targetExpressionExact": true,
+      "completeAppearAndDisappear": true,
+      "actualPlayerStopsTransparent": true,
+      "editorPngAndAtlasExact": true,
+      "gifSinglePlayFinalClear": true
+    },
+    {
+      "name": "困倦",
+      "gesture": "眼皮逐渐合拢，闭眼后轻轻点头，再落定",
+      "frames": 12,
+      "totalMs": 2610,
+      "fixedActiveBubblePixels": true,
+      "targetExpressionExact": true,
+      "completeAppearAndDisappear": true,
+      "actualPlayerStopsTransparent": true,
+      "editorPngAndAtlasExact": true,
+      "gifSinglePlayFinalClear": true
+    },
+    {
+      "name": "难过",
+      "gesture": "眉头先聚拢、嘴角下垂，再缓慢眨眼恢复委屈",
+      "frames": 12,
+      "totalMs": 2540,
+      "fixedActiveBubblePixels": true,
+      "targetExpressionExact": true,
+      "completeAppearAndDisappear": true,
+      "actualPlayerStopsTransparent": true,
+      "editorPngAndAtlasExact": true,
+      "gifSinglePlayFinalClear": true
+    },
+    {
+      "name": "生气",
+      "gesture": "先皱眉再生气，短促左右颤动一次，不改变气泡轮廓",
+      "frames": 13,
+      "totalMs": 2210,
+      "fixedActiveBubblePixels": true,
+      "targetExpressionExact": true,
+      "completeAppearAndDisappear": true,
+      "actualPlayerStopsTransparent": true,
+      "editorPngAndAtlasExact": true,
+      "gifSinglePlayFinalClear": true
+    }
+  ],
+  "approvedHappyAndUserThicknessUnchanged": true,
+  "sceneUnchanged": true,
+  "twoLayersPerEmote": true,
+  "noEditorCodeChanges": true,
+  "recoveryExtraCopyVerified": true
+}

@@ -1,0 +1,25 @@
+{
+  "saveStatus": 200,
+  "readbackStatus": 200,
+  "newSheet": 1,
+  "size": [
+    48,
+    48
+  ],
+  "newLayers": 3,
+  "originalSheetsUnchanged": true,
+  "originalLayersUnchanged": true,
+  "exactReadbackMatch": true,
+  "pixelVerification": {
+    "outsideChanges": 0,
+    "alphaMismatch": 0,
+    "size": [
+      48,
+      48
+    ],
+    "originalEdgeChanges": 0,
+    "changedPixels": 632
+  },
+  "readbackSHA256": "f927a56541a65a79639982f58afe86499ed51a1646739356eb74dc5620cdea74",
+  "etag": "\"f927a56541a65a79639982f58afe86499ed51a1646739356eb74dc5620cdea74\""
+}

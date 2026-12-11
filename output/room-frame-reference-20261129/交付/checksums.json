@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "name": "frame-layout.json",
+      "sha256": "e17db02a5e1d14811027ad97024be4f04fc50de4ae18338b1d9b3a8e82af6197"
+    },
+    {
+      "name": "placements.csv",
+      "sha256": "e3782b38051d0c46a851ce049379756dc077a5786d1f1a09ab837e48fb588401"
+    },
+    {
+      "name": "project.godot",
+      "sha256": "aee7ab88152be6ad73cc1245dee438699648f2b1a07bae2a7153abec0003a9f9"
+    },
+    {
+      "name": "README.md",
+      "sha256": "d89ba652c306a0046bfaa0aa00880eca0bd22f8a6ed905af157894a9c29f8ee4"
+    },
+    {
+      "name": "ReferenceFrame_Tiles.png",
+      "sha256": "fd54675a52b78de042cdf432fadedc06d8233570d0eb91937a12ecfce09f8098"
+    },
+    {
+      "name": "ReferenceRoom.tscn",
+      "sha256": "29ec2a369483f366131f57f724550d3e565ddad7bdd2662474c95969bb620ced"
+    },
+    {
+      "name": "ReferenceRoomFrame.png",
+      "sha256": "3f1d36fd1434ac7fffca2cae9aeb534543bb8c0eafd924ad6299ff31b095cef6"
+    },
+    {
+      "name": "ReferenceRoomWithWall.png",
+      "sha256": "2dbc6ab5bf229e2b53764f9fe5d03b69b236d20d397403cc8ea39da3da131a17"
+    },
+    {
+      "name": "ReferenceRoom_8x8.tres",
+      "sha256": "9cdb34285732797c1c0914297430be8e56185bd9e97e0b2580ba036514fdf324"
+    },
+    {
+      "name": "ReferenceWallOnly.png",
+      "sha256": "a09a16d228b57a156c56f055cbea6e0e98eac2532837d46fe4ccf3be38a3f55b"
+    },
+    {
+      "name": "Skirting_7px_8x8.tres",
+      "sha256": "c1bcf2670f0067795259b5f5fa8a24afec3b7a23b73a9c1c2c08f00f7def6fda"
+    },
+    {
+      "name": "Skirting_Corrected.png",
+      "sha256": "7998687530c3b9b3fb33f49ca4c9a490b2dc38db34a548d009ada93d7c74feaa"
+    },
+    {
+      "name": "Structure_Corrected.png",
+      "sha256": "20fca48b50eb221f9c75741b317dcaa1e9abb0fe4b4db392a6e755af38e1a0f9"
+    }
+  ],
+  "generatedFromActualTilePlacements": true
+}

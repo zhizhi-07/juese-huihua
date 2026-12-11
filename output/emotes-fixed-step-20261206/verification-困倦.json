@@ -1,0 +1,24 @@
+{
+  "candidateSha256": "f3c571d9af9830f45f4434946e70f1089fc898ccfbe14682363ab74d8f49a2e4",
+  "effects": [
+    {
+      "name": "困倦",
+      "sourceFrames": [
+        12
+      ],
+      "physicalPngFrames": 21,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    }
+  ],
+  "sceneUnchanged": true,
+  "noEditorCodeChanges": true,
+  "latestSourceArtworkAndOrderPreserved": true,
+  "recoveryExtraCopyVerified": true
+}

@@ -1,0 +1,430 @@
+{
+  "totalAdded": 30,
+  "allDistinct": true,
+  "onlySingleFrameDrafts": true,
+  "noAnimationOrHoldingFrames": true,
+  "allPreviousSheetsAndLayersUntouched": true,
+  "recoveryExtraCopyVerified": true,
+  "effects": [
+    {
+      "name": "坏笑",
+      "sheetIndex": 79,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 17,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "f96c1ba2227b60a5953ab39e1a695c133222ceb1992d65c0d1eca71b71ef707e"
+    },
+    {
+      "name": "飞吻",
+      "sheetIndex": 80,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 16,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "eb88478543099441930bff84bb5267f7ee8dc999efefac26f6b661250184b979"
+    },
+    {
+      "name": "小丑",
+      "sheetIndex": 81,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 22,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "579d96bf734ef515f7e3391759eb4dbddb1bfe5afd5009148d08f015e33382e3"
+    },
+    {
+      "name": "学霸",
+      "sheetIndex": 82,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 34,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "89aa903f0c92ea2d9a1020588c6d84d59c4299cf0b562521d102032215e53da2"
+    },
+    {
+      "name": "派对",
+      "sheetIndex": 83,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 25,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "c4c16fd60b5973649c6e4ef97ddd4aae958ba0f5ddd440e0051bc0a64c8553d8"
+    },
+    {
+      "name": "热死",
+      "sheetIndex": 84,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 29,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "4ca472d5fa52879af29014f161426eb69c279b0e05d9ac6551d00c2bf335b874"
+    },
+    {
+      "name": "融化",
+      "sheetIndex": 85,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 61,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "ac5b62df646299f14a06e1187b54bcde54ed85bac86f82ce8ea089b4a87a8e8f"
+    },
+    {
+      "name": "头炸",
+      "sheetIndex": 86,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 40,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "711943afd77bcea16b3bb8817109761287aff1ec4e9e1031807ac591b826e473"
+    },
+    {
+      "name": "机器人",
+      "sheetIndex": 87,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 58,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "d2d93ff0437a5234a1a2dbf88a1ccb80bf4ea8f0c010e7f5b79c72d0ca334647"
+    },
+    {
+      "name": "猫猫",
+      "sheetIndex": 88,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 22,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "ed676255fcf53c4b64f2831e6e4a8dc2f939e0c53b119ee1bd25d43bbbd0d218"
+    },
+    {
+      "name": "猪头",
+      "sheetIndex": 89,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 44,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "804e8f9852179ad1a9ff4fe3bd2330cb40789e16524d2462ac32ec440fc0fa4b"
+    },
+    {
+      "name": "青蛙",
+      "sheetIndex": 90,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 54,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "144cf641d0b77296a7cbb9962fdf77e18e708c6f676095e2822da7bc3ed89c1f"
+    },
+    {
+      "name": "闪光",
+      "sheetIndex": 91,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 27,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "1a90518e8534bc8064f9c77fe6912090e5854bef3b3f45bd57f174cac8ef6187"
+    },
+    {
+      "name": "闪电",
+      "sheetIndex": 92,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 40,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "390ade24396d939874263efa7ca529dc5040123b1925aded127595bb69421138"
+    },
+    {
+      "name": "太阳",
+      "sheetIndex": 93,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 36,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "3e97ebe5a674cfcf58ec8a0aedbf45fcf0da3461788457fd889ca02f162e1ca2"
+    },
+    {
+      "name": "月亮",
+      "sheetIndex": 94,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 40,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "fe8181838b0b899aa86d3cdfdf8d48ba2bf14e865d864d880d3ea738c298cf30"
+    },
+    {
+      "name": "彩虹",
+      "sheetIndex": 95,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 48,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "dfed4e682934ee064fc0687dcfddd04782814b3fb5e0cda61f0973a95f240b6f"
+    },
+    {
+      "name": "雪花",
+      "sheetIndex": 96,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 36,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "2f02f1ee3a83badb5c2e7a9c31238c2e8b24b543465a971b3045c391bd82a1cb"
+    },
+    {
+      "name": "樱花",
+      "sheetIndex": 97,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 50,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "736801ebd62664e80b4d45e8e0ad0affcf367f40ed212f7a81ce871cbafc42fb"
+    },
+    {
+      "name": "玫瑰",
+      "sheetIndex": 98,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 42,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "eeb6f9c9a39bce69a4fc475c20ddaf11ecffc2ad6c9a6510bd2f048115172c7c"
+    },
+    {
+      "name": "四叶草",
+      "sheetIndex": 99,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 60,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "3f44c26250f519b3d53c405e3e4e7c3fbd3343757ebbe7ac679ee04085e4dac2"
+    },
+    {
+      "name": "蛋糕",
+      "sheetIndex": 100,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 62,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "c50e9c1b47b2b9c93c240609e36ebb7b4cf09dd2ec9012cb09439215433a7797"
+    },
+    {
+      "name": "奶茶",
+      "sheetIndex": 101,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 49,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "81e71138b2a165b2facb139607d8597eecf6623b2cdf190e9155d9fda2747da9"
+    },
+    {
+      "name": "信封",
+      "sheetIndex": 102,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 48,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "7b4b7dde6ed01b5dd1382819ffd0f4bb633107c9eea78e36181d5377f5d9781d"
+    },
+    {
+      "name": "钻石",
+      "sheetIndex": 103,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 44,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "ccf44952b569b311cd70276c019e147a39b1d6e665a10d3fb8fbceb5fc966ee8"
+    },
+    {
+      "name": "奖杯",
+      "sheetIndex": 104,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 48,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "ad1f3b446c67f2c29ec6877d63b494850dd3dff0042a73bdfb7c5149e86ba207"
+    },
+    {
+      "name": "宝剑",
+      "sheetIndex": 105,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 36,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "5349fb60ea7e6db21ad27277ef01d538d0a3e06faff2db7a98f9f579eb8c455a"
+    },
+    {
+      "name": "盾牌",
+      "sheetIndex": 106,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 50,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "337e9601851cfa53a02190bba21d8d9df2d31d06ec474206eadba0e437548ffa"
+    },
+    {
+      "name": "血瓶",
+      "sheetIndex": 107,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 48,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "2d7b059729c9561b5745eed48cf6b52e66d7ec42a3842935727362d0742d7633"
+    },
+    {
+      "name": "钥匙",
+      "sheetIndex": 108,
+      "frames": 1,
+      "size": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "nonZeroPixels": 34,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true,
+      "sha256": "b136b3a2470a7414bce8ea7bc2304e8fe9cf3d7701b8c5bd580d8ca9a19d4e6c"
+    }
+  ]
+}

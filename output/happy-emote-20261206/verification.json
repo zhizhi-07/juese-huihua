@@ -1,0 +1,25 @@
+{
+  "newSheet": "高兴",
+  "frames": 16,
+  "canvas": [
+    16,
+    16
+  ],
+  "duration": 120,
+  "totalDuration": 1920,
+  "wholeExpressionPixelCount": 28,
+  "verticalOffsets": [
+    -1,
+    0
+  ],
+  "allFeaturesRigidTranslationVerified": true,
+  "twoLayers": true,
+  "noBlankCompositeFrames": true,
+  "oldSheetsAndLayersUnchanged": true,
+  "editorCompositeAndPngAndAtlasExact": true,
+  "atlasDimensions": [
+    256,
+    16
+  ],
+  "recoveryExtraCopyVerified": true
+}

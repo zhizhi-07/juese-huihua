@@ -1,0 +1,103 @@
+diff --git a/output/scene-resize-20261209/before/index.html b/index.html
+index 7f0d503..f4ffc46 100644
+--- a/output/scene-resize-20261209/before/index.html
++++ b/index.html
+@@ -357,9 +357,9 @@
+   <script src="js/poses.js"></script>
+   <script src="js/original32.js"></script>
+   <script src="js/eyes32.js"></script>
+-  <script src="js/scene-materials.js?v=12"></script>
++  <script src="js/scene-materials.js?v=scene-resize-1"></script>
+   <script src="js/character-actions.js?v=20261116"></script>
+-  <script src="js/studio.js?v=scene-fixed-png-4"></script>
++  <script src="js/studio.js?v=scene-resize-1"></script>
+   <script src="js/visual-layers.js?v=quick-asset-export-1"></script>
+   <script src="js/character-base.js?v=branch-hands-1"></script>
+   <script src="js/projects.js?v=primary-body-20261110"></script>
+diff --git a/output/scene-resize-20261209/before/studio.js b/js/studio.js
+index bfe7ba0..60a3f18 100644
+--- a/output/scene-resize-20261209/before/studio.js
++++ b/js/studio.js
+@@ -60,6 +60,20 @@ document.addEventListener('DOMContentLoaded', async () => {
+       app.selectSheet(si);app.persistence.markDirty();
+     }catch(error){alert(error.message);}
+   });addMaterial.hidden=true;sources.querySelector('.section-header').after(addMaterial);
++  const resizeMaterial=button('调整画布尺寸',()=>{
++    try{
++      if(!app.persistence.ready||app.toolManager.isDrawing)throw new Error('请等待工程载入或结束当前绘画');
++      const p=app.project,f=p.getCurrentFrame();if(!f)return;
++      const size=prompt('当前素材全部帧的画布宽×高（1～1024）。左上角不动，不缩放图案，扩大补透明，可撤销。',f.width+'x'+f.height);
++      if(size===null)return;
++      const match=/^(\d+)\s*[x×*]\s*(\d+)$/.exec(size.trim());if(!match)throw new Error('请输入例如 128x96');
++      const w=Number(match[1]),h=Number(match[2]);
++      if(![w,h].every(n=>Number.isSafeInteger(n)&&n>=1&&n<=1024))throw new Error('宽高需要是1到1024的整数');
++      if(p.getCurrentSheet().actions.some(a=>a.frames.some(f=>f.width>w||f.height>h))&&!confirm('缩小会裁切右侧 / 下方超出新画布的图案。可以 Ctrl+Z 撤销，继续吗？'))return;
++      app.animationPlayer.pause();PE.LayerColorAdjust?.commit?.({quiet:true});
++      PE.resizeSceneMaterial(app,w,h);
++    }catch(error){alert(error.message);}
++  });resizeMaterial.id='resize-scene-canvas-btn';resizeMaterial.hidden=true;addMaterial.after(resizeMaterial);
+   const renameMaterial=button('重命名素材',()=>{
+     try{
+       if(!app.persistence.ready||app.toolManager.isDrawing)throw new Error('请等待工程载入或结束当前绘画');
+@@ -165,6 +179,7 @@ document.addEventListener('DOMContentLoaded', async () => {
+     if(hasCommon&&originals.has(s.name)){archive.append(b);archived++;if(i===this.project.currentSheetIndex)archive.open=true;}else{list.append(b);visible++;}
+   });if(archived){archive.firstElementChild.textContent='原始动作备份 · '+archived+' 套';list.append(archive);}
+     addMaterial.hidden=!scene;
++    resizeMaterial.hidden=!scene;
+     addAction.hidden=scene;
+     renameMaterial.hidden=!scene||!this.project.getCurrentSheet()||this.project.getCurrentSheet().name==='场景画布';
+     deleteMaterial.hidden=renameMaterial.hidden||visible<=1;
+diff --git a/output/scene-resize-20261209/before/scene-materials.js b/js/scene-materials.js
+index 2cbd4b0..7662439 100644
+--- a/output/scene-resize-20261209/before/scene-materials.js
++++ b/js/scene-materials.js
+@@ -58,6 +58,49 @@ PE.addSceneMaterial=function(p,name,width,height){
+   return si;
+ };
+ 
++// 左上角锚定；直接复制源像素，不缩放建筑或高清素材。
++PE.resizeSceneMaterial=function(app,width,height){
++  const p=app.project,si=p.currentSheetIndex,sheet=p.getCurrentSheet();
++  if(!PE.isSceneProject(p)||!sheet)throw new Error('只能调整建筑 / 场景素材的画布');
++  if(![width,height].every(n=>Number.isSafeInteger(n)&&n>=1&&n<=1024))throw new Error('宽高需要是1到1024的整数');
++  const frames=sheet.actions.flatMap(a=>a.frames);
++  if(!frames.length)throw new Error('当前素材没有画面');
++  if(frames.every(f=>f.width===width&&f.height===height))return false;
++  const resize=image=>{
++    if(!image)return image;
++    const r=image.placement;
++    let box={x:0,y:0,w:Math.min(width,image.width),h:Math.min(height,image.height)};
++    if(r){
++      const left=Math.max(0,r.x),top=Math.max(0,r.y),right=Math.min(width,r.x+r.w),bottom=Math.min(height,r.y+r.h);
++      if(right<=left||bottom<=top)return PE.utils.createTransparentImageData(width,height);
++      box=PE.utils.imageSourceRect(image,{x:left,y:top,w:right-left,h:bottom-top});
++    }
++    const out=PE.utils.createTransparentImageData(r?box.w:width,r?box.h:height);
++    for(let y=0;y<box.h;y++)out.data.set(image.data.subarray(((y+box.y)*image.width+box.x)*4,((y+box.y)*image.width+box.x+box.w)*4),y*out.width*4);
++    if(r)out.placement={x:r.x+box.x*r.w/image.width,y:r.y+box.y*r.h/image.height,w:box.w*r.w/image.width,h:box.h*r.h/image.height};
++    return out;
++  };
++  const cels=[];
++  for(const layer of p.layers)for(const [key,before]of layer.frameData){
++    if(Number(key.split('_')[0])===si)cels.push({layer,key,before,after:resize(before)});
++  }
++  const oldFrames=frames.map(f=>({f,width:f.width,height:f.height,originalPixels:f.originalPixels}));
++  const newOriginals=frames.map(f=>resize(f.originalPixels));
++  const oldWidth=sheet.frameWidth,oldHeight=sheet.frameHeight;
++  const restore=after=>{
++    sheet.frameWidth=after?width:oldWidth;sheet.frameHeight=after?height:oldHeight;
++    oldFrames.forEach((s,i)=>{s.f.width=after?width:s.width;s.f.height=after?height:s.height;s.f.originalPixels=after?newOriginals[i]:s.originalPixels;});
++    for(const item of cels)item.layer.frameData.set(item.key,after?item.after:item.before);
++    app.toolManager?.clearSelection();app.updateAll?.();app.canvasManager?.centerView();app.canvasManager?.render();
++    (app._dirtySceneSheets??=new Map()).set(sheet,[0,0]);app.persistence?.markDirty();
++  };
++  app.history.commitBatch();
++  app.history.undoStack.push({description:'调整场景画布尺寸',timestamp:Date.now(),changes:[],undo:()=>restore(false),redo:()=>restore(true)});
++  if(app.history.undoStack.length>app.history.maxSteps)app.history.undoStack.shift();
++  app.history.redoStack=[];restore(true);app.history._notifyChange();
++  return true;
++};
++
+ PE.scenePngKey=function(app){
+   const name=app.project.getCurrentSheet()?.name;
+   if(app.persistence?.ready&&name&&name!=='场景画布'&&PE.isSceneProject(app.project,app.persistence.projectId)){

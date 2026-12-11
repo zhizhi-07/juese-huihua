@@ -1,0 +1,74 @@
+[
+  {
+    "sigma": 0.012,
+    "lambda": 0.0008,
+    "metrics": {
+      "near": 1505,
+      "severe": 29
+    }
+  },
+  {
+    "sigma": 0.012,
+    "lambda": 0.0016,
+    "metrics": {
+      "near": 1505,
+      "severe": 18
+    }
+  },
+  {
+    "sigma": 0.012,
+    "lambda": 0.0032,
+    "metrics": {
+      "near": 1505,
+      "severe": 11
+    }
+  },
+  {
+    "sigma": 0.018,
+    "lambda": 0.0008,
+    "metrics": {
+      "near": 1505,
+      "severe": 26
+    }
+  },
+  {
+    "sigma": 0.018,
+    "lambda": 0.0016,
+    "metrics": {
+      "near": 1505,
+      "severe": 16
+    }
+  },
+  {
+    "sigma": 0.018,
+    "lambda": 0.0032,
+    "metrics": {
+      "near": 1505,
+      "severe": 11
+    }
+  },
+  {
+    "sigma": 0.024,
+    "lambda": 0.0008,
+    "metrics": {
+      "near": 1505,
+      "severe": 26
+    }
+  },
+  {
+    "sigma": 0.024,
+    "lambda": 0.0016,
+    "metrics": {
+      "near": 1505,
+      "severe": 16
+    }
+  },
+  {
+    "sigma": 0.024,
+    "lambda": 0.0032,
+    "metrics": {
+      "near": 1505,
+      "severe": 16
+    }
+  }
+]

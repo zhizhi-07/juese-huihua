@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(process.argv[2]||path.join(__dirname,'../..'));
+const m=JSON.parse(fs.readFileSync(path.join(__dirname,'manifest.json'),'utf8'));
+const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const backup=path.join(__dirname,'before/index.html'),target=path.join(root,'index.html');
+if(sha(backup)!==m.index.before)throw new Error('Backup hash mismatch');
+if(sha(target)!==m.index.after)throw new Error('index.html changed since feature; refusing to overwrite');
+fs.copyFileSync(backup,target);
+if(sha(target)!==m.index.before)throw new Error('Restored hash mismatch');
+console.log('PASS: restored original index.html; feature disconnected, new component files retained for inspection. Root: '+root);

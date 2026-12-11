@@ -1,0 +1,164 @@
+{
+  "name": "无语 · 三个点",
+  "canvas": [
+    16,
+    16
+  ],
+  "frames": 21,
+  "totalDurationMs": 2520,
+  "exactSourceScale": 4,
+  "exteriorTransparent": true,
+  "interiorOriginalColor": true,
+  "originalSheetsAndLayersUnchanged": true,
+  "recoveryOnExtraCopyVerified": true,
+  "frameChecks": [
+    {
+      "sourceFrame": 0,
+      "pixels": 0,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 1,
+      "pixels": 0,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 2,
+      "pixels": 0,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 3,
+      "pixels": 12,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 4,
+      "pixels": 32,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 5,
+      "pixels": 76,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 6,
+      "pixels": 182,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 7,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 8,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 9,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 10,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 11,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 12,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 13,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 14,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 15,
+      "pixels": 190,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 16,
+      "pixels": 76,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 17,
+      "pixels": 32,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 18,
+      "pixels": 12,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 19,
+      "pixels": 0,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    },
+    {
+      "sourceFrame": 20,
+      "pixels": 0,
+      "duration": 120,
+      "editorCompositeExact": true,
+      "exportPngExact": true
+    }
+  ],
+  "browserNotRefreshed": true
+}

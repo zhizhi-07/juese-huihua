@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: drawing color recommendation must exist
+
+0 !== 1
+
+    at main (C:\Users\Administrator\Desktop\角色绘画\test\palette-recommend-browser.cjs:22:12) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

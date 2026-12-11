@@ -1,0 +1,87 @@
+{
+  "etag": "\"bd5f0f06446e849784df3749cbd8441dd23d8c7fe68e5a63732031bd9d5c1b81\"",
+  "sha256": "bd5f0f06446e849784df3749cbd8441dd23d8c7fe68e5a63732031bd9d5c1b81",
+  "sheetIndex": 2,
+  "bubbleLayer": 2,
+  "expressionLayer": 3,
+  "sequence": [
+    {
+      "ai": 0,
+      "fi": 0,
+      "duration": 150,
+      "phase": "出现"
+    },
+    {
+      "ai": 0,
+      "fi": 1,
+      "duration": 150,
+      "phase": "出现"
+    },
+    {
+      "ai": 0,
+      "fi": 2,
+      "duration": 150,
+      "phase": "出现"
+    },
+    {
+      "ai": 1,
+      "fi": 0,
+      "duration": 200,
+      "phase": "抬落三次"
+    },
+    {
+      "ai": 1,
+      "fi": 1,
+      "duration": 200,
+      "phase": "抬落三次"
+    },
+    {
+      "ai": 1,
+      "fi": 2,
+      "duration": 200,
+      "phase": "抬落三次"
+    },
+    {
+      "ai": 1,
+      "fi": 3,
+      "duration": 200,
+      "phase": "抬落三次"
+    },
+    {
+      "ai": 1,
+      "fi": 4,
+      "duration": 200,
+      "phase": "抬落三次"
+    },
+    {
+      "ai": 1,
+      "fi": 5,
+      "duration": 200,
+      "phase": "抬落三次"
+    },
+    {
+      "ai": 0,
+      "fi": 2,
+      "duration": 150,
+      "phase": "缩回"
+    },
+    {
+      "ai": 0,
+      "fi": 1,
+      "duration": 150,
+      "phase": "缩回"
+    },
+    {
+      "ai": 0,
+      "fi": 0,
+      "duration": 150,
+      "phase": "缩回"
+    },
+    {
+      "ai": null,
+      "fi": null,
+      "duration": 10,
+      "phase": "结束清屏"
+    }
+  ]
+}

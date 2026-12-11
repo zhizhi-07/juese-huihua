@@ -1,0 +1,71 @@
+{
+  "etag": "\"7ab1090f9deb568f39863bd0a97fda618cde9c4176579a278059635f78c052e4\"",
+  "sha256": "7ab1090f9deb568f39863bd0a97fda618cde9c4176579a278059635f78c052e4",
+  "fetchedAt": "2026-12-06T06:35:51.121Z",
+  "renamedWeixunToXiangshou": {
+    "sheetIndex": 42
+  },
+  "newWeixunSheetIndex": 103,
+  "updated": [
+    {
+      "name": "拉屎",
+      "si": 28,
+      "scale": 2
+    },
+    {
+      "name": "烦躁",
+      "si": 37,
+      "scale": 1
+    },
+    {
+      "name": "流口水",
+      "si": 33,
+      "scale": 1
+    },
+    {
+      "name": "放屁",
+      "si": 30,
+      "scale": 2
+    },
+    {
+      "name": "好累",
+      "si": 34,
+      "scale": 1
+    },
+    {
+      "name": "吓到",
+      "si": 39,
+      "scale": 2
+    },
+    {
+      "name": "嫌弃",
+      "si": 40,
+      "scale": 1
+    },
+    {
+      "name": "微醺",
+      "si": 103,
+      "scale": 1
+    },
+    {
+      "name": "爆粗",
+      "si": 59,
+      "scale": 2
+    },
+    {
+      "name": "飞吻",
+      "si": 68,
+      "scale": 2
+    },
+    {
+      "name": "热死",
+      "si": 72,
+      "scale": 2
+    },
+    {
+      "name": "求饶",
+      "si": 79,
+      "scale": 2
+    }
+  ]
+}

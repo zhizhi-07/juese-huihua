@@ -1,0 +1,16 @@
+{
+  "projectId": "scene-barbershop-20261202",
+  "saveStatus": 200,
+  "sheetCount": 14,
+  "layerCount": 14,
+  "buildingSize": [
+    72,
+    85
+  ],
+  "furnitureSheetSize": [
+    131,
+    96
+  ],
+  "buildingPixelsMatch": true,
+  "furniturePixelsMatch": true
+}

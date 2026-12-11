@@ -1,0 +1,10 @@
+{
+  "x-content-type-options": "nosniff",
+  "cache-control": "no-store",
+  "content-type": "application/json; charset=utf-8",
+  "etag": "\"7ab1090f9deb568f39863bd0a97fda618cde9c4176579a278059635f78c052e4\"",
+  "date": "Sun, 06 Dec 2026 06:36:35 GMT",
+  "connection": "keep-alive",
+  "keep-alive": "timeout=5",
+  "content-length": "257947"
+}

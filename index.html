@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>像素衣橱 · 角色绘画工作台</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/studio.css?v=png-export-2">
+  <link rel="stylesheet" href="css/studio.css?v=grid-snap-20261202-2">
   <link rel="stylesheet" href="css/visual-layers.css?v=favorite-star-1">
   <link rel="stylesheet" href="css/wardrobe.css?v=favorite-star-1">
   <link rel="stylesheet" href="css/hd-canvas.css?v=drag-create-1">
@@ -214,6 +214,18 @@
             <button id="add-palette-color-btn" class="compact-btn">添加到色板</button>
           </div>
 
+          <button id="global-recolor-btn" class="compact-btn">全局换色</button>
+          <p id="global-recolor-status" class="strip-hint" role="status"></p>
+          <dialog id="global-recolor-dialog" aria-labelledby="global-recolor-title">
+            <h3 id="global-recolor-title">全局换色</h3>
+            <p>当前工程全部动作、帧和图层（含隐藏层、高清图片）。<br>精确匹配颜色，保留透明度；锁定区域和继承底稿不改。</p>
+            <label>原颜色 <input id="global-recolor-from" type="color"></label>
+            <label>换成 <input id="global-recolor-to" type="color"></label>
+            <div class="palette-tools">
+              <button id="global-recolor-cancel" class="compact-btn">取消</button>
+              <button id="global-recolor-apply" class="compact-btn">替换全部（可撤销）</button>
+            </div>
+          </dialog>
           <!-- 图层调色：给当前图层整体调整色相 / 饱和度 / 明度；默认折叠，免得把图层列表挤没了 -->
           <details id="layer-hue-adjust" class="hue-adjust">
             <summary class="hue-adjust-head">
@@ -345,9 +357,9 @@
   <script src="js/poses.js"></script>
   <script src="js/original32.js"></script>
   <script src="js/eyes32.js"></script>
-  <script src="js/scene-materials.js?v=12"></script>
+  <script src="js/scene-materials.js?v=scene-resize-1"></script>
   <script src="js/character-actions.js?v=20261116"></script>
-  <script src="js/studio.js?v=scene-fixed-png-4"></script>
+  <script src="js/studio.js?v=scene-resize-1"></script>
   <script src="js/visual-layers.js?v=quick-asset-export-1"></script>
   <script src="js/character-base.js?v=branch-hands-1"></script>
   <script src="js/projects.js?v=primary-body-20261110"></script>
@@ -359,7 +371,8 @@
   <script src="js/layer-shortcuts.js?v=quick-asset-export-1"></script>
   <script src="js/building-groups.js?v=native16-wiring-20261104"></script>
   <script src="js/layer-multiselect.js?v=layer-multiselect-1"></script>
-  <script src="js/pixel-import.js?v=resize-mode-surface-1"></script>
+  <script src="js/pixel-grid-snap.js?v=grid-snap-20261202-3"></script>
+  <script src="js/pixel-import.js?v=palette-strict-20261207-1"></script>
   <script src="js/hd-canvas.js?v=hd-create-sizes-1"></script>
   <script src="js/frame-timing.js?v=frame-timing-1"></script>
   <script src="js/draw-kit.js?v=visible-aux-3"></script>
@@ -372,9 +385,12 @@
   <script src="js/clothing-fit.js?v=all-actions-20261114"></script>
   <script src="js/clothing-sync.js?v=all-actions-20261114"></script>
   <script src="js/scene-reference.js?v=scene-reference-2"></script>
-  <script src="js/layer-color-adjust.js?v=layer-color-1"></script>
+  <script src="js/layer-color-adjust.js?v=global-recolor-1"></script>
+  <script src="js/global-recolor.js?v=1"></script>
+  <script src="js/palette-recommend.js?v=palette-recommend-20261206-1"></script>
   <!-- 最后一层样式：收紧工具条、统一灰阶与字号。必须排在所有样式之后。 -->
   <link rel="stylesheet" href="css/studio-polish.css?v=polish-20261114-1">
+  <link rel="stylesheet" href="css/palette-recommend.css?v=palette-recommend-20261206-1">
 </body>
 </html>
 

@@ -1,0 +1,2 @@
+horizontal_43: 559 nontransparent pixels equal sampled native reference
+vertical_original_88: 557 nontransparent pixels equal sampled native reference

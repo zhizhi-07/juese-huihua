@@ -1,0 +1,46 @@
+{
+  "tileSize": 8,
+  "atlasSize": [
+    80,
+    96
+  ],
+  "files": [
+    {
+      "name": "atlas-map.json",
+      "sha256": "46bdc93d9763c9feec40333efb9d92ebb23665e426a07f14ab841e5ce754f90a"
+    },
+    {
+      "name": "project.godot",
+      "sha256": "3dc6b4499991360f0bfdbd1a1650fcf2db92c6f7d58163d23814f693c1ce9648"
+    },
+    {
+      "name": "README.md",
+      "sha256": "6e555316b1cd0fe0443b9f388d87eb47c2995530bafc392fa8b5fd5cb5299669"
+    },
+    {
+      "name": "RoomStructureDemo.tscn",
+      "sha256": "e479b0956ebe3b4f43c328062c6e3967709f75f8eeb0d51035d39eed1228e72b"
+    },
+    {
+      "name": "Skirting_8x8.png",
+      "sha256": "25f80e84b1a9cd33a685db1bf8b94be9c1e465bd44314695c8a55dcafa315f09"
+    },
+    {
+      "name": "Structure_8x8.png",
+      "sha256": "68f1c5aa0417a705aa62b3ee5a3a4b4d16547d3cc75fc9ea4f197e6181cf4473"
+    },
+    {
+      "name": "Structure_8x8.tres",
+      "sha256": "a27aa8571b3145070cec26ca81336f8077a02ee11deb8b4c13392242919ed132"
+    },
+    {
+      "name": "Structure_template_redrawn.png",
+      "sha256": "97bfa973e5f6efb1dc2b7495d5be9ad843d6f3ed2c5cfc40454511425f3e3d9e"
+    },
+    {
+      "name": "tile-index.csv",
+      "sha256": "87c3749e20bc910d338d569e35678399864bcf9c8a00ee6226fdcff7b115f634"
+    }
+  ],
+  "apiSavedEtag": "\"97cbc8cc6a0c982af75c8fc21dc3e85f95c1edd244bda3fd025fc28fd4e3febc\""
+}

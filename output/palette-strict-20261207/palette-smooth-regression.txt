@@ -1,0 +1,1 @@
+PASS: every visible RGB belongs to exact96; JPG-like checker noise stabilized; all96 anchors/alpha preserved; distinct single-pixel accent/transparent pixels preserved; explicit8 colors.

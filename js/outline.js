@@ -343,10 +343,7 @@ window.PE = window.PE || {};
     proto.onMouseDown = function () {
       snapshotOp(this);
       const result = down.apply(this, arguments);
-      if (state._op) {
-        if (state._op.tool === 'fill') finalizeOp();
-        else updateLive(this);
-      }
+      if (state._op) updateLive(this);
       return result;
     };
 

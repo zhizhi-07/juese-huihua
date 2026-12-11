@@ -1,0 +1,40 @@
+{
+  "projectId": "scene-1a780be8-8eaf-458c-a512-e461907c5db0",
+  "savedAt": "2026-12-06T07:27:11.769Z",
+  "beforeEtag": "\"d07d9dc786b7c34552c3f07685d2158a94bd7bbd8493d79cf46397e168dd3676\"",
+  "beforeSha256": "d07d9dc786b7c34552c3f07685d2158a94bd7bbd8493d79cf46397e168dd3676",
+  "afterEtag": "\"fa11dbcd67a3acfc4cb44a34a735f5371b5d8b4001ee3ececc0130b6c0ad0626\"",
+  "afterSha256": "fa11dbcd67a3acfc4cb44a34a735f5371b5d8b4001ee3ececc0130b6c0ad0626",
+  "animatedEmotes": [
+    {
+      "name": "俏皮",
+      "actionName": "出现 · 俏皮眨眼微弹 · 消失",
+      "frameCount": 17,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "好笑",
+      "actionName": "出现 · 捧腹大笑三次 · 消失",
+      "frameCount": 17,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "偷笑",
+      "actionName": "出现 · 窃喜轻颤偷瞄 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "得意",
+      "actionName": "出现 · 得意昂首两次 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "期待",
+      "actionName": "出现 · 星星眼闪亮微弹 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "modifiedHouseSheets": [
+    {
+      "sheet": 2,
+      "name": "房屋结构 · 8×8完整拼接图集",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "sheet": 3,
+      "name": "房屋结构 · 80×96模板原位重画",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "sheet": 4,
+      "name": "踢脚线 · 8×8横竖转角",
+      "width": 32,
+      "height": 48
+    }
+  ],
+  "retiledLibrarySheet": 5,
+  "updatedCompositeFallbackSheet": 6,
+  "assemblyObjects": 219,
+  "preservedObjectIdsAndPositions": true,
+  "woodAndWallLayerBytesUnchanged": true,
+  "restorationExtraCopyPassed": true
+}

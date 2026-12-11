@@ -1,0 +1,143 @@
+{
+  "candidateSha256": "f3c571d9af9830f45f4434946e70f1089fc898ccfbe14682363ab74d8f49a2e4",
+  "effects": [
+    {
+      "name": "无语",
+      "sourceFrames": [
+        20
+      ],
+      "physicalPngFrames": 28,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    },
+    {
+      "name": "高兴",
+      "sourceFrames": [
+        13
+      ],
+      "physicalPngFrames": 19,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    },
+    {
+      "name": "惊讶",
+      "sourceFrames": [
+        9
+      ],
+      "physicalPngFrames": 15,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    },
+    {
+      "name": "微笑",
+      "sourceFrames": [
+        13
+      ],
+      "physicalPngFrames": 20,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    },
+    {
+      "name": "呆滞",
+      "sourceFrames": [
+        10
+      ],
+      "physicalPngFrames": 19,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    },
+    {
+      "name": "平静",
+      "sourceFrames": [
+        12
+      ],
+      "physicalPngFrames": 19,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    },
+    {
+      "name": "困倦",
+      "sourceFrames": [
+        12
+      ],
+      "physicalPngFrames": 21,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    },
+    {
+      "name": "难过",
+      "sourceFrames": [
+        12
+      ],
+      "physicalPngFrames": 20,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    },
+    {
+      "name": "生气",
+      "sourceFrames": [
+        13
+      ],
+      "physicalPngFrames": 19,
+      "allOriginalFrameDataExact": true,
+      "holdsBakedIntoRepeatedCells": true,
+      "fpsUnchanged": true,
+      "perFrameTimingDisabled": true,
+      "allDurationsZero": true,
+      "actualEditorPngAtlasExact": true,
+      "gifAllCellsSameDelay": true,
+      "endsTransparentAndStops": true
+    }
+  ],
+  "nineEffectsVerifiedInSeparateProcesses": true,
+  "latestSourceArtworkAndOrderPreserved": true,
+  "recoveryExtraCopyVerified": true
+}

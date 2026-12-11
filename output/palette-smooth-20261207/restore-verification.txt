@@ -1,0 +1,2 @@
+PASS: restored both original runtime files with matching SHA256 in D:\CodexTemp\palette-smooth-20261207\restore-verification
+Exit: 0

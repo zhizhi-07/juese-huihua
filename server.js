@@ -58,7 +58,8 @@ function pushBaseBody(project,previous){
 }
 function validProject(project){
   if(project?.sceneAssembly){try{require('./js/scene-assembly-model.js').validate(project.sceneAssembly);}catch{return false;}}
-  if(!project||!Array.isArray(project.layers)||!project.layers.length||project.layers.length>1024||!Array.isArray(project.spriteSheets)||project.spriteSheets.length>128)return false;
+  // 放开原 128 表 / 1024 图层上限，保留宽松安全上限与总像素保护
+  if(!project||!Array.isArray(project.layers)||project.layers.length>65536||!Array.isArray(project.spriteSheets)||project.spriteSheets.length>16384)return false;
   let pixels=0;
   for(const sheet of project.spriteSheets){if(!sheet||!Array.isArray(sheet.actions))return false;for(const action of sheet.actions){if(!action||!Array.isArray(action.frames))return false;for(const f of action.frames){if(!f||!Number.isSafeInteger(f.width)||!Number.isSafeInteger(f.height)||f.width<1||f.height<1||f.width>4096||f.height>4096)return false;pixels+=f.width*f.height;}}}
   return pixels<=16*1024*1024;
@@ -249,8 +250,18 @@ const server = http.createServer((req, res) => {
     });
 
     const stream = fs.createReadStream(filePath);
+    stream.on('error', err => {
+      if (!res.headersSent) {
+        res.writeHead(500);
+        res.end();
+      }
+    });
     stream.pipe(res);
   });
+});
+
+process.on('uncaughtException', err => {
+  console.error('[server error]', err);
 });
 
 server.listen(PORT, '0.0.0.0', () => {

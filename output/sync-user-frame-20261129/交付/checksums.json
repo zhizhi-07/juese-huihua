@@ -1,0 +1,66 @@
+[
+  {
+    "name": "frame-layout.json",
+    "sha256": "eb877e77a42871e0215d2e898893027453414412686664ad2b9d81c5bc7b2c2a"
+  },
+  {
+    "name": "house-parts.json",
+    "sha256": "da72bb7b1afd8a876706fe297ee5b26bc0f99e736dea0c719acb8e5d20a14144"
+  },
+  {
+    "name": "HouseStructure_Complete.png",
+    "sha256": "7b2eeb966f2c845f68b37b86384b9e19d7b9659740043bfcd9068fdb2eed741a"
+  },
+  {
+    "name": "HouseStructure_Complete.tres",
+    "sha256": "f8dca66e8b0457bfc65bae813cb9cf17e539bd577781ea3c7a19cab84a408fa4"
+  },
+  {
+    "name": "HouseStructure.png",
+    "sha256": "e6df84b7d64dae0c1b5d5a4529274b3335e5d52eaf2063ef739328ca004b5fc1"
+  },
+  {
+    "name": "HouseStructure.tres",
+    "sha256": "6374212f0d13968dfeb56f1fa9e655041d71a72ca3c7e876a6e5a560d2ab5bd2"
+  },
+  {
+    "name": "project.godot",
+    "sha256": "2d08c2930b9e911957cff830bfb1c3e6ad66ab5841286c72c6469b008dd02846"
+  },
+  {
+    "name": "README.md",
+    "sha256": "2fbf223256bfd71b8f76ca3ed42abcbc5ca9b78ac88ae21dee76e2eba255ebc5"
+  },
+  {
+    "name": "Skirting_FromUser.png",
+    "sha256": "511591efdfa2d05a0af2cd0e2fe79ae89ed70869dd93a330875582029dad5a4e"
+  },
+  {
+    "name": "Skirting_FromUser.tres",
+    "sha256": "9c226acac2b5a3133f0cf98dd108de7eb819e51ca8107be17c3b57fd96afb357"
+  },
+  {
+    "name": "UserFrame_Tiles.png",
+    "sha256": "5039dc50ac5b600b75bc2d27b78fcfcebd76fc01629d0ba1f1711379903dd54c"
+  },
+  {
+    "name": "UserRoom_8x8.tres",
+    "sha256": "bc7e54096dda1270fdb0b0c8387da11541150eb8f2a8a02ed698d461837e957b"
+  },
+  {
+    "name": "UserRoom.tscn",
+    "sha256": "50b1e5bec14b82415dd951c9800d18bc75a9ae8571ac1b9cd185854c545da8fa"
+  },
+  {
+    "name": "UserRoomComposite.png",
+    "sha256": "8b6c821a40f6dda900d5bcdb47f5249834522dd67ef60f7159f5846905824340"
+  },
+  {
+    "name": "UserWall.png",
+    "sha256": "a09a16d228b57a156c56f055cbea6e0e98eac2532837d46fe4ccf3be38a3f55b"
+  },
+  {
+    "name": "UserWood.png",
+    "sha256": "bf09bef486f9694844e3e0a3ff5b9b44f0660f3c17b845b7c254d314388605f5"
+  }
+]

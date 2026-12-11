@@ -1,0 +1,17 @@
+{
+  "originalExportError": "精灵表尺寸无效",
+  "afterExport": [
+    304,
+    16
+  ],
+  "frames": 19,
+  "removedEmptyFrames": [
+    20,
+    21
+  ],
+  "remainingFramePixelsExact": true,
+  "timingsUnchanged": true,
+  "twoIndependentLayersPreserved": true,
+  "atlasEveryCellExact": true,
+  "recoveryExtraCopyVerified": true
+}

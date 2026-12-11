@@ -1,0 +1,26 @@
+[
+  {
+    "matchedExisting": {
+      "x": 48,
+      "y": 8,
+      "name": "房屋结构 · 80×96模板原位重画"
+    },
+    "tile": 9
+  },
+  {
+    "matchedExisting": {
+      "x": 8,
+      "y": 16,
+      "name": "墙面 · 参考纹样无缝拼接"
+    },
+    "tile": 58
+  },
+  {
+    "matchedExisting": {
+      "x": 16,
+      "y": 16,
+      "name": "墙面 · 参考纹样无缝拼接"
+    },
+    "tile": 59
+  }
+]

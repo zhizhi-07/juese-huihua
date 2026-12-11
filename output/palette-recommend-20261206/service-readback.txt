@@ -1,0 +1,2 @@
+PASS: HTTP 200 exact SHA256 2d962a5df8ff8ecc7d62b4b653b86c1472642df1d3ae96c9045078c6941bb51b js/palette-recommend.js
+PASS: HTTP 200 exact SHA256 c1cb4beeb37226641c6ad5bc23705df520949b2d58cf6513e03a76a18175b5fc css/palette-recommend.css

@@ -1,0 +1,15 @@
+{
+  "existingExactMatchCount": 3,
+  "woodCellCount": 147,
+  "tileCount": 61,
+  "wallSourceCrop": [
+    8,
+    11,
+    32,
+    28
+  ],
+  "allVisiblePixelsMatchReference": true,
+  "wallCellCount": 72,
+  "tileSize": 8,
+  "visibleStructurePixelsChecked": 4130
+}

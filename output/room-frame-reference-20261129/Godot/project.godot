@@ -1,0 +1,15 @@
+[application]
+
+config/name="Reference Room 1 to 1"
+run/main_scene="res://ReferenceRoom.tscn"
+
+[display]
+
+window/size/viewport_width=540
+window/size/viewport_height=540
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.18431373, 0.23137255, 0.23921569, 1)

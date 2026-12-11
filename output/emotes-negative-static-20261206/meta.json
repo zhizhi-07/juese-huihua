@@ -1,0 +1,62 @@
+{
+  "etag": "\"07a6c22a44dfdb54be3918a4cb39a5f4ea91e6c07537dbc81a73a651d8f5c6be\"",
+  "sha256": "07a6c22a44dfdb54be3918a4cb39a5f4ea91e6c07537dbc81a73a651d8f5c6be",
+  "additions": [
+    {
+      "name": "烦躁",
+      "si": 25,
+      "li": 49,
+      "ei": 50,
+      "asset": "negative_0"
+    },
+    {
+      "name": "低落",
+      "si": 26,
+      "li": 51,
+      "ei": 52,
+      "asset": "negative_1"
+    },
+    {
+      "name": "委屈",
+      "si": 27,
+      "li": 53,
+      "ei": 54,
+      "asset": "negative_2"
+    },
+    {
+      "name": "好累",
+      "si": 28,
+      "li": 55,
+      "ei": 56,
+      "asset": "negative_3"
+    },
+    {
+      "name": "紧张",
+      "si": 29,
+      "li": 57,
+      "ei": 58,
+      "asset": "negative_4"
+    },
+    {
+      "name": "无聊",
+      "si": 30,
+      "li": 59,
+      "ei": 60,
+      "asset": "negative_5"
+    },
+    {
+      "name": "难受",
+      "si": 31,
+      "li": 61,
+      "ei": 62,
+      "asset": "negative_6"
+    },
+    {
+      "name": "尴尬",
+      "si": 32,
+      "li": 63,
+      "ei": 64,
+      "asset": "negative_7"
+    }
+  ]
+}

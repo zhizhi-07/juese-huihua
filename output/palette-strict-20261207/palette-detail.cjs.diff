@@ -1,0 +1,22 @@
+diff --git "a/C:\\Users\\Administrator\\Desktop\\\350\247\222\350\211\262\347\273\230\347\224\273\\output\\palette-strict-20261207\\before\\palette-detail.cjs" b/test/palette-detail.cjs
+index 49b1a8f..7372b54 100644
+--- "a/C:\\Users\\Administrator\\Desktop\\\350\247\222\350\211\262\347\273\230\347\224\273\\output\\palette-strict-20261207\\before\\palette-detail.cjs"
++++ b/test/palette-detail.cjs
+@@ -49,7 +49,8 @@ for (const [fn, r] of Object.entries(report.modes)) {
+   assert.equal(r.outputColors, 96, `${fn}: no automatic reduction to a smaller palette`);
+   assert.deepEqual(r.rareAccent, palette[41], `${fn}: single-pixel accent survives`);
+   assert.deepEqual(r.darkDetail, palette[1], `${fn}: dark detail is not forced into outline color`);
+-  assert.equal(r.contextualChanges, 0, `${fn}: mapping does not depend on background frequency`);
++  // Direct mapping remains context-free; strict structure mode intentionally uses nearby SOURCE pixels.
++  if(fn==='adaptOtterisk96')assert.equal(r.contextualChanges, 0, `${fn}: direct mapping is context-free`);
+   assert.equal(r.alpha[3], 73);
+   assert.deepEqual(r.alpha.slice(4), [11, 22, 33, 0]);
+ }
+@@ -58,4 +59,4 @@ assert.equal(count(explicit), 8, 'explicit reduction remains opt-in');
+ const direct = PE.adaptOtterisk96(image(palette));
+ const original = image(palette);
+ assert.deepEqual(direct.data, original.data);
+-console.log('PASS: 96 exact colors, dark shades, rare accents, background-independent mapping, alpha and explicit 8-color reduction.');
++console.log('PASS: 96 exact colors, dark shades, rare accents, context-free direct mapping, alpha and explicit 8-color reduction; structure mode tested by palette-strict.cjs.');
+warning: in the working copy of 'C:\Users\Administrator\Desktop\角色绘画\output\palette-strict-20261207\before\palette-detail.cjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test/palette-detail.cjs', LF will be replaced by CRLF the next time Git touches it

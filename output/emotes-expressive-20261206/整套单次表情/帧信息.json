@@ -1,0 +1,225 @@
+[
+  {
+    "name": "无语",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 20,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      180,
+      140,
+      140,
+      140,
+      440,
+      140,
+      140,
+      140,
+      440,
+      140,
+      140,
+      140,
+      260,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  },
+  {
+    "name": "高兴",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 13,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  },
+  {
+    "name": "惊讶",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 10,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      260,
+      120,
+      850,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  },
+  {
+    "name": "微笑",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 13,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      240,
+      140,
+      420,
+      60,
+      100,
+      480,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  },
+  {
+    "name": "呆滞",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 10,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      260,
+      180,
+      950,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  },
+  {
+    "name": "平静",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 12,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      480,
+      60,
+      100,
+      60,
+      540,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  },
+  {
+    "name": "困倦",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 12,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      260,
+      220,
+      500,
+      220,
+      500,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  },
+  {
+    "name": "难过",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 12,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      240,
+      160,
+      600,
+      130,
+      500,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  },
+  {
+    "name": "生气",
+    "frameSize": [
+      16,
+      16
+    ],
+    "frames": 13,
+    "durationsMs": [
+      150,
+      150,
+      150,
+      220,
+      150,
+      300,
+      70,
+      80,
+      480,
+      150,
+      150,
+      150,
+      10
+    ],
+    "loop": false,
+    "clearOnLastFrame": true
+  }
+]

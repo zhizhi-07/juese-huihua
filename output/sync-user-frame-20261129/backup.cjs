@@ -1,0 +1,2 @@
+const fs=require('node:fs'), crypto=require('node:crypto');
+(async()=>{const url='http://127.0.0.1:8765/api/project?id=scene-284b6a89-1371-49ab-a14c-b264a80c0e7c';const r=await fetch(url);if(!r.ok)throw Error(r.status);const b=Buffer.from(await r.arrayBuffer());fs.writeFileSync(__dirname+'/before.json',b);fs.writeFileSync(__dirname+'/before-meta.json',JSON.stringify({url,etag:r.headers.get('etag'),sha256:crypto.createHash('sha256').update(b).digest('hex')},null,2));console.log('BACKUP',b.length,r.headers.get('etag'));})();

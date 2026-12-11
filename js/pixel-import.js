@@ -1,5 +1,151 @@
 /* Native image resizing and a small median-cut palette, entirely local. */
 window.PE=window.PE||{};
+// Otterisk 96 by Otterisk: https://lospec.com/palette-list/otterisk-96
+PE.otterisk96=["2f3b3d","464b4f","5c6163","7b7d77","999991","b5b2ac","d4d0cd","ebf0ee","57483b","6e5f4d","8a7b63","a3987a","bdb395","d6d0b0","614257","7a586a","997482","b39196","c9adab","decbbf","444a66","566178","6c8091","839ea6","99bab5","bed4c8","5e4452","80575b","9e7565","ba9273","d1ae8a","5c4644","785a55","9c756a","b89184","ccad9b","8f3648","b04a58","cc6764","e38674","e8a68e","ebcbbc","8a3c24","9e5333","bd6f42","d48d57","e0ac6c","e8cd97","855c22","9e7a36","ba9745","ccb45c","e3d176","e6dfa1","32571d","4b6c2e","6d8740","8aa355","aabd68","cfd496","255461","346c70","4d8a7e","68a88e","8ac290","b7d9a9","255269","336c7a","438c91","5ba9a4","80c2ac","abdbb8","364996","4761ad","5782ba","709fcf","8cbade","add6e0","46449c","5d59b3","7c75c9","a08fdb","c0aae3","d6caeb","683b8a","864ea6","a46abd","c385d6","d8a3e3","e8c5e6","85347a","a8487f","c4668c","db84a1","e6a3af","ebc7ca"].map(hex=>[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)));
+PE._rgbToOklab=function(r,g,b){
+  const lin=v=>{v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;};
+  const R=lin(r),G=lin(g),B=lin(b);
+  const l=Math.cbrt(0.4122214708*R+0.5363325363*G+0.0514459929*B);
+  const m=Math.cbrt(0.2119034982*R+0.6806995451*G+0.1073969566*B);
+  const s=Math.cbrt(0.0883024619*R+0.2817188376*G+0.6299787005*B);
+  return [0.2104542553*l+0.7936177850*m-0.0040720468*s,1.9779984951*l-2.4285922050*m+0.4505937099*s,0.0259040371*l+0.7827717662*m-0.8086757660*s];
+};
+PE._otterisk96Lab=PE.otterisk96.map(rgb=>{const lab=PE._rgbToOklab(rgb[0],rgb[1],rgb[2]);return {rgb,lab,c:Math.hypot(lab[1],lab[2]),key:(rgb[0]<<16)|(rgb[1]<<8)|rgb[2]};});
+PE.adaptOtterisk96=function(image){
+  const d=image.data,labList=PE._otterisk96Lab;
+  const mapped=new Map(labList.map(p=>[p.key,p.rgb]));
+  // Map each source color independently; frequency must not erase small details.
+  for(let i=0;i<d.length;i+=4){
+    if(!d[i+3])continue;
+    const key=(d[i]<<16)|(d[i+1]<<8)|d[i+2];
+    let chosen=mapped.get(key);
+    if(!chosen){
+      const lab=PE._rgbToOklab(d[i],d[i+1],d[i+2]),cSrc=Math.hypot(lab[1],lab[2]);
+      let best=Infinity;
+      for(const p of labList){
+        const dL=p.lab[0]-lab[0],da=p.lab[1]-lab[1],db=p.lab[2]-lab[2];
+        let dist=dL*dL+2.2*(da*da+db*db);
+        if(cSrc>0.042&&p.c<0.016)dist+=0.012;
+        if(cSrc<0.024&&p.c>0.025)dist+=0.015;
+        if(dist<best){best=dist;chosen=p.rgb;}
+      }
+      mapped.set(key,chosen);
+    }
+    d.set(chosen,i);
+  }
+  return image;
+};
+// Prune rare anti-alias fringe colors into the closest major color already present in the image (in OKLAB).
+PE.pruneRareColors=function(image,maxColors=0){
+  const d=image.data,counts=new Map();let totalOpaque=0;
+  for(let i=0;i<d.length;i+=4){
+    if(!d[i+3])continue;
+    totalOpaque++;
+    const k=(d[i]<<16)|(d[i+1]<<8)|d[i+2];
+    counts.set(k,(counts.get(k)||0)+1);
+  }
+  if(counts.size<=2)return image;
+  const entries=[...counts.entries()].sort((a,b)=>b[1]-a[1]).map(([k,count])=>{
+    const rgb=[k>>>16,(k>>>8)&255,k&255];
+    return {k,count,rgb,lab:PE._rgbToOklab(rgb[0],rgb[1],rgb[2])};
+  });
+  const targetMax=maxColors>0?maxColors:18;
+  const minMajorCount=maxColors>0?1:Math.max(4,Math.round(totalOpaque*0.0045));
+  const majors=[];
+  for(const e of entries){
+    if(majors.length<targetMax&&(e.count>=minMajorCount||majors.length<Math.min(8,targetMax)))majors.push(e);
+  }
+  if(!majors.length||majors.length>=entries.length)return image;
+  const remap=new Map();
+  for(const m of majors)remap.set(m.k,m.rgb);
+  for(const e of entries){
+    if(remap.has(e.k))continue;
+    let best=Infinity,chosen=majors[0].rgb;
+    for(const m of majors){
+      const dL=m.lab[0]-e.lab[0],da=m.lab[1]-e.lab[1],db=m.lab[2]-e.lab[2];
+      const dist=dL*dL+1.8*(da*da+db*db);
+      if(dist<best){best=dist;chosen=m.rgb;}
+    }
+    // In auto mode (maxColors===0), ONLY absorb nearby anti-alias fringe noise; NEVER erase distinct small accents (e.g. a red rose or purple flower on a brown shelf)!
+    if(maxColors===0&&best>=0.016){remap.set(e.k,e.rgb);continue;}
+    remap.set(e.k,chosen);
+  }
+  for(let i=0;i<d.length;i+=4){
+    if(!d[i+3])continue;
+    const col=remap.get((d[i]<<16)|(d[i+1]<<8)|d[i+2]);
+    if(col)d.set(col,i);
+  }
+  return image;
+};
+// Strict palette assignment with edge-aware local label consistency, never RGB blending.
+PE.adaptOtterisk96Cozy=function(image,maxColors=0){
+  const d=image.data,w=image.width,h=image.height,n=d.length/4,palette=PE._otterisk96Lab;
+  if(!Number.isInteger(w)||!Number.isInteger(h)||w*h!==n){
+    const mapped=PE.adaptOtterisk96(image);
+    return maxColors>0?PE.pruneRareColors(mapped,maxColors):mapped;
+  }
+  const exact=new Map(palette.map((p,i)=>[p.key,i])),cache=new Map(),source=new Array(n),labels=new Uint8Array(n);
+  function cost(rec,label){
+    const p=palette[label],dL=p.lab[0]-rec.lab[0],da=p.lab[1]-rec.lab[1],db=p.lab[2]-rec.lab[2];
+    let value=dL*dL+2.2*(da*da+db*db);
+    if(rec.c>0.042&&p.c<0.016)value+=0.012;
+    if(rec.c<0.024&&p.c>0.025)value+=0.015;
+    return value;
+  }
+  for(let i=0;i<n;i++){
+    const at=i*4;if(!d[at+3])continue;
+    const key=(d[at]<<16)|(d[at+1]<<8)|d[at+2];let rec=cache.get(key);
+    if(!rec){
+      const lab=PE._rgbToOklab(d[at],d[at+1],d[at+2]);
+      rec={lab,c:Math.hypot(lab[1],lab[2]),locked:exact.has(key),options:[]};
+      if(rec.locked)rec.options=[exact.get(key)];
+      else{
+        const ranked=[];
+        for(let label=0;label<96;label++){
+          const value=cost(rec,label);let j=0;while(j<ranked.length&&ranked[j].value<=value)j++;
+          if(j<4){ranked.splice(j,0,{label,value});if(ranked.length>4)ranked.pop();}
+        }
+        rec.options=ranked.map(p=>p.label);
+      }
+      cache.set(key,rec);
+    }
+    source[i]=rec;labels[i]=rec.options[0];
+  }
+  const horizontal=new Float32Array(n),vertical=new Float32Array(n),scale=0.012*0.012;
+  function similarity(a,b){
+    if(!a||!b)return 0;
+    const dl=a.lab[0]-b.lab[0],da=a.lab[1]-b.lab[1],db=a.lab[2]-b.lab[2];
+    return Math.exp(-(dl*dl+2.2*(da*da+db*db))/scale);
+  }
+  for(let i=0;i<n;i++)if(source[i]){
+    if(i%w<w-1)horizontal[i]=similarity(source[i],source[i+1]);
+    if(i+w<n)vertical[i]=similarity(source[i],source[i+w]);
+  }
+  // Only similar SOURCE neighbors constrain labels; outlines and distinct single-pixel accents stay separate.
+  for(let pass=0;pass<6;pass++){
+    let changed=0;
+    for(let step=0;step<n;step++){
+      const i=pass%2?n-1-step:step,rec=source[i];if(!rec||rec.locked)continue;
+      const neighbors=[];
+      if(i%w)neighbors.push([i-1,horizontal[i-1]]);
+      if(i%w<w-1)neighbors.push([i+1,horizontal[i]]);
+      if(i>=w)neighbors.push([i-w,vertical[i-w]]);
+      if(i+w<n)neighbors.push([i+w,vertical[i]]);
+      const options=new Set(rec.options);
+      for(const [j,weight]of neighbors)if(weight>0.01)options.add(labels[j]);
+      let best=Infinity,chosen=labels[i];
+      for(const label of options){
+        let energy=cost(rec,label);
+        for(const [j,weight]of neighbors)if(label!==labels[j])energy+=0.0032*weight;
+        if(energy<best){best=energy;chosen=label;}
+      }
+      if(chosen!==labels[i]){labels[i]=chosen;changed++;}
+    }
+    if(!changed)break;
+  }
+  for(let i=0;i<n;i++)if(source[i])d.set(palette[labels[i]].rgb,i*4);
+  return maxColors>0?PE.pruneRareColors(image,maxColors):image;
+};
 PE.quantizeImage=function(image,maxColors){
   if(!Number.isInteger(maxColors)||(maxColors!==0&&(maxColors<2||maxColors>64)))throw new Error('颜色数量需为 0（保留原色）或 2–64');
   const histogram=new Map(),d=image.data;
@@ -61,21 +207,50 @@ PE.hairThreeGrayImage=function(image){
   return image;
 };
 // Existing pixel art defaults to nearest-neighbor; photos can explicitly select smooth reduction.
+PE.cleanAIImage=function(source,width,height){
+  const d=source.data,histogram=new Map();
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>=128){const k=(d[i]<<16)|(d[i+1]<<8)|d[i+2];histogram.set(k,(histogram.get(k)||0)+1);}
+  const bins=new Map(),mapped=new Map();
+  for(const [k] of [...histogram].sort((a,b)=>b[1]-a[1])){
+    const rgb=[k>>>16,(k>>>8)&255,k&255],cell=rgb.map(v=>Math.floor(v/32));let best=24*24,color=null;
+    for(let r=-1;r<=1;r++)for(let g=-1;g<=1;g++)for(let b=-1;b<=1;b++)for(const c of bins.get([cell[0]+r,cell[1]+g,cell[2]+b].join(','))||[]){const distance=rgb.reduce((n,v,i)=>n+(v-c[i])**2,0);if(distance<=best){best=distance;color=c;}}
+    if(!color){color=rgb;const bin=cell.join(',');if(!bins.has(bin))bins.set(bin,[]);bins.get(bin).push(color);}mapped.set(k,color);
+  }
+  const result=new ImageData(width,height),sw=source.width,sh=source.height;
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const votes=new Map();let total=0,opaque=0;
+    const left=x*sw/width,right=(x+1)*sw/width,top=y*sh/height,bottom=(y+1)*sh/height;
+    for(let sy=Math.floor(top);sy<Math.ceil(bottom);sy++)for(let sx=Math.floor(left);sx<Math.ceil(right);sx++){
+      const weight=(Math.min(sx+1,right)-Math.max(sx,left))*(Math.min(sy+1,bottom)-Math.max(sy,top));total+=weight;
+      const i=(sy*sw+sx)*4;if(d[i+3]<128)continue;opaque+=weight;const c=mapped.get((d[i]<<16)|(d[i+1]<<8)|d[i+2]);votes.set(c,(votes.get(c)||0)+weight);
+    }
+    if(opaque<total/2)continue;let color=null,best=-1;for(const [c,weight] of votes)if(weight>best){best=weight;color=c;}if(color)result.data.set([...color,255],(y*width+x)*4);
+  }return result;
+};
+PE.resizeAIShape=function(source,width,height){
+ const out=new ImageData(width,height),d=source.data,sw=source.width,sh=source.height;
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const cx=(x+.5)*sw/width,cy=(y+.5)*sh/height,radius=Math.max(0,Math.floor(Math.min(sw/width,sh/height)*.18)),channels=[[],[],[],[]];
+  for(let sy=Math.max(0,Math.floor(cy)-radius);sy<=Math.min(sh-1,Math.floor(cy)+radius);sy++)for(let sx=Math.max(0,Math.floor(cx)-radius);sx<=Math.min(sw-1,Math.floor(cx)+radius);sx++){const i=(sy*sw+sx)*4;channels[3].push(d[i+3]);if(d[i+3]>=128)for(let c=0;c<3;c++)channels[c].push(d[i+c]);}
+  const median=a=>{a.sort((a,b)=>a-b);return a[Math.floor(a.length/2)]||0},i=(y*width+x)*4;if(median(channels[3])<128)continue;for(let c=0;c<3;c++)out.data[i+c]=median(channels[c]);out.data[i+3]=255;
+ }return PE.cleanAIImage(out,width,height);
+};
+
 PE.imageToPixels=function(image,crop,width,{pixelize=true,colors=0,sampling='nearest',keyColor=null,palette='original',flipX=false,flipY=false,preserveThin=false,keepSource=false}={}){
   if(!crop||![crop.x,crop.y,crop.w,crop.h,width].every(Number.isSafeInteger)||crop.w<1||crop.h<1||crop.w>16384||crop.h>16384||crop.w*crop.h>16*1024*1024||crop.x>=image.width||crop.y>=image.height||crop.x+crop.w<=0||crop.y+crop.h<=0)throw new Error('裁选范围无效或与原图没有交集（最大1600万像素）');
   if(keepSource){width=crop.w;pixelize=false;sampling='nearest';palette='original';preserveThin=false;}
   const height=Math.max(1,Math.round(crop.h*width/crop.w)),limit=keepSource?16384:512;
   if(width<1||width>limit||height>limit)throw new Error('输出宽高需要在 1–'+limit+' 像素之间');
-  if(!['nearest','smooth'].includes(sampling)||!['original','hair-gray','hair-gray-three'].includes(palette))throw new Error('采样方式或色板无效');
+  if(!['nearest','smooth','ai-clean'].includes(sampling)||!['original','otterisk-96','otterisk-96-cozy','hair-gray','hair-gray-three'].includes(palette))throw new Error('采样方式或色板无效');
   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-  const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=sampling==='smooth'&&(width!==crop.w||height!==crop.h);ctx.imageSmoothingQuality='high';
+  const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=(sampling==='smooth'||sampling==='ai-clean')&&(width!==crop.w||height!==crop.h);ctx.imageSmoothingQuality='high';
   const source=document.createElement('canvas');source.width=crop.w;source.height=crop.h;
   const cropped=source.getContext('2d');cropped.imageSmoothingEnabled=false;
   cropped.translate(flipX?crop.w:0,flipY?crop.h:0);cropped.scale(flipX?-1:1,flipY?-1:1);cropped.drawImage(image,-crop.x,-crop.y);cropped.resetTransform();
   // Crop overflow stays transparent; key before resampling to avoid black fringes.
   if(keyColor)cropped.putImageData(PE.removeImageColor(cropped.getImageData(0,0,crop.w,crop.h),keyColor),0,0);
   ctx.drawImage(source,0,0,crop.w,crop.h,0,0,width,height);
-  const pixels=ctx.getImageData(0,0,width,height);
+  const pixels=sampling==='ai-clean'?PE.resizeAIShape(cropped.getImageData(0,0,crop.w,crop.h),width,height):ctx.getImageData(0,0,width,height);
   if(preserveThin&&sampling==='nearest'&&pixelize&&(width<crop.w||height<crop.h)){
     const original=cropped.getImageData(0,0,crop.w,crop.h).data;
     // Retain thin opaque strokes that nearest-neighbor misses inside each destination pixel's footprint.
@@ -89,9 +264,32 @@ PE.imageToPixels=function(image,crop,width,{pixelize=true,colors=0,sampling='nea
       if(best>=0)pixels.data.set(original.subarray(best,best+4),i);
     }
   }
+  if(palette==='otterisk-96')return colors>0?PE.pruneRareColors(PE.adaptOtterisk96(pixels),colors):PE.adaptOtterisk96(pixels);
+  if(palette==='otterisk-96-cozy')return PE.adaptOtterisk96Cozy(pixels,colors);
   if(palette==='hair-gray')return PE.hairGrayImage(pixels);
   if(palette==='hair-gray-three')return PE.hairThreeGrayImage(pixels);
   return pixelize?PE.quantizeImage(pixels,colors):pixels;
+};
+PE.cropImageToData=function(image,crop,{flipX=false,flipY=false,keyColor=null}={}){
+  if(!crop||![crop.x,crop.y,crop.w,crop.h].every(Number.isSafeInteger)||crop.w<1||crop.h<1||crop.w>16384||crop.h>16384||crop.w*crop.h>16*1024*1024||crop.x>=image.width||crop.y>=image.height||crop.x+crop.w<=0||crop.y+crop.h<=0)throw new Error('裁选范围无效或与原图没有交集（最大1600万像素）');
+  const source=document.createElement('canvas');source.width=crop.w;source.height=crop.h;
+  const ctx=source.getContext('2d');ctx.imageSmoothingEnabled=false;
+  ctx.translate(flipX?crop.w:0,flipY?crop.h:0);ctx.scale(flipX?-1:1,flipY?-1:1);ctx.drawImage(image,-crop.x,-crop.y);ctx.resetTransform();
+  const data=ctx.getImageData(0,0,crop.w,crop.h);
+  return keyColor?PE.removeImageColor(data,keyColor):data;
+};
+PE.gridSnapImage=function(image,crop,grid,{mode='medoid',elastic=false,cleanupDelta=14,colors=0,palette='original',keyColor=null,flipX=false,flipY=false}={}){
+  if(typeof PE.snapPixelGrid!=='function')throw new Error('未加载网格转真像素模块');
+  const cropped=PE.cropImageToData(image,crop,{flipX,flipY,keyColor});
+  const snapped=PE.snapPixelGrid(cropped,grid,{mode,elastic,cleanupDelta});
+  let pixels=snapped.imageData;
+  if(pixels.width>512||pixels.height>512)throw new Error('网格还原后尺寸为 '+pixels.width+' × '+pixels.height+'，超过 512 上限；请增大格子宽度或先裁选局部');
+  if(palette==='otterisk-96')pixels=colors>0?PE.pruneRareColors(PE.adaptOtterisk96(pixels),colors):PE.adaptOtterisk96(pixels);
+  else if(palette==='otterisk-96-cozy')pixels=PE.adaptOtterisk96Cozy(pixels,colors);
+  else if(palette==='hair-gray')pixels=PE.hairGrayImage(pixels);
+  else if(palette==='hair-gray-three')pixels=PE.hairThreeGrayImage(pixels);
+  else if(colors>0)pixels=PE.quantizeImage(pixels,colors);
+  return {...snapped,imageData:pixels};
 };
 PE.addImageLayer=function(app,pixels,name,position){
   const p=app.project,frame=p.getCurrentFrame();
@@ -210,72 +408,168 @@ document.addEventListener('DOMContentLoaded',()=>{
   imageTools.querySelector('[data-edit-black]').onclick=()=>editCurrent(p=>PE.removeImageColor(p,{rgb:[48,48,48],tolerance:66,neutralOnly:true}),'去黑色人形');
   menu.addEventListener('click',e=>{if(e.target.closest('button'))menu.open=false;});
   const dialog=document.createElement('dialog');dialog.className='advanced-dialog pixel-import-dialog';dialog.setAttribute('aria-label','上传图片与裁选');
-  dialog.innerHTML=`<div class="dialog-title"><h2>上传图片 · 裁选 / 转像素</h2><button type="button" data-close class="studio-button">关闭</button></div>
-    <label>选择图片（也可直接把图片从外部拖进窗口） <input type="file" accept="image/png,image/jpeg,image/webp" aria-label="上传源图片"></label>
-    <p><label><input type="checkbox" data-hd>高清图片图层（保留原图，无损缩放）</label><br>勾选后，尺寸只控制图片在画布上占多大；不减色、不像素化。放入后直接在主画布逐源像素绘画、擦除与框选（编辑最大512×512），其他图层仍作位置参考。</p>
+  dialog.innerHTML=`<div class="dialog-title"><h2>上传图片 · 网格转真像素 / 裁选</h2><button type="button" data-close class="studio-button">关闭</button></div>
+    <label>选择图片（也可直接把图片拖进窗口） <input type="file" accept="image/png,image/jpeg,image/webp" aria-label="上传源图片"></label>
+    <div class="import-mode-tabs" role="tablist" aria-label="导入模式">
+      <button type="button" class="import-mode-tab active" data-mode="grid" role="tab" aria-selected="true"><strong>① 网格转真像素</strong><span>截图 / AI像素图 · 自动还原 1:1</span></button>
+      <button type="button" class="import-mode-tab" data-mode="exact" role="tab" aria-selected="false"><strong>② 原样 1:1</strong><span>纯像素素材 · 不缩放不改色</span></button>
+      <button type="button" class="import-mode-tab" data-mode="scale" role="tab" aria-selected="false"><strong>③ 普通缩放 / 高清</strong><span>照片 / 大图 · 手动设宽度</span></button>
+    </div>
     <div class="image-crop-area"><section><h3>原图：拖动框选 · 框内移动 · 右下角缩放</h3><canvas data-source aria-label="原图裁选"></canvas>
-    <div class="crop-fields"><label>X <input type="number" min="-16384" value="0" aria-label="裁选 X"></label><label>Y <input type="number" min="-16384" value="0" aria-label="裁选 Y"></label><label>宽 <input type="number" min="1" value="1" aria-label="裁选宽度"></label><label>高 <input type="number" min="1" value="1" aria-label="裁选高度"></label></div>
-    <button type="button" data-all class="studio-button">选整张图</button><button type="button" data-reselect class="studio-button" aria-pressed="false">重新框选</button>
-    <div class="pixel-import-controls"><select data-row aria-label="精灵方向"><option value="0">正面</option><option value="1">左侧</option><option value="2">右侧</option><option value="3">背面</option></select><select data-column aria-label="精灵帧"><option value="0">第1帧</option><option value="1" selected>第2帧</option><option value="2">第3帧</option></select><button type="button" data-cell class="studio-button">按3×4精灵格裁选</button></div>
-    </section><section><h3>导入预览</h3><canvas data-preview aria-label="裁选结果预览"></canvas></section></div>
-    <div class="pixel-import-controls"><label><input type="checkbox" data-exact checked>原样放进画布 · 纯像素 1:1（不缩放、不减色、不改色板）</label></div>
-    <div class="pixel-import-controls"><label><span data-width-label>像素宽度</span> <input type="number" min="1" max="512" value="32" aria-label="像素宽度"></label><button type="button" data-fit class="studio-button">适合当前画布</button>
-    <label><input type="checkbox" data-pixel>转成像素图</label><label>颜色 <select data-colors aria-label="颜色数量"><option value="0" selected>保留原图颜色</option><option>8</option><option>16</option><option>32</option><option>64</option></select></label>
-    <label>缩小方式 <select data-sampling aria-label="缩小方式"><option value="nearest">最近邻（保留像素形状）</option><option value="smooth">平滑缩小（照片 / 大图）</option></select></label>
-    <label>色板 <select data-palette aria-label="输出色板"><option value="original">原色</option><option value="hair-gray">灰色去色（保留阴影）</option><option value="hair-gray-three">头发规则灰色（三色）</option></select></label></div>
-    <div class="pixel-import-controls"><button type="button" data-flip-x class="studio-button" aria-pressed="false">水平翻转</button><button type="button" data-flip-y class="studio-button" aria-pressed="false">上下翻转</button><label><input type="checkbox" data-thin aria-label="保细线轮廓">保细线轮廓（可能增粗，默认关闭）</label><button type="button" data-photo class="studio-button">原图缩放（不做像素化）</button></div>
-    <div class="pixel-import-controls"><label><input type="checkbox" data-key>按颜色抠图</label><input type="color" data-key-color value="#303030" aria-label="抠除颜色"><button type="button" data-pick class="studio-button" aria-pressed="false">从原图取色</button><label>容差 <input type="number" data-tolerance value="32" min="0" max="255" aria-label="抠图容差"></label><label><input type="checkbox" data-neutral>只抠灰黑</label><button type="button" data-black class="studio-button">去黑色人形</button></div>
-    <p>灰色去色：按原图亮度转灰，保留高光、阴影、深色描边与透明度，不限制为三色。头发规则灰色（三色）：描边 #777777 · 阴影 #B2B2B2 · 底色 #D1D1D1。裁框可拖出原图，外部留透明边；高清素材可用原图缩放保留半透明，不减色。预览不改原文件。</p>
-    <p>原样放进画布：裁框里的像素原封不动复制进来，不缩放、不量化颜色、不改色板，原图 24 × 16 放进来就是 24 × 16。纯像素图（自己画的、Aseprite 导出的）选这个就行，只有照片或大图才需要取消勾选改用缩放。</p>
-    <p data-status aria-live="polite">选择图片后可框选局部，再调整尺寸和颜色。</p><div class="image-import-actions"><button type="button" data-place class="studio-button save-primary" disabled>放到当前画布</button><button type="button" data-import class="studio-button" disabled>新建独立素材</button></div>
-    <p>放入后拖动图片移动，拖动右下角白色方块等比缩放。取消选中后，用“移动 / 缩放”点回图片；方向键微调，Ctrl+Z 撤销。</p>`;
+    <div class="import-source-actions"><button type="button" data-all class="studio-button">选整张图</button><button type="button" data-reselect class="studio-button" aria-pressed="false">重新框选</button><label data-grid-overlay-wrap><input type="checkbox" data-grid-overlay checked>显示识别网格线</label></div>
+    </section><section><div class="import-preview-head"><h3>真像素预览</h3><span class="import-size-badge" data-size-badge>等待选图</span></div><canvas data-preview aria-label="裁选结果预览"></canvas></section></div>
+    <section class="import-mode-panel" data-panel="grid">
+      <div class="pixel-import-controls">
+        <button type="button" data-auto-grid class="studio-button">重新自动识别网格</button>
+        <label>格子宽 <input type="number" data-cell-w min="1" max="64" step="0.05" value="4" aria-label="网格格子宽度"></label>
+        <button type="button" data-cell-dec class="studio-button import-step-btn" title="格子宽 -0.05">−</button>
+        <button type="button" data-cell-inc class="studio-button import-step-btn" title="格子宽 +0.05">+</button>
+        <label><input type="checkbox" data-cell-square checked>正方形格</label>
+        <label data-cell-h-wrap hidden>格子高 <input type="number" data-cell-h min="1" max="64" step="0.05" value="4" aria-label="网格格子高度"></label>
+      </div>
+      <div class="pixel-import-controls">
+        <label>X偏移 <input type="number" data-off-x min="0" max="64" step="0.1" value="0" aria-label="网格X偏移"></label>
+        <label>Y偏移 <input type="number" data-off-y min="0" max="64" step="0.1" value="0" aria-label="网格Y偏移"></label>
+        <label>取色 <select data-grid-mode aria-label="格子取色方式"><option value="medoid" selected>智能保真（推荐）</option><option value="mode">纯净硬边（众数）</option><option value="center">格子中心点</option></select></label>
+        <label>噪点清理 <select data-grid-clean aria-label="近似噪点色合并"><option value="18" selected>轻度去噪（推荐）</option><option value="0">关闭（保留原色）</option><option value="28">强力合并</option><option value="40">极致精简</option></select></label>
+        <label title="适合像素略有歪斜的 AI 生成图"><input type="checkbox" data-grid-elastic>边缘微调</label>
+      </div>
+    </section>
+    <section class="import-mode-panel" data-panel="exact" hidden>
+      <p style="margin:2px 0">原样 1:1：裁框内的每个像素原封不动导入，不缩放、不减色、不改色板。适合自己画的或 Aseprite 导出的原生像素图。</p>
+    </section>
+    <section class="import-mode-panel" data-panel="scale" hidden>
+      <div class="pixel-import-controls">
+        <label><span data-width-label>像素宽度</span> <input type="number" min="1" max="512" value="32" aria-label="像素宽度"></label>
+        <button type="button" data-fit class="studio-button">适合当前画布</button>
+        <label>缩小方式 <select data-sampling aria-label="缩小方式"><option value="nearest">最近邻（保留像素形状）</option><option value="smooth">平滑缩小（照片 / 大图）</option><option value="ai-clean">AI 清理（近似色合并）</option></select></label>
+        <label><input type="checkbox" data-pixel checked>转成像素图</label>
+        <label><input type="checkbox" data-hd>高清图片图层（保留原图，无损缩放）</label>
+      </div>
+      <div class="pixel-import-controls">
+        <label><input type="checkbox" data-thin aria-label="保细线轮廓">保细线轮廓</label>
+        <button type="button" data-ai-clean class="studio-button">AI 图清理缩小</button>
+        <button type="button" data-photo class="studio-button">原图缩放（不做像素化）</button>
+      </div>
+    </section>
+    <details class="import-more"><summary>更多选项（抠图 / 色卡 / 翻转 / 裁选坐标 / 3×4 精灵格）</summary>
+      <div class="pixel-import-controls">
+        <label>色板 <select data-palette aria-label="输出色板"><option value="original">原色</option><option value="otterisk-96-cozy">Otterisk 96 氛围（严格限色·护结构）</option><option value="otterisk-96">Otterisk 96（直接匹配）</option><option value="hair-gray">灰色去色（保留阴影）</option><option value="hair-gray-three">头发规则灰色（三色）</option></select></label>
+        <button type="button" data-adapt class="studio-button">96色氛围（护结构）</button>
+        <label>颜色数 <select data-colors aria-label="颜色数量"><option value="0" selected>不额外减色</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option><option>64</option></select></label>
+        <button type="button" data-flip-x class="studio-button" aria-pressed="false">水平翻转</button>
+        <button type="button" data-flip-y class="studio-button" aria-pressed="false">上下翻转</button>
+      </div>
+      <div class="pixel-import-controls">
+        <label><input type="checkbox" data-key>按颜色抠图</label><input type="color" data-key-color value="#303030" aria-label="抠除颜色"><button type="button" data-pick class="studio-button" aria-pressed="false">从原图取色</button><label>容差 <input type="number" data-tolerance value="32" min="0" max="255" aria-label="抠图容差"></label><label><input type="checkbox" data-neutral>只抠灰黑</label><button type="button" data-black class="studio-button">去黑色人形</button>
+      </div>
+      <div class="crop-fields"><label>X <input type="number" min="-16384" value="0" aria-label="裁选 X"></label><label>Y <input type="number" min="-16384" value="0" aria-label="裁选 Y"></label><label>宽 <input type="number" min="1" value="1" aria-label="裁选宽度"></label><label>高 <input type="number" min="1" value="1" aria-label="裁选高度"></label></div>
+      <div class="pixel-import-controls"><select data-row aria-label="精灵方向"><option value="0">正面</option><option value="1">左侧</option><option value="2">右侧</option><option value="3">背面</option></select><select data-column aria-label="精灵帧"><option value="0">第1帧</option><option value="1" selected>第2帧</option><option value="2">第3帧</option></select><button type="button" data-cell class="studio-button">按3×4精灵格裁选</button></div>
+    </details>
+    <p data-status aria-live="polite">拖入或选择一张截图/像素图，自动识别像素网格并还原为 1:1 真像素。</p>
+    <div class="image-import-actions"><button type="button" data-place class="studio-button save-primary" disabled>放到当前画布</button><button type="button" data-import class="studio-button" disabled>新建独立素材</button></div>`;
   document.body.append(dialog);
   const file=dialog.querySelector('input[type=file]'),width=dialog.querySelector('[aria-label="像素宽度"]'),colors=dialog.querySelector('[data-colors]'),sampling=dialog.querySelector('[data-sampling]'),pixelize=dialog.querySelector('[data-pixel]'),sourceCanvas=dialog.querySelector('[data-source]'),preview=dialog.querySelector('[data-preview]'),status=dialog.querySelector('[data-status]'),place=dialog.querySelector('[data-place]'),submit=dialog.querySelector('[data-import]'),fields=[...dialog.querySelectorAll('.crop-fields input')];
   const palette=dialog.querySelector('[data-palette]'),key=dialog.querySelector('[data-key]'),keyColor=dialog.querySelector('[data-key-color]'),tolerance=dialog.querySelector('[data-tolerance]'),neutral=dialog.querySelector('[data-neutral]'),pick=dialog.querySelector('[data-pick]');
   const flipX=dialog.querySelector('[data-flip-x]'),flipY=dialog.querySelector('[data-flip-y]'),thin=dialog.querySelector('[data-thin]'),reselect=dialog.querySelector('[data-reselect]');
-  const hd=dialog.querySelector('[data-hd]'),exact=dialog.querySelector('[data-exact]'),fitButton=dialog.querySelector('[data-fit]');
+  const hd=dialog.querySelector('[data-hd]'),sizeBadge=dialog.querySelector('[data-size-badge]');
+  const modeTabs=[...dialog.querySelectorAll('.import-mode-tab')],modePanels=[...dialog.querySelectorAll('.import-mode-panel')];
+  const gridOverlayToggle=dialog.querySelector('[data-grid-overlay]'),gridOverlayWrap=dialog.querySelector('[data-grid-overlay-wrap]');
+  const cellWInput=dialog.querySelector('[data-cell-w]'),cellHInput=dialog.querySelector('[data-cell-h]'),cellHWrap=dialog.querySelector('[data-cell-h-wrap]'),cellSquare=dialog.querySelector('[data-cell-square]');
+  const offXInput=dialog.querySelector('[data-off-x]'),offYInput=dialog.querySelector('[data-off-y]'),gridModeSelect=dialog.querySelector('[data-grid-mode]'),gridCleanSelect=dialog.querySelector('[data-grid-clean]'),gridElastic=dialog.querySelector('[data-grid-elastic]');
   let image=null,filename='',loading=false,crop=null,pixels=null,start=null,picking=false,selectAgain=false;
-  function applyExactState(){
-    if(!exact.checked)return;
-    hd.checked=false;pixelize.checked=false;sampling.value='nearest';palette.value='original';colors.value='0';thin.checked=false;
+  let activeMode='grid',lastGridResult=null,lastDetectedConfidence=1;
+  function setMode(mode){
+    if(!['grid','exact','scale'].includes(mode))return;
+    activeMode=mode;
+    for(const tab of modeTabs){const on=tab.dataset.mode===mode;tab.classList.toggle('active',on);tab.setAttribute('aria-selected',String(on));}
+    for(const panel of modePanels)panel.hidden=panel.dataset.panel!==mode;
+    gridOverlayWrap.style.display=mode==='grid'?'flex':'none';
+    if(mode!=='scale')hd.checked=false;
+    try{localStorage.setItem('pe.importMode',mode);}catch(error){}
+    drawSource();render();
   }
-  function rememberExact(){
-    try{localStorage.setItem('pe.imageExact',exact.checked?'1':'0');}catch(error){}
-  }
-  try{if(localStorage.getItem('pe.imageExact')==='0')exact.checked=false;}catch(error){}
-  applyExactState();
+  try{const savedMode=localStorage.getItem('pe.importMode');if(['grid','exact','scale'].includes(savedMode))activeMode=savedMode;}catch(error){}
+  for(const tab of modeTabs)tab.onclick=()=>setMode(tab.dataset.mode);
+  setMode(activeMode);
   trigger.onclick=()=>dialog.showModal();dialog.querySelector('[data-close]').onclick=()=>dialog.close();
   function drawSource(){
-    if(!image)return;const scale=Math.min(360/image.width,200/image.height);sourceCanvas.width=Math.max(1,Math.round(image.width*scale));sourceCanvas.height=Math.max(1,Math.round(image.height*scale));
-    const ctx=sourceCanvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(image,0,0,sourceCanvas.width,sourceCanvas.height);ctx.strokeStyle='#227865';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.strokeRect(crop.x*sourceCanvas.width/image.width,crop.y*sourceCanvas.height/image.height,crop.w*sourceCanvas.width/image.width,crop.h*sourceCanvas.height/image.height);
-    ctx.setLineDash([]);ctx.fillStyle='#fff';const x=(crop.x+crop.w)*sourceCanvas.width/image.width,y=(crop.y+crop.h)*sourceCanvas.height/image.height;ctx.fillRect(x-4,y-4,8,8);ctx.strokeRect(x-4,y-4,8,8);
+    if(!image)return;const scale=Math.min(360/image.width,240/image.height);sourceCanvas.width=Math.max(1,Math.round(image.width*scale));sourceCanvas.height=Math.max(1,Math.round(image.height*scale));
+    const ctx=sourceCanvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(image,0,0,sourceCanvas.width,sourceCanvas.height);
+    const sx=sourceCanvas.width/image.width,sy=sourceCanvas.height/image.height;
+    if(activeMode==='grid'&&gridOverlayToggle.checked&&lastGridResult&&!start){
+      ctx.save();
+      ctx.beginPath();ctx.rect(crop.x*sx,crop.y*sy,crop.w*sx,crop.h*sy);ctx.clip();
+      ctx.strokeStyle='rgba(0,220,110,0.55)';ctx.lineWidth=1;
+      for(const x of lastGridResult.xCuts){const px=Math.round((crop.x+x)*sx)+0.5;ctx.beginPath();ctx.moveTo(px,crop.y*sy);ctx.lineTo(px,(crop.y+crop.h)*sy);ctx.stroke();}
+      for(const y of lastGridResult.yCuts){const py=Math.round((crop.y+y)*sy)+0.5;ctx.beginPath();ctx.moveTo(crop.x*sx,py);ctx.lineTo((crop.x+crop.w)*sx,py);ctx.stroke();}
+      ctx.restore();
+    }
+    ctx.strokeStyle='#227865';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.strokeRect(crop.x*sx,crop.y*sy,crop.w*sx,crop.h*sy);
+    ctx.setLineDash([]);ctx.fillStyle='#fff';const x=(crop.x+crop.w)*sx,y=(crop.y+crop.h)*sy;ctx.fillRect(x-4,y-4,8,8);ctx.strokeRect(x-4,y-4,8,8);
     fields.forEach((input,i)=>input.value=[crop.x,crop.y,crop.w,crop.h][i]);
   }
   function fit(){if(!crop)return;const f=app.project.getCurrentFrame();width.value=Math.max(1,Math.min(512,crop.w,f?.width||512,Math.floor((f?.height||512)*crop.w/crop.h)));}
-  function render(){
-    submit.disabled=place.disabled=true;pixels=null;
-    const exactMode=exact.checked;
-    colors.disabled=exactMode||hd.checked||!pixelize.checked||palette.value!=='original';thin.disabled=exactMode||hd.checked||!pixelize.checked||sampling.value!=='nearest';
-    pixelize.disabled=sampling.disabled=palette.disabled=exactMode||hd.checked;hd.disabled=exactMode;width.disabled=exactMode;
-    dialog.querySelector('[data-photo]').disabled=exactMode||hd.checked;
-    const widthLabel=exactMode?'原像素宽度（锁定）':hd.checked?'放置宽度':'像素宽度';
-    dialog.querySelector('[data-width-label]').textContent=widthLabel;width.setAttribute('aria-label',widthLabel);
-    if(!image||loading)return;
-    if(exactMode)width.value=crop.w;
+  function autoDetectGrid(){
+    if(!image||!crop||typeof PE.detectPixelGrid!=='function')return;
     try{
       const rgb=keyColor.value.match(/[a-f0-9]{2}/gi).map(v=>parseInt(v,16));
-      const w=exactMode?crop.w:Number(width.value),h=exactMode?crop.h:Math.max(1,Math.round(crop.h*w/crop.w));
-      if(exactMode&&(crop.w>512||crop.h>512))throw new Error('原样 1:1 单边上限 512 像素，这张是 '+crop.w+' × '+crop.h+'；可取消勾选「原样放进画布」改用缩放');
-      if(!Number.isSafeInteger(w)||w<1||w>512||h>512)throw new Error('放置或输出宽高需要在 1–512 之间');
-      pixels=PE.imageToPixels(image,crop,w,{keepSource:hd.checked,pixelize:exactMode?false:pixelize.checked,colors:exactMode?0:Number(colors.value),sampling:exactMode?'nearest':sampling.value,palette:exactMode?'original':palette.value,keyColor:key.checked?{rgb,tolerance:Number(tolerance.value),neutralOnly:neutral.checked}:null,flipX:flipX.getAttribute('aria-pressed')==='true',flipY:flipY.getAttribute('aria-pressed')==='true',preserveThin:thin.checked});
-      if(hd.checked)pixels.placement={x:0,y:0,w,h};
+      const cropped=PE.cropImageToData(image,crop,{flipX:flipX.getAttribute('aria-pressed')==='true',flipY:flipY.getAttribute('aria-pressed')==='true',keyColor:key.checked?{rgb,tolerance:Number(tolerance.value),neutralOnly:neutral.checked}:null});
+      const detected=PE.detectPixelGrid(cropped,{preferSquare:cellSquare.checked});
+      lastDetectedConfidence=detected.confidence;
+      cellWInput.value=detected.cellW;
+      cellHInput.value=detected.cellH;
+      offXInput.value=detected.offsetX;
+      offYInput.value=detected.offsetY;
+    }catch(error){}
+  }
+  function render(){
+    submit.disabled=place.disabled=true;pixels=null;lastGridResult=null;
+    const isGrid=activeMode==='grid',isExact=activeMode==='exact',isScale=activeMode==='scale';
+    colors.disabled=isExact||hd.checked||(isScale&&!pixelize.checked)||palette.value==='hair-gray'||palette.value==='hair-gray-three';
+    thin.disabled=!isScale||hd.checked||!pixelize.checked||sampling.value!=='nearest';
+    pixelize.disabled=sampling.disabled=hd.checked;
+    palette.disabled=isExact||hd.checked;
+    dialog.querySelector('[data-photo]').disabled=hd.checked;
+    cellHWrap.hidden=cellSquare.checked;
+    const widthLabel=hd.checked?'放置宽度':'像素宽度';
+    dialog.querySelector('[data-width-label]').textContent=widthLabel;width.setAttribute('aria-label',widthLabel);
+    if(!image||loading){sizeBadge.textContent='等待选图';return;}
+    try{
+      const rgb=keyColor.value.match(/[a-f0-9]{2}/gi).map(v=>parseInt(v,16));
+      const keyOpt=key.checked?{rgb,tolerance:Number(tolerance.value),neutralOnly:neutral.checked}:null;
+      const fx=flipX.getAttribute('aria-pressed')==='true',fy=flipY.getAttribute('aria-pressed')==='true';
+      let w,h,summaryText;
+      if(isGrid){
+        const cw=Math.max(1,Number(cellWInput.value)||1),ch=cellSquare.checked?cw:Math.max(1,Number(cellHInput.value)||cw);
+        const ox=Number(offXInput.value)||0,oy=Number(offYInput.value)||0;
+        const snapped=PE.gridSnapImage(image,crop,{cellW:cw,cellH:ch,offsetX:ox,offsetY:oy},{mode:gridModeSelect.value,elastic:gridElastic.checked,cleanupDelta:Number(gridCleanSelect.value),colors:Number(colors.value),palette:palette.value,keyColor:keyOpt,flipX:fx,flipY:fy});
+        lastGridResult=snapped;pixels=snapped.imageData;w=pixels.width;h=pixels.height;
+        sizeBadge.textContent=crop.w+'×'+crop.h+' → '+w+'×'+h+' 真像素（格 '+cw+(cellSquare.checked?'':'×'+ch)+' px）';
+        const lowHint=lastDetectedConfidence<0.30?'（原图可能已是原生像素或非网格图，可切换「原样 1:1」或手动调格子宽）':'';
+        summaryText='网格还原 '+crop.w+' × '+crop.h+' → '+w+' × '+h+' 真像素（每格 '+cw+' px）'+lowHint;
+      }else if(isExact){
+        w=crop.w;h=crop.h;
+        if(w>512||h>512)throw new Error('原样 1:1 单边上限 512 像素，这张是 '+w+' × '+h+'；请切到「网格转真像素」或「普通缩放」');
+        pixels=PE.imageToPixels(image,crop,w,{keepSource:false,pixelize:false,colors:0,sampling:'nearest',palette:'original',keyColor:keyOpt,flipX:fx,flipY:fy,preserveThin:false});
+        sizeBadge.textContent=w+'×'+h+' 原样 1:1';
+        summaryText='原样 1:1：'+w+' × '+h+' 像素原封不动导入，不缩放、不改色';
+      }else{
+        w=Number(width.value);h=Math.max(1,Math.round(crop.h*w/crop.w));
+        if(!Number.isSafeInteger(w)||w<1||w>512||h>512)throw new Error('放置或输出宽高需要在 1–512 之间');
+        pixels=PE.imageToPixels(image,crop,w,{keepSource:hd.checked,pixelize:pixelize.checked,colors:Number(colors.value),sampling:sampling.value,palette:palette.value,keyColor:keyOpt,flipX:fx,flipY:fy,preserveThin:thin.checked});
+        if(hd.checked)pixels.placement={x:0,y:0,w,h};
+        sizeBadge.textContent=hd.checked?'高清 '+pixels.width+'×'+pixels.height+' → 放 '+w+'×'+h:crop.w+'×'+crop.h+' → '+pixels.width+'×'+pixels.height;
+        summaryText=hd.checked?'高清原图 '+pixels.width+' × '+pixels.height+' 像素保持不变 · 放置 '+w+' × '+h+' 画布单位':'普通缩放 '+crop.w+' × '+crop.h+' → '+pixels.width+' × '+pixels.height+' 像素';
+      }
       preview.width=pixels.width;preview.height=pixels.height;preview.getContext('2d').putImageData(pixels,0,0);
-      submit.textContent=exactMode?'新建独立素材（'+pixels.width+' × '+pixels.height+' 原像素）':'新建独立素材';
+      drawSource();
+      submit.textContent='新建独立素材（'+pixels.width+' × '+pixels.height+'）';
       const f=app.project.getCurrentFrame(),fits=f&&!f.locked&&w<=f.width&&h<=f.height;
-      const size=exactMode?'原像素 '+pixels.width+' × '+pixels.height+' 原样放入 · 不缩放、不减色、不改色板':hd.checked?'高清原图 '+pixels.width+' × '+pixels.height+' 像素保持不变 · 放置 '+w+' × '+h+' 画布单位':'裁选 '+crop.w+' × '+crop.h+' → '+pixels.width+' × '+pixels.height+' 像素'+(palette.value==='hair-gray'?' · 灰色去色，保留阴影':palette.value==='hair-gray-three'?' · 头发三色灰':pixelize.checked&&Number(colors.value)?' · 最多 '+colors.value+' 色':' · 保留原图颜色');
-      status.textContent=size+(key.checked&&!exactMode?' · 已抠色':'')+(fits?'':exactMode?'；比当前画布 '+(f?f.width+' × '+f.height:'')+' 大：可点「新建独立素材」按原像素存成一张，或取消勾选改用缩放':'；比当前画布大，可点“适合当前画布”或新建独立素材');
+      if(!isExact&&!hd.checked&&palette.value.startsWith('otterisk-96'))summaryText+='；Otterisk 96 · 严格限色'+(palette.value==='otterisk-96-cozy'?' · 局部护结构':' · 直接匹配')+(Number(colors.value)>0?'（主动限制 '+colors.value+' 色）':'（不额外减色）');
+      status.textContent=summaryText+(fits?'':'；比当前画布 '+(f?f.width+' × '+f.height:'')+' 大，可直接点「新建独立素材」保存为独立画布');
       submit.disabled=false;place.disabled=!fits;
-    }catch(error){status.textContent=error.message;}
+    }catch(error){sizeBadge.textContent='参数需调整';status.textContent=error.message;}
   }
   function point(event){const r=sourceCanvas.getBoundingClientRect();return {x:Math.max(-16384,Math.min(image.width+16384,Math.floor((event.clientX-r.left)*image.width/r.width))),y:Math.max(-16384,Math.min(image.height+16384,Math.floor((event.clientY-r.top)*image.height/r.height)))};}
   function cropMode(p){
@@ -301,35 +595,43 @@ document.addEventListener('DOMContentLoaded',()=>{
     else crop={x:Math.min(start.x,end.x),y:Math.min(start.y,end.y),w:Math.max(1,Math.abs(end.x-start.x)),h:Math.max(1,Math.abs(end.y-start.y))};
     drawSource();
   };
-  sourceCanvas.onpointerup=()=>{if(!start)return;const mode=start.mode;start=null;selectAgain=false;reselect.setAttribute('aria-pressed','false');if(mode!=='move')fit();render();};
+  sourceCanvas.onpointerup=()=>{if(!start)return;const mode=start.mode;start=null;selectAgain=false;reselect.setAttribute('aria-pressed','false');if(mode!=='move')fit();if(activeMode==='grid')autoDetectGrid();render();};
   sourceCanvas.onpointercancel=()=>{if(!start)return;crop=start.crop;start=null;drawSource();render();};
-  fields.forEach(input=>input.oninput=()=>{const [x,y,w,h]=fields.map(f=>Number(f.value));crop={x,y,w,h};fit();render();if(pixels)drawSource();});
-  dialog.querySelector('[data-all]').onclick=()=>{if(!image)return;crop={x:0,y:0,w:image.width,h:image.height};drawSource();fit();render();};
-  dialog.querySelector('[data-fit]').onclick=()=>{exact.checked=false;rememberExact();fit();render();};
-  exact.onchange=()=>{applyExactState();rememberExact();render();};
+  fields.forEach(input=>input.oninput=()=>{const [x,y,w,h]=fields.map(f=>Number(f.value));crop={x,y,w,h};fit();if(activeMode==='grid')autoDetectGrid();render();});
+  dialog.querySelector('[data-all]').onclick=()=>{if(!image)return;crop={x:0,y:0,w:image.width,h:image.height};fit();if(activeMode==='grid')autoDetectGrid();render();};
+  dialog.querySelector('[data-fit]').onclick=()=>{setMode('scale');fit();render();};
+  dialog.querySelector('[data-auto-grid]').onclick=()=>{autoDetectGrid();render();};
+  dialog.querySelector('[data-cell-dec]').onclick=()=>{const v=Math.max(1,Math.round((Number(cellWInput.value)-0.05)*100)/100);cellWInput.value=v;if(cellSquare.checked)cellHInput.value=v;render();};
+  dialog.querySelector('[data-cell-inc]').onclick=()=>{const v=Math.min(64,Math.round((Number(cellWInput.value)+0.05)*100)/100);cellWInput.value=v;if(cellSquare.checked)cellHInput.value=v;render();};
+  cellWInput.oninput=()=>{if(cellSquare.checked)cellHInput.value=cellWInput.value;render();};
+  cellHInput.oninput=offXInput.oninput=offYInput.oninput=gridModeSelect.onchange=gridCleanSelect.onchange=gridElastic.onchange=render;
+  cellSquare.onchange=()=>{if(cellSquare.checked)cellHInput.value=cellWInput.value;render();};
+  gridOverlayToggle.onchange=drawSource;
   reselect.onclick=()=>{selectAgain=true;reselect.setAttribute('aria-pressed','true');status.textContent='从原图任意位置重新拖框；可拖出图像边界留透明边';};
   for(const button of [flipX,flipY])button.onclick=()=>{button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));render();};
   thin.onchange=render;
-  dialog.querySelector('[data-photo]').onclick=()=>{exact.checked=false;rememberExact();pixelize.checked=false;sampling.value='smooth';palette.value='original';colors.value='0';key.checked=false;render();};
+  dialog.querySelector('[data-ai-clean]').onclick=()=>{setMode('scale');hd.checked=false;pixelize.checked=true;sampling.value='ai-clean';palette.value='original';colors.value='0';thin.checked=false;fit();render();};
+  dialog.querySelector('[data-photo]').onclick=()=>{setMode('scale');pixelize.checked=false;sampling.value='smooth';palette.value='original';colors.value='0';key.checked=false;render();};
   dialog.querySelector('[data-cell]').onclick=()=>{
     if(!image||loading)return;
     if(image.width%3||image.height%4){status.textContent='此图不能均分为3列×4行，请手动裁选';return;}
-    crop={x:Number(dialog.querySelector('[data-column]').value)*image.width/3,y:Number(dialog.querySelector('[data-row]').value)*image.height/4,w:image.width/3,h:image.height/4};drawSource();fit();render();
+    crop={x:Number(dialog.querySelector('[data-column]').value)*image.width/3,y:Number(dialog.querySelector('[data-row]').value)*image.height/4,w:image.width/3,h:image.height/4};fit();if(activeMode==='grid')autoDetectGrid();render();
   };
   pick.onclick=()=>{picking=!picking;pick.setAttribute('aria-pressed',String(picking));if(picking)status.textContent='点击原图选择要抠除的颜色；再次点取色按钮可取消';};
   dialog.querySelector('[data-black]').onclick=()=>{key.checked=true;keyColor.value='#303030';tolerance.value=66;neutral.checked=true;render();};
   function isImageFile(candidate){return ['image/png','image/jpeg','image/webp'].includes(candidate?.type)||/\.(png|jpe?g|webp)$/i.test(candidate?.name||'');}
   async function loadImageFile(selected){
-    image?.close();image=null;pixels=null;picking=selectAgain=false;for(const button of [pick,reselect,flipX,flipY])button.setAttribute('aria-pressed','false');submit.disabled=place.disabled=true;if(!selected)return;
+    image?.close();image=null;pixels=null;lastGridResult=null;picking=selectAgain=false;for(const button of [pick,reselect,flipX,flipY])button.setAttribute('aria-pressed','false');submit.disabled=place.disabled=true;if(!selected)return;
     if(!isImageFile(selected)||selected.size>64*1024*1024){status.textContent='请选择 64 MB 以内的 PNG、JPEG 或 WebP 图片';return;}
-    loading=true;file.disabled=true;status.textContent='读取图片…';
-    try{const decoded=await createImageBitmap(selected);if(decoded.width*decoded.height>16*1024*1024){decoded.close();throw new Error('图片超过 1600 万像素，请先缩小原图');}image=decoded;filename=selected.name.replace(/\.[^/.]+$/,'').trim()||'拖入图片';crop={x:0,y:0,w:image.width,h:image.height};drawSource();fit();}
+    loading=true;file.disabled=true;status.textContent='读取图片并识别像素网格…';
+    try{const decoded=await createImageBitmap(selected);if(decoded.width*decoded.height>16*1024*1024){decoded.close();throw new Error('图片超过 1600 万像素，请先缩小原图');}image=decoded;filename=selected.name.replace(/\.[^/.]+$/,'').trim()||'拖入图片';crop={x:0,y:0,w:image.width,h:image.height};fit();autoDetectGrid();}
     catch(error){status.textContent='图片读取失败：'+error.message;}
     finally{loading=false;file.disabled=false;render();}
   }
   file.onchange=()=>{loadImageFile(file.files[0]);file.value='';};
   width.oninput=colors.onchange=sampling.onchange=pixelize.onchange=render;
-  hd.onchange=()=>{if(hd.checked){exact.checked=false;rememberExact();pixelize.checked=false;colors.value='0';palette.value='original';sampling.value='nearest';thin.checked=false;}render();};
+  hd.onchange=()=>{if(hd.checked){pixelize.checked=false;colors.value='0';palette.value='original';sampling.value='nearest';thin.checked=false;}render();};
+  dialog.querySelector('[data-adapt]').onclick=()=>{if(activeMode==='exact')setMode('grid');hd.checked=false;palette.value='otterisk-96-cozy';render();};
   palette.onchange=key.onchange=keyColor.oninput=tolerance.oninput=neutral.onchange=render;
   place.onclick=()=>{try{if(!pixels)return;PE.addImageLayer(app,pixels,filename);dialog.close();}catch(error){status.textContent=error.message;}};
   submit.onclick=async()=>{
@@ -454,3 +756,4 @@ document.addEventListener('DOMContentLoaded',()=>{
     finishDrop('没读到图片文件','请从资源管理器直接拖 PNG / JPEG / WebP 进来，或点「上传图片」选文件');
   },true);
 });
+

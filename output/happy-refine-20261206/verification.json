@@ -1,0 +1,47 @@
+{
+  "frames": 8,
+  "eventFrames": [
+    "展开1",
+    "展开2",
+    "展开3",
+    "轻抬",
+    "落定停留",
+    "收回1",
+    "收回2",
+    "收回3"
+  ],
+  "durations": [
+    150,
+    150,
+    150,
+    200,
+    600,
+    150,
+    150,
+    150
+  ],
+  "totalDuration": 1700,
+  "fixedMouthShapeVerified": true,
+  "faceRigidMotionOnly": true,
+  "fullBubbleSilhouetteAndOutlineFixed": true,
+  "userThicknessEditsPreservedOnBubbleLayer": [
+    {
+      "x": 7,
+      "y": 11,
+      "color": "F"
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "color": "F"
+    }
+  ],
+  "twoLayers": true,
+  "otherContentUnchanged": true,
+  "editorCompositePngAndAtlasExact": true,
+  "atlas": [
+    128,
+    16
+  ],
+  "recoveryExtraCopyVerified": true
+}

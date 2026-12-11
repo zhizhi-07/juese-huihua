@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const rail=node('aside','tool-rail');rail.setAttribute('aria-label','绘画工具');
   const labels=['铅笔','橡皮','吸色','填充','框选'],shortcuts=['B','E','I','G','M'];
   const icons=['M5 19l3.5-1 10-10-2.5-2.5-10 10L5 19 M14 7l3 3','M5 14l8-9 7 6-8 9H9z M12 20h8','M5 19l2-5L17 4l3 3-10 10z M13 6l5 5','M4 12l8-8 8 8-8 8z M4 12h16','M4 8V4h4 M16 4h4v4 M20 16v4h-4 M8 20H4v-4'];
-  toolButtons.forEach((b,i)=>{b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg><span>${labels[i]}</span><kbd>${shortcuts[i]}</kbd>`;b.title=labels[i]+' ('+shortcuts[i]+')'+(i===0?' · 按住 Ctrl 拖动矩形填色':i===1?' · 按住 Ctrl 拖动矩形擦除':'');b.setAttribute('aria-label',labels[i]);rail.append(b);});
+  toolButtons.forEach((b,i)=>{b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg><span>${labels[i]}</span><kbd>${shortcuts[i]}</kbd>`;b.title=labels[i]+' ('+shortcuts[i]+')'+(i===0?' · 按住 Ctrl 拖动矩形填色':i===1?' · 按住 Ctrl 拖动矩形擦除':i===3?' · 按住拖动连续填充 / 右键橡皮填充':'');b.setAttribute('aria-label',labels[i]);rail.append(b);});
   const undoGroup=node('div','rail-history');$('undo-btn').textContent='↶';$('undo-btn').setAttribute('aria-label','撤销');$('redo-btn').textContent='↷';$('redo-btn').setAttribute('aria-label','重做');undoGroup.append($('undo-btn'),$('redo-btn'));const moveButton=$('tool-move');moveButton.innerHTML='<span aria-hidden="true">↔</span><span>移动缩放</span>';moveButton.setAttribute('aria-label','移动 / 缩放');rail.append(moveButton,undoGroup);
 
   const sources=$('sheet-list').closest('section');sources.querySelector('h3').textContent='动作素材';
@@ -60,6 +60,20 @@ document.addEventListener('DOMContentLoaded', async () => {
       app.selectSheet(si);app.persistence.markDirty();
     }catch(error){alert(error.message);}
   });addMaterial.hidden=true;sources.querySelector('.section-header').after(addMaterial);
+  const resizeMaterial=button('调整画布尺寸',()=>{
+    try{
+      if(!app.persistence.ready||app.toolManager.isDrawing)throw new Error('请等待工程载入或结束当前绘画');
+      const p=app.project,f=p.getCurrentFrame();if(!f)return;
+      const size=prompt('当前素材全部帧的画布宽×高（1～1024）。左上角不动，不缩放图案，扩大补透明，可撤销。',f.width+'x'+f.height);
+      if(size===null)return;
+      const match=/^(\d+)\s*[x×*]\s*(\d+)$/.exec(size.trim());if(!match)throw new Error('请输入例如 128x96');
+      const w=Number(match[1]),h=Number(match[2]);
+      if(![w,h].every(n=>Number.isSafeInteger(n)&&n>=1&&n<=1024))throw new Error('宽高需要是1到1024的整数');
+      if(p.getCurrentSheet().actions.some(a=>a.frames.some(f=>f.width>w||f.height>h))&&!confirm('缩小会裁切右侧 / 下方超出新画布的图案。可以 Ctrl+Z 撤销，继续吗？'))return;
+      app.animationPlayer.pause();PE.LayerColorAdjust?.commit?.({quiet:true});
+      PE.resizeSceneMaterial(app,w,h);
+    }catch(error){alert(error.message);}
+  });resizeMaterial.id='resize-scene-canvas-btn';resizeMaterial.hidden=true;addMaterial.after(resizeMaterial);
   const renameMaterial=button('重命名素材',()=>{
     try{
       if(!app.persistence.ready||app.toolManager.isDrawing)throw new Error('请等待工程载入或结束当前绘画');
@@ -165,6 +179,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if(hasCommon&&originals.has(s.name)){archive.append(b);archived++;if(i===this.project.currentSheetIndex)archive.open=true;}else{list.append(b);visible++;}
   });if(archived){archive.firstElementChild.textContent='原始动作备份 · '+archived+' 套';list.append(archive);}
     addMaterial.hidden=!scene;
+    resizeMaterial.hidden=!scene;
     addAction.hidden=scene;
     renameMaterial.hidden=!scene||!this.project.getCurrentSheet()||this.project.getCurrentSheet().name==='场景画布';
     deleteMaterial.hidden=renameMaterial.hidden||visible<=1;

@@ -1,0 +1,35 @@
+{
+  "endMotifs": {
+    "firstLastMotifMismatch": 0,
+    "motifSpacing": 16,
+    "symmetricMismatch": 0,
+    "motifWidth": 16,
+    "leftRightMargin": 2
+  },
+  "tiling": {
+    "renderedCopies": 5,
+    "repeatPeriod": 16,
+    "tileStepX": 32,
+    "edgeMismatch": 0,
+    "periodMismatch": 0,
+    "templateSize": [
+      48,
+      48
+    ]
+  },
+  "saveStatus": 200,
+  "readbackStatus": 200,
+  "exactReadback": true,
+  "unrelatedDataUnchanged": true,
+  "woodMouldingsRemoved": true,
+  "pixelVerification": {
+    "size": [
+      48,
+      48
+    ],
+    "originalEdgeChanges": 0,
+    "alphaMismatch": 0,
+    "outsideChanges": 0,
+    "changedPixels": 896
+  }
+}

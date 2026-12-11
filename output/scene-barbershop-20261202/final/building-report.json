@@ -1,0 +1,21 @@
+{
+  "input": "bridge/image-jobs/outbox/20261202-barber-03-ext-cutout.png",
+  "inputSize": [
+    1254,
+    1254
+  ],
+  "detectedGrid": {
+    "cellW": 10.03,
+    "cellH": 10.03,
+    "offsetX": 2.51,
+    "offsetY": 3.6,
+    "confidence": 0.29
+  },
+  "outputSize": [
+    72,
+    85
+  ],
+  "outPng": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\building.png",
+  "previewPng": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\building-preview4x.png",
+  "props": []
+}

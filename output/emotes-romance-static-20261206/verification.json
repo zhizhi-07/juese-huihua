@@ -1,0 +1,75 @@
+{
+  "effects": [
+    {
+      "name": "心动",
+      "frames": 1,
+      "frameSize": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true
+    },
+    {
+      "name": "害羞",
+      "frames": 1,
+      "frameSize": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true
+    },
+    {
+      "name": "甜蜜",
+      "frames": 1,
+      "frameSize": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true
+    },
+    {
+      "name": "吃醋",
+      "frames": 1,
+      "frameSize": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true
+    },
+    {
+      "name": "失落",
+      "frames": 1,
+      "frameSize": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true
+    },
+    {
+      "name": "心碎",
+      "frames": 1,
+      "frameSize": [
+        16,
+        16
+      ],
+      "twoLayers": true,
+      "editorCompositeAndExportExact": true,
+      "allFacePixelsInsideBubble": true
+    }
+  ],
+  "onlyStaticReviewDrafts": true,
+  "noAnimationOrHoldingFrames": true,
+  "allPreviousSheetsAndLayersExact": true,
+  "sixDistinctImages": true,
+  "recoveryExtraCopyVerified": true
+}

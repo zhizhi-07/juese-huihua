@@ -1,0 +1,93 @@
+[
+  {
+    "atlas": "horizontal-atlas.png",
+    "layer": "横梁",
+    "entries": [
+      {
+        "file": "horizontal_43",
+        "height": 15,
+        "width": 43,
+        "sourceY": 0,
+        "name": "原图双梁 · 43px"
+      },
+      {
+        "file": "horizontal_48",
+        "height": 15,
+        "width": 48,
+        "sourceY": 15,
+        "name": "长双梁 · 48px无缝"
+      },
+      {
+        "file": "horizontal_32",
+        "height": 15,
+        "width": 32,
+        "sourceY": 30,
+        "name": "中双梁 · 32px无缝"
+      },
+      {
+        "file": "horizontal_16",
+        "height": 15,
+        "width": 16,
+        "sourceY": 45,
+        "name": "短双梁 · 16px无缝"
+      },
+      {
+        "file": "horizontal_main_16",
+        "height": 8,
+        "width": 16,
+        "sourceY": 60,
+        "name": "粗主梁 · 16px拼接"
+      },
+      {
+        "file": "horizontal_thin_16",
+        "height": 5,
+        "width": 16,
+        "sourceY": 68,
+        "name": "细横梁 · 16px拼接"
+      }
+    ],
+    "name": "横向支架 · 原画复原"
+  },
+  {
+    "atlas": "vertical-atlas.png",
+    "layer": "立柱",
+    "entries": [
+      {
+        "file": "vertical_original_88",
+        "height": 88,
+        "width": 10,
+        "sourceY": 0,
+        "name": "原图转角柱 · 88px含底脚"
+      },
+      {
+        "file": "vertical_48",
+        "height": 48,
+        "width": 6,
+        "sourceY": 88,
+        "name": "长立柱 · 48px无缝"
+      },
+      {
+        "file": "vertical_32",
+        "height": 32,
+        "width": 6,
+        "sourceY": 136,
+        "name": "中立柱 · 32px无缝"
+      },
+      {
+        "file": "vertical_16",
+        "height": 16,
+        "width": 6,
+        "sourceY": 168,
+        "name": "短立柱 · 16px无缝"
+      },
+      {
+        "file": "vertical_light_16",
+        "height": 16,
+        "width": 6,
+        "sourceY": 184,
+        "name": "亮面顶柱 · 16px拼接"
+      }
+    ],
+    "name": "竖向支架 · 原画复原"
+  }
+]

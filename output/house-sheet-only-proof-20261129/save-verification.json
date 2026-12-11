@@ -1,0 +1,15 @@
+{
+  "putStatus": 200,
+  "getStatus": 200,
+  "beforeSha256": "d892b53092c60cd42e3a91a8cd99e5a1aae622e32dcff7513daac1e4d1984d48",
+  "afterSha256": "f417f49cdfe226789e7e4bf6c88c07cc53b0ffcc49c8efd3676646571aaba690",
+  "beforeETag": "\"d892b53092c60cd42e3a91a8cd99e5a1aae622e32dcff7513daac1e4d1984d48\"",
+  "afterETag": "\"f417f49cdfe226789e7e4bf6c88c07cc53b0ffcc49c8efd3676646571aaba690\"",
+  "readbackEqualsCandidate": true,
+  "woodSourceOnly": "房屋结构 · 80×96模板原位重画",
+  "woodPlacements": 147,
+  "woodMissing": 0,
+  "wallPlacements": 72,
+  "userLayersUntouched": true,
+  "extraCopyRestorePassed": true
+}

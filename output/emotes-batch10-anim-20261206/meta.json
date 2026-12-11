@@ -1,0 +1,70 @@
+{
+  "projectId": "scene-1a780be8-8eaf-458c-a512-e461907c5db0",
+  "savedAt": "2026-12-06T07:33:16.225Z",
+  "beforeEtag": "\"344b6c3c9a113ec1257872d570a05a1a622f9f43cf32b49ce568dcbfebf2ae06\"",
+  "beforeSha256": "344b6c3c9a113ec1257872d570a05a1a622f9f43cf32b49ce568dcbfebf2ae06",
+  "afterEtag": "\"1b217490dbd9e3ec81ce73af81380a8081868408226b2c769ead57916e60e161\"",
+  "afterSha256": "1b217490dbd9e3ec81ce73af81380a8081868408226b2c769ead57916e60e161",
+  "animatedEmotes": [
+    {
+      "name": "感动",
+      "actionName": "出现 · 喜极而泣滴泪 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "安心",
+      "actionName": "出现 · 舒缓长舒一口气 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "灵感",
+      "actionName": "出现 · 灯泡叮咚亮起发光 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "心动",
+      "actionName": "出现 · 红心眼扑通跳动 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "娇羞",
+      "actionName": "出现 · 娇羞左右轻晃 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "吃醋",
+      "actionName": "出现 · 鼓嘴撇头轻哼 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "抱歉",
+      "actionName": "出现 · 委屈低头致歉 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "心碎",
+      "actionName": "出现 · 爱心咔嚓碎裂 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "看我的！",
+      "actionName": "出现 · 自信扬眉微弹 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "额。无语不想说话",
+      "actionName": "出现 · 无语眨眼叹气 · 消失",
+      "frameCount": 19,
+      "fps": 8.333333333333334
+    }
+  ]
+}

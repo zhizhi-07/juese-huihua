@@ -1,0 +1,93 @@
+{
+  "added": [
+    {
+      "name": "惊讶",
+      "referenceTile": 1,
+      "frames": 16,
+      "duration": 120,
+      "featurePixels": 28,
+      "rigidWholeGroupMovement": true,
+      "insideBubble": true,
+      "compositeAndPngExact": true,
+      "atlasEveryCellExact": true,
+      "twoLayerExports": true
+    },
+    {
+      "name": "微笑",
+      "referenceTile": 2,
+      "frames": 16,
+      "duration": 120,
+      "featurePixels": 12,
+      "rigidWholeGroupMovement": true,
+      "insideBubble": true,
+      "compositeAndPngExact": true,
+      "atlasEveryCellExact": true,
+      "twoLayerExports": true
+    },
+    {
+      "name": "呆滞",
+      "referenceTile": 4,
+      "frames": 16,
+      "duration": 120,
+      "featurePixels": 10,
+      "rigidWholeGroupMovement": true,
+      "insideBubble": true,
+      "compositeAndPngExact": true,
+      "atlasEveryCellExact": true,
+      "twoLayerExports": true
+    },
+    {
+      "name": "平静",
+      "referenceTile": 5,
+      "frames": 16,
+      "duration": 120,
+      "featurePixels": 8,
+      "rigidWholeGroupMovement": true,
+      "insideBubble": true,
+      "compositeAndPngExact": true,
+      "atlasEveryCellExact": true,
+      "twoLayerExports": true
+    },
+    {
+      "name": "困倦",
+      "referenceTile": 6,
+      "frames": 16,
+      "duration": 120,
+      "featurePixels": 10,
+      "rigidWholeGroupMovement": true,
+      "insideBubble": true,
+      "compositeAndPngExact": true,
+      "atlasEveryCellExact": true,
+      "twoLayerExports": true
+    },
+    {
+      "name": "难过",
+      "referenceTile": 7,
+      "frames": 16,
+      "duration": 120,
+      "featurePixels": 16,
+      "rigidWholeGroupMovement": true,
+      "insideBubble": true,
+      "compositeAndPngExact": true,
+      "atlasEveryCellExact": true,
+      "twoLayerExports": true
+    },
+    {
+      "name": "生气",
+      "referenceTile": 8,
+      "frames": 16,
+      "duration": 120,
+      "featurePixels": 20,
+      "rigidWholeGroupMovement": true,
+      "insideBubble": true,
+      "compositeAndPngExact": true,
+      "atlasEveryCellExact": true,
+      "twoLayerExports": true
+    }
+  ],
+  "newFrames": 112,
+  "allNineEmotesPresent": true,
+  "oldDataAndOldFrameCompositesUnchanged": true,
+  "recoveryExtraCopyVerified": true,
+  "notRefreshedBrowser": true
+}

@@ -1,0 +1,14 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1795918057
+build.gd::GDScript::4288716469380904592::1795918056::0::1::::<>SceneTree<><>0<>0<><>::
+frame-layout.json::JSON::-1::1795918271::0::1::::<><><>0<>0<><>::
+Godot_ActualCells_Reconstructed.png::CompressedTexture2D::9196079598439863350::1795918057::1795918279::1::::<><><>0<>0<>84acf5a52e08dddf177d034fa52e7ff3<>res://.godot/imported/Godot_ActualCells_Reconstructed.png-c9e8f9831bdb6c437036490461ad17f6.ctex::
+ReferenceFrame_Tiles.png::CompressedTexture2D::8088345272177638407::1795918271::1795918279::1::::<><><>0<>0<>8b61dfdd6cb6c9d5129859240fcbbe38<>res://.godot/imported/ReferenceFrame_Tiles.png-51704f864a8dff5590d99b9bf583ab93.ctex::
+ReferenceRoom.tscn::PackedScene::-1::1795918146::0::1::::<><><>0<>0<><>::res://ReferenceFrame_Tiles.png
+ReferenceRoomFrame.png::CompressedTexture2D::7321174259307056850::1795918271::1795918279::1::::<><><>0<>0<>de83d63e6ecef51c11c74b7e6e39d4c8<>res://.godot/imported/ReferenceRoomFrame.png-7b2070b2cbbc5e1cd19dde246b5b1bc2.ctex::
+ReferenceRoomWithWall.png::CompressedTexture2D::2147289989207004098::1795918272::1795918279::1::::<><><>0<>0<>7144363d56b60055160347f0d3d4938b<>res://.godot/imported/ReferenceRoomWithWall.png-6a8f3540edccb0300ba21f535503651e.ctex::
+ReferenceRoom_8x8.tres::TileSet::-1::1795918146::0::1::::<><><>0<>0<><>::res://ReferenceFrame_Tiles.png
+ReferenceWallOnly.png::CompressedTexture2D::2164227359610090661::1795918271::1795917983::1::::<><><>0<>0<>9f4d67175309db829d07a6d5b98c69a3<>res://.godot/imported/ReferenceWallOnly.png-9a9ce76e1c5facbd186258d5b6ea757b.ctex::
+Skirting_7px_8x8.tres::TileSet::-1::1795918146::0::1::::<><><>0<>0<><>::res://Skirting_Corrected.png
+Skirting_Corrected.png::CompressedTexture2D::8734248685696532865::1795917802::1795917983::1::::<><><>0<>0<>cc4d76ca421b140aba13fc71747d1e51<>res://.godot/imported/Skirting_Corrected.png-b4711f6c8d6b8d315512ba35b9b481e0.ctex::
+Structure_Corrected.png::CompressedTexture2D::7947693679528011411::1795917802::1795917983::1::::<><><>0<>0<>3cd81a027be04b2d06a39827336357a8<>res://.godot/imported/Structure_Corrected.png-4de8ea0e626848803f642fc6e883ec1c.ctex::

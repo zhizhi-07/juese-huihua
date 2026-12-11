@@ -523,6 +523,7 @@ window.PE = window.PE || {};
           const actData = {
             name: act.name || '',
             direction: act.direction || '',
+            ...(typeof act.loop === 'boolean' ? { loop: act.loop } : {}),
             frames: []
           };
 
@@ -625,7 +626,7 @@ window.PE = window.PE || {};
       });
 
       const data = JSON.parse(jsonText);
-      if (!Array.isArray(data.spriteSheets) || !Array.isArray(data.layers) || !data.layers.length || data.layers.length>1024 || data.spriteSheets.length>128) throw new Error('不是有效的工程文件或超出工程上限');
+      if (!Array.isArray(data.spriteSheets) || !Array.isArray(data.layers) || data.layers.length>1024 || data.spriteSheets.length>128) throw new Error('不是有效的工程文件或超出工程上限');
       let pixels=0;
       for (const s of data.spriteSheets) {
         if(!Array.isArray(s.actions))throw new Error('工程缺少动作列表');
@@ -719,6 +720,7 @@ window.PE = window.PE || {};
 
           action.name = aData.name || `动作_${ai}`;
           action.direction = aData.direction || '';
+          if (typeof aData.loop === 'boolean') action.loop = aData.loop;
           action.frames = [];
 
           const rawFrames = aData.frames || [];

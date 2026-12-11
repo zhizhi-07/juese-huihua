@@ -1,0 +1,2 @@
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm error A complete log of this run can be found in: C:\Users\Administrator\AppData\Local\npm-cache\_logs\2026-12-06T09_23_49_077Z-debug-0.log

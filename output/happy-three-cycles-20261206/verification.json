@@ -1,0 +1,24 @@
+{
+  "completeLiftLandCycles": 3,
+  "sourceOrder": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "totalDurationMs": 1200,
+  "stopsOnLanding": true,
+  "actualPlayerStops": true,
+  "actionLoopFalseSurvivesProjectRoundtrip": true,
+  "originalArtAllExact": true,
+  "otherContentExact": true,
+  "actualPngAtlasExact": true,
+  "previewGifSinglePlayNoLoopExtension": true,
+  "atlas": [
+    160,
+    16
+  ],
+  "recoveryExtraCopyVerified": true
+}

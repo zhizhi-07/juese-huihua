@@ -1,0 +1,133 @@
+{
+  "newEmotes": [
+    {
+      "name": "好笑",
+      "frames": 1,
+      "layers": [
+        "气泡",
+        "表情"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "allExpressionPixelsInsideBubble": true
+    },
+    {
+      "name": "偷笑",
+      "frames": 1,
+      "layers": [
+        "气泡",
+        "表情"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "allExpressionPixelsInsideBubble": true
+    },
+    {
+      "name": "得意",
+      "frames": 1,
+      "layers": [
+        "气泡",
+        "表情"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "allExpressionPixelsInsideBubble": true
+    },
+    {
+      "name": "骄傲",
+      "frames": 1,
+      "layers": [
+        "气泡",
+        "表情"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "allExpressionPixelsInsideBubble": true
+    },
+    {
+      "name": "期待",
+      "frames": 1,
+      "layers": [
+        "气泡",
+        "表情"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "allExpressionPixelsInsideBubble": true
+    },
+    {
+      "name": "感动",
+      "frames": 1,
+      "layers": [
+        "气泡",
+        "表情"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "allExpressionPixelsInsideBubble": true
+    },
+    {
+      "name": "安心",
+      "frames": 1,
+      "layers": [
+        "气泡",
+        "表情"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "allExpressionPixelsInsideBubble": true
+    },
+    {
+      "name": "灵感",
+      "frames": 1,
+      "layers": [
+        "气泡",
+        "表情"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "allExpressionPixelsInsideBubble": true
+    }
+  ],
+  "exportFiles": [
+    "开心.png",
+    "好笑.png",
+    "偷笑.png",
+    "得意.png",
+    "骄傲.png",
+    "期待.png",
+    "感动.png",
+    "安心.png",
+    "灵感.png"
+  ],
+  "existingHappyReusedWithoutNewSheet": true,
+  "allOriginalSheetsAndLayersUnchanged": true,
+  "onlySingleFramePerNewSheet": true,
+  "noAnimationOrHoldFrames": true,
+  "noEditorCodeChanges": true,
+  "recoveryExtraCopyVerified": true
+}

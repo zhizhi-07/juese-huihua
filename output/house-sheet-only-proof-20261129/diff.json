@@ -1,0 +1,15 @@
+{
+  "addedMissingHouseCells": 34,
+  "houseDimensions": [
+    80,
+    96
+  ],
+  "originalPartsAndHolesUnchanged": true,
+  "woodSourceOnly": "房屋结构 · 80×96模板原位重画",
+  "woodObjects": 147,
+  "wallSourceOnly": "墙面 · 参考纹样无缝拼接",
+  "wallObjects": 72,
+  "noOldTileLibraryReferences": true,
+  "manualLayersUnchanged": true,
+  "restorationExtraCopyPassed": true
+}

@@ -1,0 +1,12 @@
+{
+  "jobId": "20261202-barber-04-furniture-sheet",
+  "theme": "理发店",
+  "stage": "furniture-sheet",
+  "background": "transparent-or-greenscreen",
+  "referenceImages": [
+    "bridge/image-jobs/outbox/20261202-barber-02-int.png"
+  ],
+  "prompt": "Extract every unique piece of furniture and prop from the reference barbershop interior (bridge/image-jobs/outbox/20261202-barber-02-int.png) and arrange them neatly in clean, well-spaced horizontal rows as a pixel-art sprite sheet. Include all 12 items with IDENTICAL pixel-art design, exact same compact 16x16 scale, top-down 3/4 perspective, colors, and crisp dark #2f3b3d outlines: 1) Wall hanging shelf with trailing plant & 2 bottles; 2) Wall sconce lamp; 3) Barber mirror with vanity ledge & bottles; 4) Towel & hair-care bottle wooden rack; 5) Shampoo washbasin & chair station; 6) Swivel barber chair with towel; 7) Reception counter with cash register & comb cup; 8) 2-seat yellow waiting sofa; 9) Small wooden side table with cup; 10) Small silver trash bin; 11) Potted green plant; 12) Red-and-cream striped welcome mat. CRITICAL RULES: Leave generous empty margin between EVERY item so NO two items touch or overlap. Completely REMOVE all room walls, wallpaper, wooden floorboards, baseboards, and ground shadows. Output as a clean TRUE TRANSPARENT background PNG (alpha=0 around all items); if transparent background is not supported, place all items on a completely flat, solid, uniform bright chroma-key green (#00FF00) background. Crisp unblurred square pixels, no anti-aliasing, no labels or grid lines.",
+  "outputPath": "bridge/image-jobs/outbox/20261202-barber-04-furniture-sheet.png",
+  "donePath": "bridge/image-jobs/outbox/20261202-barber-04-furniture-sheet.done.json"
+}

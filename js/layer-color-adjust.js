@@ -363,6 +363,7 @@ window.PE = window.PE || {};
     }
 
     /** 切帧、切层、撤销前先把没应用的预览落下来，避免像素被悄悄改掉。 */
+    api.commit = commit;
     function autoCommit() {
       if (session) commit({ quiet: true });
     }

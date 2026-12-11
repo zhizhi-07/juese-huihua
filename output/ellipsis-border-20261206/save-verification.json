@@ -1,0 +1,10 @@
+{
+  "putStatus": 200,
+  "getStatus": 200,
+  "etag": "\"452c27e5ab49d3bea6f2fab14213ebe0b6a594c9f18df3831dcdb13483fc69ac\"",
+  "sha256": "452c27e5ab49d3bea6f2fab14213ebe0b6a594c9f18df3831dcdb13483fc69ac",
+  "readbackExact": true,
+  "modifiedOnly": "existing bubble frame pixels",
+  "frames": 21,
+  "durationMs": 120
+}

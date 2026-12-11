@@ -1,0 +1,14 @@
+[
+  {
+    "file": "js/pixel-import.js",
+    "backup": "pixel-import.js",
+    "before": "b0f4f2b4ce960d86b55a5fff4b03bd8643cb00ec6b424ef07d1015d152c29ceb",
+    "after": "46b0af062d3a6c6f72ad245101bc44c82e5aaa65471ebade7d424e09895e8f3a"
+  },
+  {
+    "file": "index.html",
+    "backup": "index.html",
+    "before": "cf5be06ba9da2f7a7d8f2ec9524e4f97ba287d25e7072874ec637ae9192a0bfc",
+    "after": "33bfff5b1287bb5783eb1c5b4ab43af87f48d4c5d69dce3c3d608f5e2917880c"
+  }
+]

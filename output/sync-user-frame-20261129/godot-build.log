@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HouseStructure: 74 8px tiles
+HouseStructure_Complete: 111 8px tiles
+Skirting_FromUser: 20 8px tiles
+PASS: 219 TileMapLayer cells match user-confirmed composite; 62 deduplicated images; 80x96 house atlas imported; no regenerated geometry.

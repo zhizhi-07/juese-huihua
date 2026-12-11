@@ -1,0 +1,28 @@
+{
+  "referenceSampling": {
+    "source": "codex-clipboard-4caa4a30-43a7-4df8-be6c-30fb095d67b4.png",
+    "sourceY": 41,
+    "sourceX": "25 + 3 * targetX",
+    "targetRegion": [
+      8,
+      11,
+      32,
+      28
+    ]
+  },
+  "saveStatus": 200,
+  "readbackStatus": 200,
+  "exactReadback": true,
+  "unrelatedDataUnchanged": true,
+  "woodMouldingsRemoved": true,
+  "pixelVerification": {
+    "changedPixels": 896,
+    "size": [
+      48,
+      48
+    ],
+    "originalEdgeChanges": 0,
+    "alphaMismatch": 0,
+    "outsideChanges": 0
+  }
+}

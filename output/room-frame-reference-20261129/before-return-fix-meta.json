@@ -1,0 +1,28 @@
+{
+  "putStatus": 200,
+  "getStatus": 200,
+  "beforeSha256": "97cbc8cc6a0c982af75c8fc21dc3e85f95c1edd244bda3fd025fc28fd4e3febc",
+  "afterSha256": "21a57e147ca9f86df71c00fa4ef4cebe3f9c0d813af856b6378905e51f4b8e8e",
+  "beforeETag": "\"97cbc8cc6a0c982af75c8fc21dc3e85f95c1edd244bda3fd025fc28fd4e3febc\"",
+  "afterETag": "\"21a57e147ca9f86df71c00fa4ef4cebe3f9c0d813af856b6378905e51f4b8e8e\"",
+  "readbackEqualsCandidate": true,
+  "wallpaperUnchanged": true,
+  "correctedExistingSheets": [
+    {
+      "sheet": "房屋结构 · 8×8完整拼接图集",
+      "index": 2,
+      "width": 80,
+      "height": 96
+    },
+    {
+      "sheet": "踢脚线 · 8×8横竖转角",
+      "index": 4,
+      "width": 64,
+      "height": 64
+    }
+  ],
+  "assemblyObjects": 219,
+  "woodObjects": 147,
+  "wallObjects": 72,
+  "restorationExtraCopyPassed": true
+}

@@ -1,0 +1,20 @@
+{
+  "actions": [
+    "出场",
+    "抬落循环"
+  ],
+  "loopDoesNotReEnterAppearance": true,
+  "actualAnimationPlayerSteppingVerified": true,
+  "allPixelsReusedFromUserCurrentArt": true,
+  "userThicknessPreserved": true,
+  "fixedMouthShape": true,
+  "fixedBubbleOutline": true,
+  "otherProjectContentExact": true,
+  "editorCompositePngAtlasExact": true,
+  "atlas": [
+    96,
+    16
+  ],
+  "noBlankAtlasCells": true,
+  "recoveryExtraCopyVerified": true
+}

@@ -1,0 +1,130 @@
+{
+  "input": "bridge/image-jobs/outbox/20261202-barber-04-furniture-sheet.png",
+  "inputSize": [
+    1536,
+    1024
+  ],
+  "detectedGrid": {
+    "cellW": 10,
+    "cellH": 10,
+    "offsetX": 0,
+    "offsetY": 0,
+    "confidence": 1
+  },
+  "outputSize": [
+    131,
+    96
+  ],
+  "outPng": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet.png",
+  "previewPng": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-preview4x.png",
+  "props": [
+    {
+      "index": 1,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-01.png",
+      "size": [
+        23,
+        20
+      ],
+      "pixels": 232
+    },
+    {
+      "index": 2,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-02.png",
+      "size": [
+        8,
+        14
+      ],
+      "pixels": 66
+    },
+    {
+      "index": 3,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-03.png",
+      "size": [
+        20,
+        28
+      ],
+      "pixels": 414
+    },
+    {
+      "index": 4,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-04.png",
+      "size": [
+        26,
+        25
+      ],
+      "pixels": 502
+    },
+    {
+      "index": 5,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-05.png",
+      "size": [
+        18,
+        30
+      ],
+      "pixels": 373
+    },
+    {
+      "index": 6,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-06.png",
+      "size": [
+        20,
+        23
+      ],
+      "pixels": 289
+    },
+    {
+      "index": 7,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-07.png",
+      "size": [
+        32,
+        24
+      ],
+      "pixels": 535
+    },
+    {
+      "index": 8,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-08.png",
+      "size": [
+        29,
+        20
+      ],
+      "pixels": 411
+    },
+    {
+      "index": 9,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-09.png",
+      "size": [
+        12,
+        15
+      ],
+      "pixels": 111
+    },
+    {
+      "index": 10,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-10.png",
+      "size": [
+        12,
+        14
+      ],
+      "pixels": 106
+    },
+    {
+      "index": 11,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-11.png",
+      "size": [
+        16,
+        24
+      ],
+      "pixels": 217
+    },
+    {
+      "index": 12,
+      "file": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-barbershop-20261202\\final\\furniture-sheet-props\\prop-12.png",
+      "size": [
+        26,
+        15
+      ],
+      "pixels": 306
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+PASS: native color picker #8AA355
+PASS: HEX input #7C75C9
+PASS: 明暗 slider #A08FDB
+PASS: 鲜艳 slider #A46ABD
+PASS: 色相 slider #AABD68
+PASS: current-picture palette #8AA355
+PASS: real eyedropper #8AA355
+PASS: applied recommendation and exact-color status #8AA355
+PASS: click applies palette RGB and preserves alpha; existing pixels untouched; new pencil stroke uses suggested color, undo works; compact layout; no page errors or real API writes.

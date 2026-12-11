@@ -1,0 +1,110 @@
+{
+  "newEffects": [
+    {
+      "name": "烦躁",
+      "frames": 1,
+      "twoLayers": true,
+      "dimensions": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "insideBubble": true
+    },
+    {
+      "name": "低落",
+      "frames": 1,
+      "twoLayers": true,
+      "dimensions": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "insideBubble": true
+    },
+    {
+      "name": "委屈",
+      "frames": 1,
+      "twoLayers": true,
+      "dimensions": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "insideBubble": true
+    },
+    {
+      "name": "好累",
+      "frames": 1,
+      "twoLayers": true,
+      "dimensions": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "insideBubble": true
+    },
+    {
+      "name": "紧张",
+      "frames": 1,
+      "twoLayers": true,
+      "dimensions": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "insideBubble": true
+    },
+    {
+      "name": "无聊",
+      "frames": 1,
+      "twoLayers": true,
+      "dimensions": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "insideBubble": true
+    },
+    {
+      "name": "难受",
+      "frames": 1,
+      "twoLayers": true,
+      "dimensions": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "insideBubble": true
+    },
+    {
+      "name": "尴尬",
+      "frames": 1,
+      "twoLayers": true,
+      "dimensions": [
+        16,
+        16
+      ],
+      "editorCompositeAndPngExact": true,
+      "insideBubble": true
+    }
+  ],
+  "existingAngryAndSadReused": true,
+  "exportFiles": [
+    "生气.png",
+    "烦躁.png",
+    "难过.png",
+    "低落.png",
+    "委屈.png",
+    "好累.png",
+    "紧张.png",
+    "无聊.png",
+    "难受.png",
+    "尴尬.png"
+  ],
+  "tenDistinctImages": true,
+  "onlySingleFrame": true,
+  "noAnimationOrHoldFrames": true,
+  "allOriginalSheetsAndLayersExact": true,
+  "recoveryExtraCopyVerified": true
+}

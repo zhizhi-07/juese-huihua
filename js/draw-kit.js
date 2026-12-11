@@ -106,7 +106,27 @@ window.PE = window.PE || {};
 
     buildAuxToggle();
     buildPerfectToggle(app);
+    buildFillEraserToggle(app);
   });
+
+  function buildFillEraserToggle(app) {
+    const viewbar = document.querySelector('#center-viewport .canvas-viewbar .view-actions');
+    if (!viewbar) return;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'subtle-button fill-eraser-toggle';
+    toggle.textContent = '橡皮填充';
+    toggle.title = '开启后油漆桶左键也擦成透明，支持按住拖动连续擦除（右键随时可直接橡皮填充）';
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.onclick = () => {
+      const on = !app.toolManager.fillEraser;
+      app.toolManager.fillEraser = on;
+      toggle.classList.toggle('active', on);
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && app.toolManager.currentTool !== 'fill') setTool(app, 'fill');
+    };
+    viewbar.append(toggle);
+  }
 
   function buildPerfectToggle(app) {
     const viewbar = document.querySelector('#center-viewport .canvas-viewbar .view-actions');

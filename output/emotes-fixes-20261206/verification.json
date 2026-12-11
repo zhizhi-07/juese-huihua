@@ -1,0 +1,189 @@
+{
+  "renamed": "微醺 -> 享受",
+  "updatedCount": 12,
+  "hd32Count": 7,
+  "native16Count": 5,
+  "allUntouchedSheetsExact": true,
+  "reports": [
+    {
+      "name": "拉屎",
+      "sheetIndex": 28,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 2,
+      "exportSize": [
+        32,
+        32
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": true
+    },
+    {
+      "name": "烦躁",
+      "sheetIndex": 37,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "exportSize": [
+        16,
+        16
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": false
+    },
+    {
+      "name": "流口水",
+      "sheetIndex": 33,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "exportSize": [
+        16,
+        16
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": false
+    },
+    {
+      "name": "放屁",
+      "sheetIndex": 30,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 2,
+      "exportSize": [
+        32,
+        32
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": true
+    },
+    {
+      "name": "好累",
+      "sheetIndex": 34,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "exportSize": [
+        16,
+        16
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": false
+    },
+    {
+      "name": "吓到",
+      "sheetIndex": 39,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 2,
+      "exportSize": [
+        32,
+        32
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": true
+    },
+    {
+      "name": "嫌弃",
+      "sheetIndex": 40,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "exportSize": [
+        16,
+        16
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": false
+    },
+    {
+      "name": "微醺",
+      "sheetIndex": 103,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "exportSize": [
+        16,
+        16
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": false
+    },
+    {
+      "name": "爆粗",
+      "sheetIndex": 59,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 2,
+      "exportSize": [
+        32,
+        32
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": true
+    },
+    {
+      "name": "飞吻",
+      "sheetIndex": 68,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 2,
+      "exportSize": [
+        32,
+        32
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": true
+    },
+    {
+      "name": "热死",
+      "sheetIndex": 72,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 2,
+      "exportSize": [
+        32,
+        32
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": true
+    },
+    {
+      "name": "求饶",
+      "sheetIndex": 79,
+      "logicalSize": [
+        16,
+        16
+      ],
+      "pixelScale": 2,
+      "exportSize": [
+        32,
+        32
+      ],
+      "editorCompositeAndExportExact": true,
+      "hdSessionVerified": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+diff --git "a/C:\\Users\\Administrator\\Desktop\\\350\247\222\350\211\262\347\273\230\347\224\273\\output\\palette-recommend-20261206\\before\\index.html" b/index.html
+index fd556ec..fee3016 100644
+--- "a/C:\\Users\\Administrator\\Desktop\\\350\247\222\350\211\262\347\273\230\347\224\273\\output\\palette-recommend-20261206\\before\\index.html"
++++ b/index.html
+@@ -374,8 +374,10 @@
+   <script src="js/clothing-sync.js?v=all-actions-20261114"></script>
+   <script src="js/scene-reference.js?v=scene-reference-2"></script>
+   <script src="js/layer-color-adjust.js?v=layer-color-1"></script>
++  <script src="js/palette-recommend.js?v=palette-recommend-20261206-1"></script>
+   <!-- 最后一层样式：收紧工具条、统一灰阶与字号。必须排在所有样式之后。 -->
+   <link rel="stylesheet" href="css/studio-polish.css?v=polish-20261114-1">
++  <link rel="stylesheet" href="css/palette-recommend.css?v=palette-recommend-20261206-1">
+ </body>
+ </html>
+ 

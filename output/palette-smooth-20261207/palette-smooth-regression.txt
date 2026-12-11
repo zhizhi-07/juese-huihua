@@ -1,0 +1,26 @@
+{
+  "file": "C:\\Users\\Administrator\\Desktop\\角色绘画\\js\\pixel-import.js",
+  "sourceA": [
+    141,
+    104,
+    96
+  ],
+  "sourceB": [
+    138,
+    103,
+    97
+  ],
+  "outputA": [
+    142,
+    106,
+    97
+  ],
+  "outputB": [
+    137,
+    103,
+    97
+  ],
+  "sourceDistance": 3.3166247903554003,
+  "outputDistance": 5.8309518948453
+}
+PASS: JPG witness jump <=8, exact 96 anchors, alpha and transparency, local continuity; max sampled neighbor jump 3.4641016151377544

@@ -1,0 +1,23 @@
+{
+  "singleCompleteAction": true,
+  "stages": [
+    "出现",
+    "抬落三次",
+    "缩回",
+    "清屏停止"
+  ],
+  "completeLiftLandCycles": 3,
+  "originalArtAllExact": true,
+  "finalClearFramePurposeful": true,
+  "actualPlayerStopsAfterDisappearance": true,
+  "gifSinglePlayAndFinalTransparent": true,
+  "totalDurationMs": 2110,
+  "otherContentExact": true,
+  "twoLayers": true,
+  "editorCompositePngAtlasExact": true,
+  "atlas": [
+    208,
+    16
+  ],
+  "recoveryExtraCopyVerified": true
+}

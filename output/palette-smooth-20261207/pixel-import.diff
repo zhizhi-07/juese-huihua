@@ -1,0 +1,62 @@
+diff --git "a/C:\\Users\\Administrator\\Desktop\\\350\247\222\350\211\262\347\273\230\347\224\273\\output\\palette-smooth-20261207\\before\\pixel-import.js" b/js/pixel-import.js
+index c6b808c..ab2158b 100644
+--- "a/C:\\Users\\Administrator\\Desktop\\\350\247\222\350\211\262\347\273\230\347\224\273\\output\\palette-smooth-20261207\\before\\pixel-import.js"
++++ b/js/pixel-import.js
+@@ -77,10 +77,32 @@ PE.pruneRareColors=function(image,maxColors=0){
+   }
+   return image;
+ };
+-// Keep the legacy mode ID, but never lift, merge or force dark colors by default.
++// Palette-inspired continuous grading, NOT strict 96-color quantization.
++// Keep source detail and interpolate nearby palette colors instead of crossing hard color boundaries.
+ PE.adaptOtterisk96Cozy=function(image,maxColors=0){
+-  const adapted=PE.adaptOtterisk96(image);
+-  return maxColors>0?PE.pruneRareColors(adapted,maxColors):adapted;
++  const d=image.data,labList=PE._otterisk96Lab;
++  const mapped=new Map(labList.map(p=>[p.key,p.rgb]));
++  for(let i=0;i<d.length;i+=4){
++    if(!d[i+3])continue;
++    const key=(d[i]<<16)|(d[i+1]<<8)|d[i+2];
++    let color=mapped.get(key);
++    if(!color){
++      const lab=PE._rgbToOklab(d[i],d[i+1],d[i+2]);
++      const sum=[0,0,0];let weights=0;
++      for(const p of labList){
++        const dL=p.lab[0]-lab[0],da=p.lab[1]-lab[1],db=p.lab[2]-lab[2];
++        const distance=Math.max(1e-12,dL*dL+2.2*(da*da+db*db));
++        const weight=1/(distance*distance);
++        weights+=weight;
++        for(let k=0;k<3;k++)sum[k]+=p.rgb[k]*weight;
++      }
++      // A restrained 35% palette influence retains the original material's tonal variations.
++      color=sum.map((v,k)=>Math.round(d[i+k]*0.65+v/weights*0.35));
++      mapped.set(key,color);
++    }
++    d.set(color,i);
++  }
++  return maxColors>0?PE.pruneRareColors(image,maxColors):image;
+ };
+ PE.quantizeImage=function(image,maxColors){
+   if(!Number.isInteger(maxColors)||(maxColors!==0&&(maxColors<2||maxColors>64)))throw new Error('颜色数量需为 0（保留原色）或 2–64');
+@@ -390,8 +412,8 @@ document.addEventListener('DOMContentLoaded',()=>{
+     </section>
+     <details class="import-more"><summary>更多选项（抠图 / 色卡 / 翻转 / 裁选坐标 / 3×4 精灵格）</summary>
+       <div class="pixel-import-controls">
+-        <label>色板 <select data-palette aria-label="输出色板"><option value="original">原色</option><option value="otterisk-96-cozy">Otterisk 96 逐色适配（保留细节）</option><option value="otterisk-96">Otterisk 96 标准适配</option><option value="hair-gray">灰色去色（保留阴影）</option><option value="hair-gray-three">头发规则灰色（三色）</option></select></label>
+-        <button type="button" data-adapt class="studio-button">Otterisk 96 逐色适配</button>
++        <label>色板 <select data-palette aria-label="输出色板"><option value="original">原色</option><option value="otterisk-96-cozy">Otterisk 氛围（柔和保层次·不限96色）</option><option value="otterisk-96">Otterisk 96（严格限色）</option><option value="hair-gray">灰色去色（保留阴影）</option><option value="hair-gray-three">头发规则灰色（三色）</option></select></label>
++        <button type="button" data-adapt class="studio-button">柔和氛围（保层次）</button>
+         <label>颜色数 <select data-colors aria-label="颜色数量"><option value="0" selected>不额外减色</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option><option>64</option></select></label>
+         <button type="button" data-flip-x class="studio-button" aria-pressed="false">水平翻转</button>
+         <button type="button" data-flip-y class="studio-button" aria-pressed="false">上下翻转</button>
+@@ -502,7 +524,7 @@ document.addEventListener('DOMContentLoaded',()=>{
+       drawSource();
+       submit.textContent='新建独立素材（'+pixels.width+' × '+pixels.height+'）';
+       const f=app.project.getCurrentFrame(),fits=f&&!f.locked&&w<=f.width&&h<=f.height;
+-      if(!isExact&&!hd.checked&&palette.value.startsWith('otterisk-96'))summaryText+='；Otterisk 96 逐色适配'+(Number(colors.value)>0?'（主动限制 '+colors.value+' 色）':'（不额外减色）');
++      if(!isExact&&!hd.checked&&palette.value.startsWith('otterisk-96'))summaryText+='；'+(palette.value==='otterisk-96-cozy'?'柔和氛围 · 保留原色阶':'Otterisk 96 · 严格限色')+(Number(colors.value)>0?'（主动限制 '+colors.value+' 色）':palette.value==='otterisk-96-cozy'?'（不限96色）':'（不额外减色）');
+       status.textContent=summaryText+(fits?'':'；比当前画布 '+(f?f.width+' × '+f.height:'')+' 大，可直接点「新建独立素材」保存为独立画布');
+       submit.disabled=false;place.disabled=!fits;
+     }catch(error){sizeBadge.textContent='参数需调整';status.textContent=error.message;}
+warning: in the working copy of 'C:\Users\Administrator\Desktop\角色绘画\output\palette-smooth-20261207\before\pixel-import.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'js/pixel-import.js', LF will be replaced by CRLF the next time Git touches it

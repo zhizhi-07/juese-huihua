@@ -58,6 +58,49 @@ PE.addSceneMaterial=function(p,name,width,height){
   return si;
 };
 
+// 左上角锚定；直接复制源像素，不缩放建筑或高清素材。
+PE.resizeSceneMaterial=function(app,width,height){
+  const p=app.project,si=p.currentSheetIndex,sheet=p.getCurrentSheet();
+  if(!PE.isSceneProject(p)||!sheet)throw new Error('只能调整建筑 / 场景素材的画布');
+  if(![width,height].every(n=>Number.isSafeInteger(n)&&n>=1&&n<=1024))throw new Error('宽高需要是1到1024的整数');
+  const frames=sheet.actions.flatMap(a=>a.frames);
+  if(!frames.length)throw new Error('当前素材没有画面');
+  if(frames.every(f=>f.width===width&&f.height===height))return false;
+  const resize=image=>{
+    if(!image)return image;
+    const r=image.placement;
+    let box={x:0,y:0,w:Math.min(width,image.width),h:Math.min(height,image.height)};
+    if(r){
+      const left=Math.max(0,r.x),top=Math.max(0,r.y),right=Math.min(width,r.x+r.w),bottom=Math.min(height,r.y+r.h);
+      if(right<=left||bottom<=top)return PE.utils.createTransparentImageData(width,height);
+      box=PE.utils.imageSourceRect(image,{x:left,y:top,w:right-left,h:bottom-top});
+    }
+    const out=PE.utils.createTransparentImageData(r?box.w:width,r?box.h:height);
+    for(let y=0;y<box.h;y++)out.data.set(image.data.subarray(((y+box.y)*image.width+box.x)*4,((y+box.y)*image.width+box.x+box.w)*4),y*out.width*4);
+    if(r)out.placement={x:r.x+box.x*r.w/image.width,y:r.y+box.y*r.h/image.height,w:box.w*r.w/image.width,h:box.h*r.h/image.height};
+    return out;
+  };
+  const cels=[];
+  for(const layer of p.layers)for(const [key,before]of layer.frameData){
+    if(Number(key.split('_')[0])===si)cels.push({layer,key,before,after:resize(before)});
+  }
+  const oldFrames=frames.map(f=>({f,width:f.width,height:f.height,originalPixels:f.originalPixels}));
+  const newOriginals=frames.map(f=>resize(f.originalPixels));
+  const oldWidth=sheet.frameWidth,oldHeight=sheet.frameHeight;
+  const restore=after=>{
+    sheet.frameWidth=after?width:oldWidth;sheet.frameHeight=after?height:oldHeight;
+    oldFrames.forEach((s,i)=>{s.f.width=after?width:s.width;s.f.height=after?height:s.height;s.f.originalPixels=after?newOriginals[i]:s.originalPixels;});
+    for(const item of cels)item.layer.frameData.set(item.key,after?item.after:item.before);
+    app.toolManager?.clearSelection();app.updateAll?.();app.canvasManager?.centerView();app.canvasManager?.render();
+    (app._dirtySceneSheets??=new Map()).set(sheet,[0,0]);app.persistence?.markDirty();
+  };
+  app.history.commitBatch();
+  app.history.undoStack.push({description:'调整场景画布尺寸',timestamp:Date.now(),changes:[],undo:()=>restore(false),redo:()=>restore(true)});
+  if(app.history.undoStack.length>app.history.maxSteps)app.history.undoStack.shift();
+  app.history.redoStack=[];restore(true);app.history._notifyChange();
+  return true;
+};
+
 PE.scenePngKey=function(app){
   const name=app.project.getCurrentSheet()?.name;
   if(app.persistence?.ready&&name&&name!=='场景画布'&&PE.isSceneProject(app.project,app.persistence.projectId)){

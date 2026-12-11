@@ -1,0 +1,14 @@
+{
+  "leftRightTurnPairs": 3,
+  "userModifiedTurnImagesExact": true,
+  "allOtherUserEditsPreserved": true,
+  "noNeutralFramesRestored": true,
+  "allFrameDurationsZero": true,
+  "fpsUnchanged": true,
+  "holdsInPhysicalFrames": true,
+  "actualEditorCompositesAndAtlasExact": true,
+  "actualPlayerEndsTransparent": true,
+  "twoLayers": true,
+  "noEditorCodeChanges": true,
+  "recoveryExtraCopyVerified": true
+}

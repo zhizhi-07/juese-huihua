@@ -1,0 +1,83 @@
+[
+  {
+    "name": "无语",
+    "file": "无语/无语-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 28,
+    "frames": 28,
+    "loop": false
+  },
+  {
+    "name": "高兴",
+    "file": "高兴/高兴-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 19,
+    "frames": 19,
+    "loop": false
+  },
+  {
+    "name": "惊讶",
+    "file": "惊讶/惊讶-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 15,
+    "frames": 15,
+    "loop": false
+  },
+  {
+    "name": "微笑",
+    "file": "微笑/微笑-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 20,
+    "frames": 20,
+    "loop": false
+  },
+  {
+    "name": "呆滞",
+    "file": "呆滞/呆滞-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 19,
+    "frames": 19,
+    "loop": false
+  },
+  {
+    "name": "平静",
+    "file": "平静/平静-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 19,
+    "frames": 19,
+    "loop": false
+  },
+  {
+    "name": "困倦",
+    "file": "困倦/困倦-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 21,
+    "frames": 21,
+    "loop": false
+  },
+  {
+    "name": "难过",
+    "file": "难过/难过-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 20,
+    "frames": 20,
+    "loop": false
+  },
+  {
+    "name": "生气",
+    "file": "生气/生气-定帧序列.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "columns": 19,
+    "frames": 19,
+    "loop": false
+  }
+]

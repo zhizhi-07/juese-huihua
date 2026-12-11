@@ -1,0 +1,2 @@
+PASS: strict-grid.png decoded PNG 220x220; 73 colors, all in fixed96, outside0
+PASS: strict-full.png decoded PNG 1024x1024; 85 colors, all in fixed96, outside0

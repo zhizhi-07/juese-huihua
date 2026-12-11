@@ -1,0 +1,48 @@
+{
+  "etag": "\"a6ddf56ffc9ee16f6bcba99286641b0597689f355bc07ca975a056f36b3f03cf\"",
+  "sha256": "a6ddf56ffc9ee16f6bcba99286641b0597689f355bc07ca975a056f36b3f03cf",
+  "additions": [
+    {
+      "name": "心动",
+      "si": 19,
+      "li": 37,
+      "ei": 38,
+      "asset": "romance_0"
+    },
+    {
+      "name": "害羞",
+      "si": 20,
+      "li": 39,
+      "ei": 40,
+      "asset": "romance_1"
+    },
+    {
+      "name": "甜蜜",
+      "si": 21,
+      "li": 41,
+      "ei": 42,
+      "asset": "romance_2"
+    },
+    {
+      "name": "吃醋",
+      "si": 22,
+      "li": 43,
+      "ei": 44,
+      "asset": "romance_3"
+    },
+    {
+      "name": "失落",
+      "si": 23,
+      "li": 45,
+      "ei": 46,
+      "asset": "romance_4"
+    },
+    {
+      "name": "心碎",
+      "si": 24,
+      "li": 47,
+      "ei": 48,
+      "asset": "romance_5"
+    }
+  ]
+}

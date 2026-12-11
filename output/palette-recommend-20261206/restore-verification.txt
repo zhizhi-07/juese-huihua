@@ -1,0 +1,2 @@
+PASS: restored original index.html; feature disconnected, new component files retained for inspection. Root: D:\CodexTemp\palette-recommend-20261206\restore-verification
+Exit: 0

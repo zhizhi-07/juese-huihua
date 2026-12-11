@@ -1,0 +1,81 @@
+{
+  "source": "C:\\Users\\Administrator\\Desktop\\角色绘画\\output\\palette-detail-fix-20261206\\before\\pixel-import.js",
+  "palette": 96,
+  "modes": {
+    "adaptOtterisk96": {
+      "exact": 96,
+      "outputColors": 96,
+      "rareAccent": [
+        235,
+        203,
+        188
+      ],
+      "darkDetail": [
+        70,
+        75,
+        79
+      ],
+      "contextualChanges": 71,
+      "alpha": [
+        92,
+        97,
+        99,
+        73,
+        11,
+        22,
+        33,
+        0
+      ]
+    },
+    "adaptOtterisk96Cozy": {
+      "exact": 14,
+      "outputColors": 14,
+      "rareAccent": [
+        235,
+        203,
+        188
+      ],
+      "darkDetail": [
+        47,
+        59,
+        61
+      ],
+      "contextualChanges": 42,
+      "alpha": [
+        47,
+        59,
+        61,
+        73,
+        11,
+        22,
+        33,
+        0
+      ]
+    }
+  }
+}
+node:assert:150
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: adaptOtterisk96: mapping does not depend on background frequency
+
+71 !== 0
+
+    at Object.<anonymous> (C:\Users\Administrator\Desktop\角色绘画\test\palette-detail.cjs:52:10)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 71,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

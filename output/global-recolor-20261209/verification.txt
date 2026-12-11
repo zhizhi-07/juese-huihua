@@ -1,0 +1,1 @@
+PASS: all frames/sheets, hidden layers, HD placement/alpha, exact match, protected layers/groups/regions, atomic undo/redo, no-op, validation

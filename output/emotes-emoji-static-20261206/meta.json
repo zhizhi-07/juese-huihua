@@ -1,0 +1,175 @@
+{
+  "etag": "\"411ef159bda1023481f68fcbab21030197ea41816df90b93d3ef2e1bb8d300fa\"",
+  "sha256": "411ef159bda1023481f68fcbab21030197ea41816df90b93d3ef2e1bb8d300fa",
+  "fetchedAt": "2026-12-06T04:31:29.468Z",
+  "additions": [
+    {
+      "name": "笑哭",
+      "si": 55,
+      "li": 115,
+      "ei": 116,
+      "nonZeroPixels": 26
+    },
+    {
+      "name": "墨镜",
+      "si": 56,
+      "li": 117,
+      "ei": 118,
+      "nonZeroPixels": 27
+    },
+    {
+      "name": "思考",
+      "si": 57,
+      "li": 119,
+      "ei": 120,
+      "nonZeroPixels": 28
+    },
+    {
+      "name": "口罩",
+      "si": 58,
+      "li": 121,
+      "ei": 122,
+      "nonZeroPixels": 50
+    },
+    {
+      "name": "偷看",
+      "si": 59,
+      "li": 123,
+      "ei": 124,
+      "nonZeroPixels": 40
+    },
+    {
+      "name": "白眼",
+      "si": 60,
+      "li": 125,
+      "ei": 126,
+      "nonZeroPixels": 32
+    },
+    {
+      "name": "天使",
+      "si": 61,
+      "li": 127,
+      "ei": 128,
+      "nonZeroPixels": 24
+    },
+    {
+      "name": "恶魔",
+      "si": 62,
+      "li": 129,
+      "ei": 130,
+      "nonZeroPixels": 24
+    },
+    {
+      "name": "爆粗",
+      "si": 63,
+      "li": 131,
+      "ei": 132,
+      "nonZeroPixels": 44
+    },
+    {
+      "name": "发烧",
+      "si": 64,
+      "li": 133,
+      "ei": 134,
+      "nonZeroPixels": 31
+    },
+    {
+      "name": "哼",
+      "si": 65,
+      "li": 135,
+      "ei": 136,
+      "nonZeroPixels": 24
+    },
+    {
+      "name": "幽灵",
+      "si": 66,
+      "li": 137,
+      "ei": 138,
+      "nonZeroPixels": 62
+    },
+    {
+      "name": "外星人",
+      "si": 67,
+      "li": 139,
+      "ei": 140,
+      "nonZeroPixels": 54
+    },
+    {
+      "name": "骷髅",
+      "si": 68,
+      "li": 141,
+      "ei": 142,
+      "nonZeroPixels": 58
+    },
+    {
+      "name": "加油",
+      "si": 69,
+      "li": 143,
+      "ei": 144,
+      "nonZeroPixels": 43
+    },
+    {
+      "name": "皇冠",
+      "si": 70,
+      "li": 145,
+      "ei": 146,
+      "nonZeroPixels": 50
+    },
+    {
+      "name": "下雨",
+      "si": 71,
+      "li": 147,
+      "ei": 148,
+      "nonZeroPixels": 45
+    },
+    {
+      "name": "炸弹",
+      "si": 72,
+      "li": 149,
+      "ei": 150,
+      "nonZeroPixels": 38
+    },
+    {
+      "name": "干杯",
+      "si": 73,
+      "li": 151,
+      "ei": 152,
+      "nonZeroPixels": 58
+    },
+    {
+      "name": "咖啡",
+      "si": 74,
+      "li": 153,
+      "ei": 154,
+      "nonZeroPixels": 45
+    },
+    {
+      "name": "吃瓜",
+      "si": 75,
+      "li": 155,
+      "ei": 156,
+      "nonZeroPixels": 46
+    },
+    {
+      "name": "鸡腿",
+      "si": 76,
+      "li": 157,
+      "ei": 158,
+      "nonZeroPixels": 46
+    },
+    {
+      "name": "礼物",
+      "si": 77,
+      "li": 159,
+      "ei": 160,
+      "nonZeroPixels": 56
+    },
+    {
+      "name": "哼歌",
+      "si": 78,
+      "li": 161,
+      "ei": 162,
+      "nonZeroPixels": 29
+    }
+  ]
+}

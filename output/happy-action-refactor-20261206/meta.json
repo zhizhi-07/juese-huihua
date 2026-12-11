@@ -1,0 +1,35 @@
+{
+  "etag": "\"82737d7e659270c98d9e5385ca367f1c120f0418542e5ec779bfb5567b4ea220\"",
+  "sha256": "82737d7e659270c98d9e5385ca367f1c120f0418542e5ec779bfb5567b4ea220",
+  "sheetIndex": 2,
+  "bubbleLayer": 2,
+  "expressionLayer": 3,
+  "events": [
+    {
+      "name": "出场",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations": [
+        150,
+        150,
+        150,
+        200
+      ]
+    },
+    {
+      "name": "抬落循环",
+      "sources": [
+        4,
+        3
+      ],
+      "durations": [
+        200,
+        200
+      ]
+    }
+  ]
+}

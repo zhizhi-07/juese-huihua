@@ -1,0 +1,1 @@
+PASS: all 96 exact matches, 512 arbitrary colors remain in palette, source and alpha unchanged, green suggestion, invalid-input guard.

@@ -1,0 +1,28 @@
+{
+  "tiling": {
+    "repeatPeriod": 16,
+    "renderedCopies": 5,
+    "tileStepX": 32,
+    "edgeMismatch": 0,
+    "periodMismatch": 0,
+    "templateSize": [
+      48,
+      48
+    ]
+  },
+  "saveStatus": 200,
+  "readbackStatus": 200,
+  "exactReadback": true,
+  "unrelatedDataUnchanged": true,
+  "woodMouldingsRemoved": true,
+  "pixelVerification": {
+    "size": [
+      48,
+      48
+    ],
+    "alphaMismatch": 0,
+    "changedPixels": 896,
+    "originalEdgeChanges": 0,
+    "outsideChanges": 0
+  }
+}

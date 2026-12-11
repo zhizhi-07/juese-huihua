@@ -1,0 +1,4 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');const d=__dirname,o=path.join(d,'交付'),layout=JSON.parse(fs.readFileSync(path.join(d,'frame-layout.json'),'utf8'));
+const rows=[['layer','tile','map_x','map_y','pixel_x','pixel_y','atlas_x','atlas_y']];for(const [label,cells]of [['wall',layout.wallCells],['wood',layout.cells]])for(const c of cells)rows.push([label,c.tile+1,c.x,c.y,c.x*8,c.y*8,c.tile%10,Math.floor(c.tile/10)]);
+fs.writeFileSync(path.join(o,'placements.csv'),'\ufeff'+rows.map(r=>r.join(',')).join('\r\n'));
+const files=fs.readdirSync(o).filter(name=>name!=='checksums.json').map(name=>({name,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(o,name))).digest('hex')}));fs.writeFileSync(path.join(o,'checksums.json'),JSON.stringify({files,generatedFromActualTilePlacements:true},null,2));console.log('Packaged',files.length,'checked files');

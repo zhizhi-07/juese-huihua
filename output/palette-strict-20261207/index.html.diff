@@ -1,0 +1,13 @@
+diff --git "a/C:\\Users\\Administrator\\Desktop\\\350\247\222\350\211\262\347\273\230\347\224\273\\output\\palette-strict-20261207\\before\\index.html" b/index.html
+index a4735fd..73a1642 100644
+--- "a/C:\\Users\\Administrator\\Desktop\\\350\247\222\350\211\262\347\273\230\347\224\273\\output\\palette-strict-20261207\\before\\index.html"
++++ b/index.html
+@@ -360,7 +360,7 @@
+   <script src="js/building-groups.js?v=native16-wiring-20261104"></script>
+   <script src="js/layer-multiselect.js?v=layer-multiselect-1"></script>
+   <script src="js/pixel-grid-snap.js?v=grid-snap-20261202-3"></script>
+-  <script src="js/pixel-import.js?v=palette-smooth-20261207-1"></script>
++  <script src="js/pixel-import.js?v=palette-strict-20261207-1"></script>
+   <script src="js/hd-canvas.js?v=hd-create-sizes-1"></script>
+   <script src="js/frame-timing.js?v=frame-timing-1"></script>
+   <script src="js/draw-kit.js?v=visible-aux-3"></script>

@@ -1,0 +1,18 @@
+
+Algorithm : SHA256
+Hash      : 33BFFF5B1287BB5783EB1C5B4AB43AF87F48D4C5D69DCE3C3D608F5E2917880C
+Path      : C:\Users\Administrator\Desktop\角色绘画\index.html
+
+Algorithm : SHA256
+Hash      : 46B0AF062D3A6C6F72AD245101BC44C82E5AAA65471EBADE7D424E09895E8F3A
+Path      : C:\Users\Administrator\Desktop\角色绘画\js\pixel-import.js
+
+Algorithm : SHA256
+Hash      : A800A4A8D649D00D685207C460275F3175C60580605A60F7D1BB43F88CFFF6B8
+Path      : C:\Users\Administrator\Desktop\角色绘画\js\layer-color-adjust.js
+
+Algorithm : SHA256
+Hash      : 33AC0B3CEB06671F2AD3782A24457470B6D6A43A535043716EF6156CD879C9FB
+Path      : C:\Users\Administrator\Desktop\角色绘画\js\tools.js
+
+

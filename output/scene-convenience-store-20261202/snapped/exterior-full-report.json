@@ -1,0 +1,21 @@
+{
+  "input": "c:/Users/Administrator/Desktop/角色绘画/output/scene-convenience-store-20261202/raw/exterior-raw.jpg",
+  "inputSize": [
+    1024,
+    1024
+  ],
+  "detectedGrid": {
+    "cellW": 4.65,
+    "cellH": 4.65,
+    "offsetX": 0.49,
+    "offsetY": 0.49,
+    "confidence": 1
+  },
+  "outputSize": [
+    222,
+    223
+  ],
+  "outPng": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-convenience-store-20261202\\snapped\\exterior-full.png",
+  "previewPng": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-convenience-store-20261202\\snapped\\exterior-full-preview4x.png",
+  "props": []
+}

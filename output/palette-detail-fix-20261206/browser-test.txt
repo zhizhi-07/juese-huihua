@@ -1,0 +1,5 @@
+PASS: one-click grid preview preserves all 96 colors {"valid":true,"width":12,"height":8,"colors":96}
+PASS: standard grid preview {"valid":true,"width":12,"height":8,"colors":96}
+PASS: legacy mode scale preview {"valid":true,"width":12,"height":8,"colors":96}
+PASS: original mode untouched {"valid":true,"width":12,"height":8,"colors":96}
+PASS: explicit 8-color opt-in, actual placed layer has all 96 colors; no page errors; no live API writes.

@@ -44,3 +44,17 @@ assert(tools.nudgeSelection(1,0));assert.deepEqual([...layer.getFrameData('0_0_0
 const count=p.layers.length;p.getCurrentFrame().addLockedRegion(3,2,1,1);assert.throws(()=>PE.addImageLayer(app,pixels,'protected'),/保护区域/);assert.equal(p.layers.length,count);p.getCurrentFrame().lockedRegions=[];assert.throws(()=>PE.addImageLayer(app,new ImageData(9,9),'large'),/比当前画布大/);assert.equal(p.layers.length,count);
 const exporter=new PE.ExportManager();exporter.init(p,cm);exporter.exportProject(false).text().then(text=>{const saved=JSON.parse(text);assert.equal(saved.layers.at(-1).name,'导入 · blue crop');assert(saved.layers.at(-1).frameData['0_0_0'].dataURL.startsWith('data:image/png'));console.log('PASS: exact crop and transparency; distinct resizing modes; bounds; non-destructive placement; drag/nudge; undo/redo; locked-region rejection; saved PNG pixels.');}).catch(error=>{console.error(error);process.exitCode=1;});
 
+
+assert.equal(PE.otterisk96.length,96);
+const fixedColors=new Set(PE.otterisk96.map(c=>c.join(',')));
+assert.equal(fixedColors.size,96);
+const allColors={data:new Uint8ClampedArray(96*4)};
+PE.otterisk96.forEach((c,i)=>allColors.data.set([...c,128],i*4));
+const paletteBefore=allColors.data.slice();PE.adaptOtterisk96(allColors);assert.deepEqual(allColors.data,paletteBefore,'palette colors and alpha stay exact');
+const arbitrary={data:new Uint8ClampedArray([255,0,0,64,0,255,0,255,17,23,99,0])};PE.adaptOtterisk96(arbitrary);
+assert(fixedColors.has([...arbitrary.data.slice(0,3)].join(',')));assert.equal(arbitrary.data[3],64);assert.equal(arbitrary.data[7],255);assert.deepEqual([...arbitrary.data.slice(8)],[17,23,99,0]);
+const adapted=PE.imageToPixels(gradient,{x:0,y:0,w:32,h:1},32,{palette:'otterisk-96',colors:8});
+for(let i=0;i<adapted.data.length;i+=4)assert(fixedColors.has([...adapted.data.slice(i,i+3)].join(',')));
+const exactOriginal=PE.imageToPixels(gradient,{x:0,y:0,w:32,h:1},32,{palette:'otterisk-96',keepSource:true});assert.deepEqual(exactOriginal.data,preserved.data,'keep-source bypasses adaptation');
+console.log('PASS: Otterisk 96 membership, exact colors, alpha, transparency, conversion and keep-source bypass');
+

@@ -1,0 +1,217 @@
+{
+  "etag": "\"ea53ac9fbe060c4dea68488f80a33b76ceabe65d65fad0d2c4639b17dc35f5f0\"",
+  "sha256": "ea53ac9fbe060c4dea68488f80a33b76ceabe65d65fad0d2c4639b17dc35f5f0",
+  "fetchedAt": "2026-12-06T04:36:04.369Z",
+  "additions": [
+    {
+      "name": "坏笑",
+      "si": 79,
+      "li": 163,
+      "ei": 164,
+      "nonZeroPixels": 17
+    },
+    {
+      "name": "飞吻",
+      "si": 80,
+      "li": 165,
+      "ei": 166,
+      "nonZeroPixels": 16
+    },
+    {
+      "name": "小丑",
+      "si": 81,
+      "li": 167,
+      "ei": 168,
+      "nonZeroPixels": 22
+    },
+    {
+      "name": "学霸",
+      "si": 82,
+      "li": 169,
+      "ei": 170,
+      "nonZeroPixels": 34
+    },
+    {
+      "name": "派对",
+      "si": 83,
+      "li": 171,
+      "ei": 172,
+      "nonZeroPixels": 25
+    },
+    {
+      "name": "热死",
+      "si": 84,
+      "li": 173,
+      "ei": 174,
+      "nonZeroPixels": 29
+    },
+    {
+      "name": "融化",
+      "si": 85,
+      "li": 175,
+      "ei": 176,
+      "nonZeroPixels": 61
+    },
+    {
+      "name": "头炸",
+      "si": 86,
+      "li": 177,
+      "ei": 178,
+      "nonZeroPixels": 40
+    },
+    {
+      "name": "机器人",
+      "si": 87,
+      "li": 179,
+      "ei": 180,
+      "nonZeroPixels": 58
+    },
+    {
+      "name": "猫猫",
+      "si": 88,
+      "li": 181,
+      "ei": 182,
+      "nonZeroPixels": 22
+    },
+    {
+      "name": "猪头",
+      "si": 89,
+      "li": 183,
+      "ei": 184,
+      "nonZeroPixels": 44
+    },
+    {
+      "name": "青蛙",
+      "si": 90,
+      "li": 185,
+      "ei": 186,
+      "nonZeroPixels": 54
+    },
+    {
+      "name": "闪光",
+      "si": 91,
+      "li": 187,
+      "ei": 188,
+      "nonZeroPixels": 27
+    },
+    {
+      "name": "闪电",
+      "si": 92,
+      "li": 189,
+      "ei": 190,
+      "nonZeroPixels": 40
+    },
+    {
+      "name": "太阳",
+      "si": 93,
+      "li": 191,
+      "ei": 192,
+      "nonZeroPixels": 36
+    },
+    {
+      "name": "月亮",
+      "si": 94,
+      "li": 193,
+      "ei": 194,
+      "nonZeroPixels": 40
+    },
+    {
+      "name": "彩虹",
+      "si": 95,
+      "li": 195,
+      "ei": 196,
+      "nonZeroPixels": 48
+    },
+    {
+      "name": "雪花",
+      "si": 96,
+      "li": 197,
+      "ei": 198,
+      "nonZeroPixels": 36
+    },
+    {
+      "name": "樱花",
+      "si": 97,
+      "li": 199,
+      "ei": 200,
+      "nonZeroPixels": 50
+    },
+    {
+      "name": "玫瑰",
+      "si": 98,
+      "li": 201,
+      "ei": 202,
+      "nonZeroPixels": 42
+    },
+    {
+      "name": "四叶草",
+      "si": 99,
+      "li": 203,
+      "ei": 204,
+      "nonZeroPixels": 60
+    },
+    {
+      "name": "蛋糕",
+      "si": 100,
+      "li": 205,
+      "ei": 206,
+      "nonZeroPixels": 62
+    },
+    {
+      "name": "奶茶",
+      "si": 101,
+      "li": 207,
+      "ei": 208,
+      "nonZeroPixels": 49
+    },
+    {
+      "name": "信封",
+      "si": 102,
+      "li": 209,
+      "ei": 210,
+      "nonZeroPixels": 48
+    },
+    {
+      "name": "钻石",
+      "si": 103,
+      "li": 211,
+      "ei": 212,
+      "nonZeroPixels": 44
+    },
+    {
+      "name": "奖杯",
+      "si": 104,
+      "li": 213,
+      "ei": 214,
+      "nonZeroPixels": 48
+    },
+    {
+      "name": "宝剑",
+      "si": 105,
+      "li": 215,
+      "ei": 216,
+      "nonZeroPixels": 36
+    },
+    {
+      "name": "盾牌",
+      "si": 106,
+      "li": 217,
+      "ei": 218,
+      "nonZeroPixels": 50
+    },
+    {
+      "name": "血瓶",
+      "si": 107,
+      "li": 219,
+      "ei": 220,
+      "nonZeroPixels": 48
+    },
+    {
+      "name": "钥匙",
+      "si": 108,
+      "li": 221,
+      "ei": 222,
+      "nonZeroPixels": 34
+    }
+  ]
+}

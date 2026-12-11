@@ -1,0 +1,170 @@
+[
+  {
+    "source": [
+      96,
+      80,
+      16,
+      16
+    ],
+    "sizeCells": [
+      2,
+      2
+    ],
+    "destination": [
+      48,
+      48
+    ],
+    "name": "内转角向上接柱",
+    "atlasCell": [
+      6,
+      6
+    ]
+  },
+  {
+    "source": [
+      96,
+      96,
+      16,
+      16
+    ],
+    "sizeCells": [
+      2,
+      2
+    ],
+    "destination": [
+      48,
+      64
+    ],
+    "name": "用户手改内角与踢脚线",
+    "atlasCell": [
+      6,
+      8
+    ]
+  },
+  {
+    "source": [
+      112,
+      99,
+      16,
+      8
+    ],
+    "sizeCells": [
+      2,
+      1
+    ],
+    "destination": [
+      64,
+      48
+    ],
+    "name": "简单踢脚线长横段",
+    "atlasCell": [
+      8,
+      6
+    ]
+  },
+  {
+    "source": [
+      112,
+      99,
+      8,
+      8
+    ],
+    "sizeCells": [
+      1,
+      1
+    ],
+    "destination": [
+      64,
+      56
+    ],
+    "name": "简单踢脚线短横段",
+    "atlasCell": [
+      8,
+      7
+    ]
+  },
+  {
+    "source": [
+      96,
+      88,
+      8,
+      8
+    ],
+    "sizeCells": [
+      1,
+      1
+    ],
+    "destination": [
+      72,
+      56
+    ],
+    "name": "暗柱8px续接",
+    "atlasCell": [
+      9,
+      7
+    ]
+  },
+  {
+    "source": [
+      136,
+      80,
+      16,
+      16
+    ],
+    "sizeCells": [
+      2,
+      2
+    ],
+    "destination": [
+      64,
+      64
+    ],
+    "name": "右侧亮柱向上续接",
+    "atlasCell": [
+      8,
+      8
+    ]
+  },
+  {
+    "source": [
+      136,
+      96,
+      16,
+      16
+    ],
+    "sizeCells": [
+      2,
+      2
+    ],
+    "destination": [
+      64,
+      80
+    ],
+    "name": "右端踢脚线与柱收口",
+    "atlasCell": [
+      8,
+      10
+    ]
+  },
+  {
+    "source": [
+      112,
+      96,
+      16,
+      16
+    ],
+    "sizeCells": [
+      2,
+      2
+    ],
+    "destination": [
+      48,
+      80
+    ],
+    "name": "匹配转角相位横向续接",
+    "atlasCell": [
+      6,
+      10
+    ]
+  }
+]

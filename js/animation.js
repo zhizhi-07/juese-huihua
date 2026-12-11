@@ -100,6 +100,8 @@ window.PE = window.PE || {};
 
       if (this.totalFrames <= 0) return;
 
+      if (action.loop === false && this.currentFrame >= this.totalFrames - 1) this.stop();
+
       this.playing = true;
       this.nextTick = null;
       if(this.canvasManager){this.canvasManager.playbackActive=true;this.canvasManager.render();}
@@ -240,7 +242,7 @@ window.PE = window.PE || {};
       }
 
       if (this.currentFrame + 1 >= this.totalFrames) {
-        if (this.loop) {
+        if (this.loop && action.loop !== false) {
           this.currentFrame = 0;
         } else {
           this.currentFrame = this.totalFrames - 1;

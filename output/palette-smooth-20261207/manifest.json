@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "file": "js/pixel-import.js",
+      "backup": "pixel-import.js",
+      "before": "46b0af062d3a6c6f72ad245101bc44c82e5aaa65471ebade7d424e09895e8f3a",
+      "after": "04733cee2a398c611fb13e1c4cdec72d29cf1dca78b35f67190ece7e3344e5a6"
+    },
+    {
+      "file": "index.html",
+      "backup": "index.html",
+      "before": "dcccb4a47b8702312805972eb5b6123f64084b5c55fd3484497f0e60b61cb669",
+      "after": "9eea71addf568d3f2a8e89ed7c65f336b9d960b1eec8db85b4e657b2dd1f98ff"
+    }
+  ],
+  "input": {
+    "path": "C:/Users/Administrator/Desktop/unnamed (2).jpg",
+    "sha256": "139248452cfcc2a35b2841456c3664e07b15b6d7f43430536443b261b7e6e206"
+  },
+  "unchangedRecommendation": "2d962a5df8ff8ecc7d62b4b653b86c1472642df1d3ae96c9045078c6941bb51b"
+}

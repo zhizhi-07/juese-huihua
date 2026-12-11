@@ -1,0 +1,11 @@
+{
+  "repeatPeriod": 16,
+  "renderedCopies": 5,
+  "tileStepX": 32,
+  "edgeMismatch": 0,
+  "periodMismatch": 0,
+  "templateSize": [
+    48,
+    48
+  ]
+}

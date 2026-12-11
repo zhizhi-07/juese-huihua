@@ -1,0 +1,14 @@
+{
+  "putStatus": 200,
+  "getStatus": 200,
+  "beforeSha256": "873c1043049cfccda706b9ecc33b9fe6e84d133b801f7067f0d11432e5070429",
+  "afterSha256": "97cbc8cc6a0c982af75c8fc21dc3e85f95c1edd244bda3fd025fc28fd4e3febc",
+  "beforeETag": "\"873c1043049cfccda706b9ecc33b9fe6e84d133b801f7067f0d11432e5070429\"",
+  "afterETag": "\"97cbc8cc6a0c982af75c8fc21dc3e85f95c1edd244bda3fd025fc28fd4e3febc\"",
+  "addedSheets": 3,
+  "addedLayers": 3,
+  "existingDataUnchanged": true,
+  "readbackEqualsCandidate": true,
+  "embeddedPngBytesEqualNative": true,
+  "extraCopyRestorationPassed": true
+}

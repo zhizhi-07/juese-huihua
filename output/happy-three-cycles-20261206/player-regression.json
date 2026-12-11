@@ -1,0 +1,15 @@
+{
+  "finiteStopsOnFinalFrame": true,
+  "replayStartsFromBeginning": true,
+  "legacyDefaultStillLoops": true,
+  "globalLoopOffStillStops": true,
+  "seen": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5
+  ]
+}

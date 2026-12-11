@@ -1,0 +1,20 @@
+{
+  "putStatus": 200,
+  "getStatus": 200,
+  "etag": "\"3502797fa26bb6ad3e711ebe18b726fe459e6ef6f26d83213248d8a7f7111434\"",
+  "sha256": "3502797fa26bb6ad3e711ebe18b726fe459e6ef6f26d83213248d8a7f7111434",
+  "dotShiftFrames": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "shiftY": 1,
+  "color": "#2f3b3d",
+  "framesAndTimingUnchanged": true,
+  "recoveryExtraCopyVerified": true
+}

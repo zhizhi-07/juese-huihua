@@ -1,0 +1,12 @@
+{
+  "jobId": "20261202-barber-03-ext-cutout",
+  "theme": "理发店",
+  "stage": "exterior-isolated",
+  "background": "transparent-or-greenscreen",
+  "referenceImages": [
+    "bridge/image-jobs/outbox/20261202-barber-01-ext.png"
+  ],
+  "prompt": "Isolate ONLY the barbershop building from the reference image (bridge/image-jobs/outbox/20261202-barber-01-ext.png). Keep the exact barbershop building — gabled teal roof, crossed-scissors plaque, red-white-blue striped awning, wooden door, warm display window, left-side barber pole, walls, stone base, and the small potted plant at the front-right corner — IDENTICAL in pixel art design, proportions, colors, and crisp dark #2f3b3d outlines. Completely REMOVE all surrounding grass, dirt ground, stepping stones, trees, fences, sand, dock, water, and dark background. Output as a clean TRUE TRANSPARENT background PNG (alpha=0 outside the building); if transparent background is not supported, place it centered on a completely flat, solid, uniform bright chroma-key green (#00FF00) background with generous margin and ZERO ground shadow. Crisp unblurred square pixels, no anti-aliasing.",
+  "outputPath": "bridge/image-jobs/outbox/20261202-barber-03-ext-cutout.png",
+  "donePath": "bridge/image-jobs/outbox/20261202-barber-03-ext-cutout.done.json"
+}

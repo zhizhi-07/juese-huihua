@@ -1,0 +1,21 @@
+{
+  "input": "c:/Users/Administrator/Desktop/角色绘画/output/scene-convenience-store-20261202/raw/interior-raw.jpg",
+  "inputSize": [
+    1024,
+    1024
+  ],
+  "detectedGrid": {
+    "cellW": 5.69,
+    "cellH": 5.69,
+    "offsetX": 5.59,
+    "offsetY": 5.59,
+    "confidence": 1
+  },
+  "outputSize": [
+    182,
+    183
+  ],
+  "outPng": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-convenience-store-20261202\\snapped\\interior-full.png",
+  "previewPng": "c:\\Users\\Administrator\\Desktop\\角色绘画\\output\\scene-convenience-store-20261202\\snapped\\interior-full-preview4x.png",
+  "props": []
+}

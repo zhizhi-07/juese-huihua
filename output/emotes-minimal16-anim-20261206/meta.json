@@ -1,0 +1,48 @@
+{
+  "projectId": "scene-1a780be8-8eaf-458c-a512-e461907c5db0",
+  "savedAt": "2026-12-06T07:14:19.568Z",
+  "beforeEtag": "\"79c555f13ce134d600f3977a6a7a4f4d8b0f5ec8c6bc30c8a7326f3e1104f1bc\"",
+  "beforeSha256": "79c555f13ce134d600f3977a6a7a4f4d8b0f5ec8c6bc30c8a7326f3e1104f1bc",
+  "afterEtag": "\"4cbab43b5c30a118739515c6298eeabea9cb8b5059cde2fc418b586630a139ab\"",
+  "afterSha256": "4cbab43b5c30a118739515c6298eeabea9cb8b5059cde2fc418b586630a139ab",
+  "sheetCount": 103,
+  "layerCount": 210,
+  "animatedEmotes": [
+    {
+      "name": "拉屎",
+      "actionName": "出现 · 弹跳冒热气 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "烦躁",
+      "actionName": "出现 · 青筋搏动三次 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "吓到",
+      "actionName": "出现 · 惊恐发抖滴汗 · 消失",
+      "frameCount": 17,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "微醺",
+      "actionName": "出现 · 微醺轻晃眨眼 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "放屁",
+      "actionName": "出现 · 绿气喷出飘散 · 消失",
+      "frameCount": 16,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "热死",
+      "actionName": "出现 · 发烫哈气滴汗 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    }
+  ]
+}

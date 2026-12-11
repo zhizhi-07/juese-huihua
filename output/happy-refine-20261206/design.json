@@ -1,0 +1,224 @@
+{
+  "si": 2,
+  "colors": {
+    "F": "#fdf5f1",
+    "K": "#2f3b3d",
+    "S": "#ccc1be",
+    "R": "#b04a58",
+    "T": "#cc6764"
+  },
+  "feature": [
+    [
+      4,
+      5,
+      "S"
+    ],
+    [
+      5,
+      5,
+      "K"
+    ],
+    [
+      6,
+      5,
+      "S"
+    ],
+    [
+      9,
+      5,
+      "S"
+    ],
+    [
+      10,
+      5,
+      "K"
+    ],
+    [
+      11,
+      5,
+      "S"
+    ],
+    [
+      4,
+      6,
+      "K"
+    ],
+    [
+      6,
+      6,
+      "K"
+    ],
+    [
+      9,
+      6,
+      "K"
+    ],
+    [
+      11,
+      6,
+      "K"
+    ],
+    [
+      5,
+      8,
+      "K"
+    ],
+    [
+      6,
+      8,
+      "K"
+    ],
+    [
+      7,
+      8,
+      "K"
+    ],
+    [
+      8,
+      8,
+      "K"
+    ],
+    [
+      9,
+      8,
+      "K"
+    ],
+    [
+      10,
+      8,
+      "K"
+    ],
+    [
+      5,
+      9,
+      "K"
+    ],
+    [
+      6,
+      9,
+      "K"
+    ],
+    [
+      7,
+      9,
+      "R"
+    ],
+    [
+      8,
+      9,
+      "R"
+    ],
+    [
+      9,
+      9,
+      "K"
+    ],
+    [
+      10,
+      9,
+      "K"
+    ],
+    [
+      5,
+      10,
+      "S"
+    ],
+    [
+      6,
+      10,
+      "R"
+    ],
+    [
+      7,
+      10,
+      "T"
+    ],
+    [
+      8,
+      10,
+      "T"
+    ],
+    [
+      9,
+      10,
+      "R"
+    ],
+    [
+      10,
+      10,
+      "S"
+    ]
+  ],
+  "frames": [
+    {
+      "fi": 0,
+      "sourceFrame": 0,
+      "duration": 150,
+      "dy": null,
+      "active": false
+    },
+    {
+      "fi": 1,
+      "sourceFrame": 1,
+      "duration": 150,
+      "dy": null,
+      "active": false
+    },
+    {
+      "fi": 2,
+      "sourceFrame": 2,
+      "duration": 150,
+      "dy": null,
+      "active": false
+    },
+    {
+      "fi": 3,
+      "sourceFrame": 3,
+      "duration": 200,
+      "dy": -1,
+      "active": true
+    },
+    {
+      "fi": 4,
+      "sourceFrame": 4,
+      "duration": 600,
+      "dy": 0,
+      "active": true
+    },
+    {
+      "fi": 5,
+      "sourceFrame": 19,
+      "duration": 150,
+      "dy": null,
+      "active": false
+    },
+    {
+      "fi": 6,
+      "sourceFrame": 20,
+      "duration": 150,
+      "dy": null,
+      "active": false
+    },
+    {
+      "fi": 7,
+      "sourceFrame": 21,
+      "duration": 150,
+      "dy": null,
+      "active": false
+    }
+  ],
+  "userEditsPreserved": [
+    {
+      "x": 7,
+      "y": 11,
+      "color": "F"
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "color": "F"
+    }
+  ],
+  "userEditsOnBubbleLayer": true,
+  "fixedBubbleOutline": true
+}

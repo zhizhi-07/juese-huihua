@@ -1,0 +1,1257 @@
+{
+  "happySi": 2,
+  "colors": {
+    "K": "#2f3b3d",
+    "S": "#ccc1be"
+  },
+  "emotes": [
+    {
+      "name": "惊讶",
+      "referenceTile": 1,
+      "feature": [
+        [
+          4,
+          4,
+          "K"
+        ],
+        [
+          5,
+          4,
+          "K"
+        ],
+        [
+          6,
+          4,
+          "K"
+        ],
+        [
+          9,
+          4,
+          "K"
+        ],
+        [
+          10,
+          4,
+          "K"
+        ],
+        [
+          11,
+          4,
+          "K"
+        ],
+        [
+          3,
+          5,
+          "K"
+        ],
+        [
+          7,
+          5,
+          "K"
+        ],
+        [
+          8,
+          5,
+          "K"
+        ],
+        [
+          12,
+          5,
+          "K"
+        ],
+        [
+          3,
+          6,
+          "K"
+        ],
+        [
+          5,
+          6,
+          "K"
+        ],
+        [
+          7,
+          6,
+          "K"
+        ],
+        [
+          8,
+          6,
+          "K"
+        ],
+        [
+          10,
+          6,
+          "K"
+        ],
+        [
+          12,
+          6,
+          "K"
+        ],
+        [
+          3,
+          7,
+          "K"
+        ],
+        [
+          7,
+          7,
+          "K"
+        ],
+        [
+          8,
+          7,
+          "K"
+        ],
+        [
+          12,
+          7,
+          "K"
+        ],
+        [
+          4,
+          8,
+          "K"
+        ],
+        [
+          5,
+          8,
+          "K"
+        ],
+        [
+          6,
+          8,
+          "K"
+        ],
+        [
+          9,
+          8,
+          "K"
+        ],
+        [
+          10,
+          8,
+          "K"
+        ],
+        [
+          11,
+          8,
+          "K"
+        ],
+        [
+          7,
+          10,
+          "K"
+        ],
+        [
+          8,
+          10,
+          "K"
+        ]
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "asset": "emote_1_00",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 1,
+          "asset": "emote_1_01",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 2,
+          "asset": "emote_1_02",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 3,
+          "asset": "emote_1_03",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 4,
+          "asset": "emote_1_04",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 5,
+          "asset": "emote_1_05",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 6,
+          "asset": "emote_1_06",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 7,
+          "asset": "emote_1_07",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 8,
+          "asset": "emote_1_08",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 9,
+          "asset": "emote_1_09",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 10,
+          "asset": "emote_1_10",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 11,
+          "asset": "emote_1_11",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 12,
+          "asset": "emote_1_12",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 13,
+          "asset": "emote_1_13",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 14,
+          "asset": "emote_1_14",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 15,
+          "asset": "emote_1_15",
+          "dy": null,
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "name": "微笑",
+      "referenceTile": 2,
+      "feature": [
+        [
+          5,
+          5,
+          "K"
+        ],
+        [
+          10,
+          5,
+          "K"
+        ],
+        [
+          5,
+          6,
+          "K"
+        ],
+        [
+          10,
+          6,
+          "K"
+        ],
+        [
+          5,
+          8,
+          "K"
+        ],
+        [
+          10,
+          8,
+          "K"
+        ],
+        [
+          5,
+          9,
+          "S"
+        ],
+        [
+          6,
+          9,
+          "K"
+        ],
+        [
+          7,
+          9,
+          "K"
+        ],
+        [
+          8,
+          9,
+          "K"
+        ],
+        [
+          9,
+          9,
+          "K"
+        ],
+        [
+          10,
+          9,
+          "S"
+        ]
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "asset": "emote_2_00",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 1,
+          "asset": "emote_2_01",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 2,
+          "asset": "emote_2_02",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 3,
+          "asset": "emote_2_03",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 4,
+          "asset": "emote_2_04",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 5,
+          "asset": "emote_2_05",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 6,
+          "asset": "emote_2_06",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 7,
+          "asset": "emote_2_07",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 8,
+          "asset": "emote_2_08",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 9,
+          "asset": "emote_2_09",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 10,
+          "asset": "emote_2_10",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 11,
+          "asset": "emote_2_11",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 12,
+          "asset": "emote_2_12",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 13,
+          "asset": "emote_2_13",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 14,
+          "asset": "emote_2_14",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 15,
+          "asset": "emote_2_15",
+          "dy": null,
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "name": "呆滞",
+      "referenceTile": 4,
+      "feature": [
+        [
+          4,
+          7,
+          "K"
+        ],
+        [
+          11,
+          7,
+          "K"
+        ],
+        [
+          4,
+          9,
+          "K"
+        ],
+        [
+          5,
+          9,
+          "K"
+        ],
+        [
+          6,
+          9,
+          "K"
+        ],
+        [
+          7,
+          9,
+          "K"
+        ],
+        [
+          8,
+          9,
+          "K"
+        ],
+        [
+          9,
+          9,
+          "K"
+        ],
+        [
+          10,
+          9,
+          "K"
+        ],
+        [
+          11,
+          9,
+          "K"
+        ]
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "asset": "emote_4_00",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 1,
+          "asset": "emote_4_01",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 2,
+          "asset": "emote_4_02",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 3,
+          "asset": "emote_4_03",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 4,
+          "asset": "emote_4_04",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 5,
+          "asset": "emote_4_05",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 6,
+          "asset": "emote_4_06",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 7,
+          "asset": "emote_4_07",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 8,
+          "asset": "emote_4_08",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 9,
+          "asset": "emote_4_09",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 10,
+          "asset": "emote_4_10",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 11,
+          "asset": "emote_4_11",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 12,
+          "asset": "emote_4_12",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 13,
+          "asset": "emote_4_13",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 14,
+          "asset": "emote_4_14",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 15,
+          "asset": "emote_4_15",
+          "dy": null,
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "name": "平静",
+      "referenceTile": 5,
+      "feature": [
+        [
+          5,
+          5,
+          "K"
+        ],
+        [
+          10,
+          5,
+          "K"
+        ],
+        [
+          5,
+          6,
+          "K"
+        ],
+        [
+          10,
+          6,
+          "K"
+        ],
+        [
+          6,
+          9,
+          "K"
+        ],
+        [
+          7,
+          9,
+          "K"
+        ],
+        [
+          8,
+          9,
+          "K"
+        ],
+        [
+          9,
+          9,
+          "K"
+        ]
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "asset": "emote_5_00",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 1,
+          "asset": "emote_5_01",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 2,
+          "asset": "emote_5_02",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 3,
+          "asset": "emote_5_03",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 4,
+          "asset": "emote_5_04",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 5,
+          "asset": "emote_5_05",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 6,
+          "asset": "emote_5_06",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 7,
+          "asset": "emote_5_07",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 8,
+          "asset": "emote_5_08",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 9,
+          "asset": "emote_5_09",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 10,
+          "asset": "emote_5_10",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 11,
+          "asset": "emote_5_11",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 12,
+          "asset": "emote_5_12",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 13,
+          "asset": "emote_5_13",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 14,
+          "asset": "emote_5_14",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 15,
+          "asset": "emote_5_15",
+          "dy": null,
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "name": "困倦",
+      "referenceTile": 6,
+      "feature": [
+        [
+          4,
+          6,
+          "K"
+        ],
+        [
+          5,
+          6,
+          "K"
+        ],
+        [
+          6,
+          6,
+          "K"
+        ],
+        [
+          9,
+          6,
+          "K"
+        ],
+        [
+          10,
+          6,
+          "K"
+        ],
+        [
+          11,
+          6,
+          "K"
+        ],
+        [
+          6,
+          9,
+          "K"
+        ],
+        [
+          7,
+          9,
+          "K"
+        ],
+        [
+          8,
+          9,
+          "K"
+        ],
+        [
+          9,
+          9,
+          "K"
+        ]
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "asset": "emote_6_00",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 1,
+          "asset": "emote_6_01",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 2,
+          "asset": "emote_6_02",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 3,
+          "asset": "emote_6_03",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 4,
+          "asset": "emote_6_04",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 5,
+          "asset": "emote_6_05",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 6,
+          "asset": "emote_6_06",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 7,
+          "asset": "emote_6_07",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 8,
+          "asset": "emote_6_08",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 9,
+          "asset": "emote_6_09",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 10,
+          "asset": "emote_6_10",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 11,
+          "asset": "emote_6_11",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 12,
+          "asset": "emote_6_12",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 13,
+          "asset": "emote_6_13",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 14,
+          "asset": "emote_6_14",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 15,
+          "asset": "emote_6_15",
+          "dy": null,
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "name": "难过",
+      "referenceTile": 7,
+      "feature": [
+        [
+          6,
+          5,
+          "K"
+        ],
+        [
+          9,
+          5,
+          "K"
+        ],
+        [
+          4,
+          6,
+          "K"
+        ],
+        [
+          5,
+          6,
+          "K"
+        ],
+        [
+          6,
+          6,
+          "S"
+        ],
+        [
+          9,
+          6,
+          "S"
+        ],
+        [
+          10,
+          6,
+          "K"
+        ],
+        [
+          11,
+          6,
+          "K"
+        ],
+        [
+          5,
+          7,
+          "K"
+        ],
+        [
+          10,
+          7,
+          "K"
+        ],
+        [
+          6,
+          9,
+          "S"
+        ],
+        [
+          7,
+          9,
+          "K"
+        ],
+        [
+          8,
+          9,
+          "K"
+        ],
+        [
+          9,
+          9,
+          "S"
+        ],
+        [
+          6,
+          10,
+          "K"
+        ],
+        [
+          9,
+          10,
+          "K"
+        ]
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "asset": "emote_7_00",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 1,
+          "asset": "emote_7_01",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 2,
+          "asset": "emote_7_02",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 3,
+          "asset": "emote_7_03",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 4,
+          "asset": "emote_7_04",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 5,
+          "asset": "emote_7_05",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 6,
+          "asset": "emote_7_06",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 7,
+          "asset": "emote_7_07",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 8,
+          "asset": "emote_7_08",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 9,
+          "asset": "emote_7_09",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 10,
+          "asset": "emote_7_10",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 11,
+          "asset": "emote_7_11",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 12,
+          "asset": "emote_7_12",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 13,
+          "asset": "emote_7_13",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 14,
+          "asset": "emote_7_14",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 15,
+          "asset": "emote_7_15",
+          "dy": null,
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "name": "生气",
+      "referenceTile": 8,
+      "feature": [
+        [
+          4,
+          5,
+          "K"
+        ],
+        [
+          5,
+          5,
+          "S"
+        ],
+        [
+          10,
+          5,
+          "S"
+        ],
+        [
+          11,
+          5,
+          "K"
+        ],
+        [
+          4,
+          6,
+          "S"
+        ],
+        [
+          5,
+          6,
+          "K"
+        ],
+        [
+          6,
+          6,
+          "K"
+        ],
+        [
+          9,
+          6,
+          "K"
+        ],
+        [
+          10,
+          6,
+          "K"
+        ],
+        [
+          11,
+          6,
+          "S"
+        ],
+        [
+          5,
+          7,
+          "K"
+        ],
+        [
+          10,
+          7,
+          "K"
+        ],
+        [
+          5,
+          9,
+          "S"
+        ],
+        [
+          6,
+          9,
+          "K"
+        ],
+        [
+          7,
+          9,
+          "K"
+        ],
+        [
+          8,
+          9,
+          "K"
+        ],
+        [
+          9,
+          9,
+          "K"
+        ],
+        [
+          10,
+          9,
+          "S"
+        ],
+        [
+          5,
+          10,
+          "K"
+        ],
+        [
+          10,
+          10,
+          "K"
+        ]
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "asset": "emote_8_00",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 1,
+          "asset": "emote_8_01",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 2,
+          "asset": "emote_8_02",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 3,
+          "asset": "emote_8_03",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 4,
+          "asset": "emote_8_04",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 5,
+          "asset": "emote_8_05",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 6,
+          "asset": "emote_8_06",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 7,
+          "asset": "emote_8_07",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 8,
+          "asset": "emote_8_08",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 9,
+          "asset": "emote_8_09",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 10,
+          "asset": "emote_8_10",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 11,
+          "asset": "emote_8_11",
+          "dy": -1,
+          "duration": 120
+        },
+        {
+          "frame": 12,
+          "asset": "emote_8_12",
+          "dy": 0,
+          "duration": 120
+        },
+        {
+          "frame": 13,
+          "asset": "emote_8_13",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 14,
+          "asset": "emote_8_14",
+          "dy": null,
+          "duration": 120
+        },
+        {
+          "frame": 15,
+          "asset": "emote_8_15",
+          "dy": null,
+          "duration": 120
+        }
+      ]
+    }
+  ]
+}

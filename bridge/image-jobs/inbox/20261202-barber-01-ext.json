@@ -1,0 +1,15 @@
+{
+  "jobId": "20261202-barber-01-ext",
+  "theme": "理发店",
+  "stage": "exterior-scene",
+  "background": "scene",
+  "referenceImages": [
+    "assets/scene-workflow-refs/ext-01-fall.png",
+    "assets/scene-workflow-refs/ext-02-summer.png",
+    "assets/scene-workflow-refs/ext-03-spring.png",
+    "assets/scene-workflow-refs/ext-04-winter.png"
+  ],
+  "prompt": "Generate a cozy top-down 3/4 pixel art barbershop (理发店) exterior diorama strictly matching the exact art style, chunky pixel density, muted Otterisk color palette, dark #2f3b3d outlines, and EXACT compact building scale of the 4 reference images (especially the small shop/house footprint in ext-02-summer.png and ext-01-fall.png). CRITICAL SCALE RULE: The barbershop building MUST be compact like the little house in ext-02-summer.png (taking only about 30%–35% of the island width, NOT half the canvas), with a small door sized for a 16x16 pixel character (about 14–16 true pixels tall). Barbershop details: gabled cozy roof, striped awning over a compact wooden/glass entrance door, a small warm display window, a tiny classic red-white-blue spinning barber pole next to the door, a tiny scissors icon plaque on the facade/roof (icon only, NO text), and a small potted plant, set on a charming square diorama island with dirt/cobble path, grass, and trees like the references. Crisp unblurred square pixels, NO anti-aliasing, NO characters, NO UI overlays, NO date badge, NO watermark.",
+  "outputPath": "bridge/image-jobs/outbox/20261202-barber-01-ext.png",
+  "donePath": "bridge/image-jobs/outbox/20261202-barber-01-ext.done.json"
+}

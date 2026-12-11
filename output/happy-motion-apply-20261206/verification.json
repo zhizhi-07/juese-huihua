@@ -1,0 +1,18 @@
+{
+  "frames": 22,
+  "totalDurationMs": 4100,
+  "twoLayers": [
+    "气泡",
+    "表情"
+  ],
+  "otherContentUnchanged": true,
+  "allFrameCompositesExactToApprovedTrial": true,
+  "editorAtlasExportExact": true,
+  "atlas": [
+    352,
+    16
+  ],
+  "selectedFrame": 4,
+  "selectedLayer": "气泡",
+  "recoveryExtraCopyVerified": true
+}

@@ -1,0 +1,40 @@
+{
+  "input": "C:/Users/Administrator/Desktop/unnamed (2).jpg",
+  "width": 1024,
+  "height": 1024,
+  "raw": {
+    "before": {
+      "near": 40024,
+      "severe": 3026,
+      "max": 85.63877626402657,
+      "mean": 3.4494299494724534
+    },
+    "after": {
+      "near": 40024,
+      "severe": 0,
+      "max": 7.348469228349534,
+      "mean": 2.1757117219720015
+    }
+  },
+  "grid": {
+    "cellW": 4.65,
+    "cellH": 4.65,
+    "offsetX": 0.49,
+    "offsetY": 0.59,
+    "width": 220,
+    "height": 220,
+    "before": {
+      "near": 1481,
+      "severe": 105,
+      "max": 79.01265721389201,
+      "mean": 3.0903202731113697
+    },
+    "after": {
+      "near": 1481,
+      "severe": 0,
+      "max": 6,
+      "mean": 2.0819526818043097
+    }
+  }
+}
+PASS: user JPG raw and identical grid samples have >90% fewer spurious near-color edges; dimensions/alpha retained; source file never written.

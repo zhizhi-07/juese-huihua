@@ -1,0 +1,34 @@
+{
+  "projectId": "scene-1a780be8-8eaf-458c-a512-e461907c5db0",
+  "savedAt": "2026-12-06T07:43:01.058Z",
+  "beforeEtag": "\"edc7bb426bf569a3bb260859078f77c0171b01e849742badce5d81b2b1364351\"",
+  "beforeSha256": "edc7bb426bf569a3bb260859078f77c0171b01e849742badce5d81b2b1364351",
+  "afterEtag": "\"91e9a97e9b48089dd83495e93d38e07576fa028798d3213363e44399958106b1\"",
+  "afterSha256": "91e9a97e9b48089dd83495e93d38e07576fa028798d3213363e44399958106b1",
+  "animatedEmotes": [
+    {
+      "name": "尴尬",
+      "actionName": "出现 · 尴尬滑落冷汗 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "害羞",
+      "actionName": "出现 · 害羞脸红眨眼 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "！",
+      "actionName": "出现 · 感叹号弹跳警示 · 消失",
+      "frameCount": 17,
+      "fps": 8.333333333333334
+    },
+    {
+      "name": "憋不住",
+      "actionName": "出现 · 紧绷发抖滴汗 · 消失",
+      "frameCount": 18,
+      "fps": 8.333333333333334
+    }
+  ]
+}

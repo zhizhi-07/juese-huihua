@@ -1,0 +1,180 @@
+{
+  "trialOnly": true,
+  "projectNotWritten": true,
+  "frames": 22,
+  "frameSize": [
+    16,
+    16
+  ],
+  "layerAtlasSize": [
+    352,
+    16
+  ],
+  "liftedTopY": 0,
+  "restingTopY": 1,
+  "tailBottomYAlways": 15,
+  "lowerShadowPixels": {
+    "raised": 18,
+    "resting": 6
+  },
+  "faceLayerSameAsPreviousTrial": true,
+  "timingSameAsPreviousTrial": true,
+  "allFeaturesInsideLitBubble": true,
+  "allPngReadbacksExact": true,
+  "stats": [
+    {
+      "frame": 0,
+      "raised": false,
+      "lowerShadowPixels": 4,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 1,
+      "raised": false,
+      "lowerShadowPixels": 2,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 2,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 3,
+      "raised": true,
+      "lowerShadowPixels": 18,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 4,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 5,
+      "raised": true,
+      "lowerShadowPixels": 18,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 6,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 7,
+      "raised": true,
+      "lowerShadowPixels": 18,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 8,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 9,
+      "raised": true,
+      "lowerShadowPixels": 18,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 10,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 11,
+      "raised": true,
+      "lowerShadowPixels": 18,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 12,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 13,
+      "raised": true,
+      "lowerShadowPixels": 18,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 14,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 15,
+      "raised": true,
+      "lowerShadowPixels": 18,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 16,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 17,
+      "raised": true,
+      "lowerShadowPixels": 18,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 18,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 19,
+      "raised": false,
+      "lowerShadowPixels": 6,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 20,
+      "raised": false,
+      "lowerShadowPixels": 2,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    },
+    {
+      "frame": 21,
+      "raised": false,
+      "lowerShadowPixels": 4,
+      "expressionUnchanged": true,
+      "featureLayerInsideLitPanel": true
+    }
+  ]
+}

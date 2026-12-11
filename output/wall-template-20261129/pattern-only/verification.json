@@ -1,0 +1,17 @@
+{
+  "saveStatus": 200,
+  "readbackStatus": 200,
+  "exactReadback": true,
+  "unrelatedDataUnchanged": true,
+  "woodMouldingsRemoved": true,
+  "pixelVerification": {
+    "changedPixels": 560,
+    "size": [
+      48,
+      48
+    ],
+    "outsideChanges": 0,
+    "alphaMismatch": 0,
+    "originalEdgeChanges": 0
+  }
+}

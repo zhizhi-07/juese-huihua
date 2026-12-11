@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "file": "js/pixel-import.js",
+      "backup": "pixel-import.js",
+      "before": "04733cee2a398c611fb13e1c4cdec72d29cf1dca78b35f67190ece7e3344e5a6",
+      "after": "2d82d3ff8a5186dc1cf4a52eb171059fbc4ea1b7051cc21553e218f727260333"
+    },
+    {
+      "file": "index.html",
+      "backup": "index.html",
+      "before": "9eea71addf568d3f2a8e89ed7c65f336b9d960b1eec8db85b4e657b2dd1f98ff",
+      "after": "cf26b9a909a3e48a720415308ddeb3055802a6b28533da26f1c5cd7cfbc2cddb"
+    },
+    {
+      "file": "test/palette-detail.cjs",
+      "backup": "palette-detail.cjs",
+      "before": "bfef02202ce85d577b324cfb68ffaded5afcc1ea97f845bf624a9735ad55aa78",
+      "after": "8a993e457409e0c1df163db3f3200093278f9b3ea0a8170534a3065b193f0579"
+    },
+    {
+      "file": "test/palette-smooth.cjs",
+      "backup": "palette-smooth.cjs",
+      "before": "fd89de3c7a5d94ac29e71a3a9be44a51d411bb8d1f9d83069405a2bee4582893",
+      "after": "3d8bcebf8e153c84fb7d95dabd57278cbabc30828a59b90f2d1c8ac1a09349e9"
+    },
+    {
+      "file": "test/palette-smooth-real.cjs",
+      "backup": "palette-smooth-real.cjs",
+      "before": "a9dae17040d070d19767a5fa3f9552ee1020a3957351dac9008552c7a6a89abd",
+      "after": "bee307a1aeb865db7ff1f6eeb76584b8487d376f3f39faeb32440b9afc8aac98"
+    },
+    {
+      "file": "test/palette-smooth-browser.cjs",
+      "backup": "palette-smooth-browser.cjs",
+      "before": "9ff8e4b935d8bc3cfb384e4360319769c4e4815015aa9f12f02b4545b3819d11",
+      "after": "d2218ed04459111e1b45f7b9cc59993e2aca876e7f9b2957fbfa3d8813519ef6"
+    }
+  ],
+  "input": {
+    "path": "C:/Users/Administrator/Desktop/unnamed (2).jpg",
+    "sha256": "139248452cfcc2a35b2841456c3664e07b15b6d7f43430536443b261b7e6e206"
+  },
+  "unchangedRecommendation": "2d962a5df8ff8ecc7d62b4b653b86c1472642df1d3ae96c9045078c6941bb51b",
+  "added": [
+    {
+      "file": "test/palette-strict.cjs",
+      "sha256": "5ad01b4f7230070f8724031df76aa174d65db38249edd29ea1fe1d18da45b3f2"
+    },
+    {
+      "file": "test/palette-strict-real.cjs",
+      "sha256": "771b39c54c435eb543a5a7f41a051425069ed6290259356f1455c6b56675a5ef"
+    },
+    {
+      "file": "test/palette-strict-browser.cjs",
+      "sha256": "3cfd1056e25dc4953f32529ee5772f9ca2be02d1896590dd7c0168548ff62e2b"
+    }
+  ]
+}

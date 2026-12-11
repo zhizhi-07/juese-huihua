@@ -1,0 +1,91 @@
+diff --git a/js/pixel-import.js b/js/pixel-import.js
+index 029f802..6c6bc32 100644
+--- a/js/pixel-import.js
++++ b/js/pixel-import.js
+@@ -1,5 +1,17 @@
+ /* Native image resizing and a small median-cut palette, entirely local. */
+ window.PE=window.PE||{};
++// Otterisk 96 by Otterisk: https://lospec.com/palette-list/otterisk-96
++PE.otterisk96=["2f3b3d","464b4f","5c6163","7b7d77","999991","b5b2ac","d4d0cd","ebf0ee","57483b","6e5f4d","8a7b63","a3987a","bdb395","d6d0b0","614257","7a586a","997482","b39196","c9adab","decbbf","444a66","566178","6c8091","839ea6","99bab5","bed4c8","5e4452","80575b","9e7565","ba9273","d1ae8a","5c4644","785a55","9c756a","b89184","ccad9b","8f3648","b04a58","cc6764","e38674","e8a68e","ebcbbc","8a3c24","9e5333","bd6f42","d48d57","e0ac6c","e8cd97","855c22","9e7a36","ba9745","ccb45c","e3d176","e6dfa1","32571d","4b6c2e","6d8740","8aa355","aabd68","cfd496","255461","346c70","4d8a7e","68a88e","8ac290","b7d9a9","255269","336c7a","438c91","5ba9a4","80c2ac","abdbb8","364996","4761ad","5782ba","709fcf","8cbade","add6e0","46449c","5d59b3","7c75c9","a08fdb","c0aae3","d6caeb","683b8a","864ea6","a46abd","c385d6","d8a3e3","e8c5e6","85347a","a8487f","c4668c","db84a1","e6a3af","ebc7ca"].map(hex=>[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)));
++PE.adaptOtterisk96=function(image){
++  const d=image.data,cache=new Map();
++  for(let i=0;i<d.length;i+=4){
++    if(!d[i+3])continue;
++    const key=(d[i]<<16)|(d[i+1]<<8)|d[i+2];let color=cache.get(key);
++    if(!color){let best=Infinity;for(const rgb of PE.otterisk96){const distance=(rgb[0]-d[i])**2+(rgb[1]-d[i+1])**2+(rgb[2]-d[i+2])**2;if(distance<best){best=distance;color=rgb;}}cache.set(key,color);}
++    d.set(color,i);
++  }
++  return image;
++};
+ PE.quantizeImage=function(image,maxColors){
+   if(!Number.isInteger(maxColors)||(maxColors!==0&&(maxColors<2||maxColors>64)))throw new Error('颜色数量需为 0（保留原色）或 2–64');
+   const histogram=new Map(),d=image.data;
+@@ -66,7 +78,7 @@ PE.imageToPixels=function(image,crop,width,{pixelize=true,colors=0,sampling='nea
+   if(keepSource){width=crop.w;pixelize=false;sampling='nearest';palette='original';preserveThin=false;}
+   const height=Math.max(1,Math.round(crop.h*width/crop.w)),limit=keepSource?16384:512;
+   if(width<1||width>limit||height>limit)throw new Error('输出宽高需要在 1–'+limit+' 像素之间');
+-  if(!['nearest','smooth'].includes(sampling)||!['original','hair-gray','hair-gray-three'].includes(palette))throw new Error('采样方式或色板无效');
++  if(!['nearest','smooth'].includes(sampling)||!['original','otterisk-96','hair-gray','hair-gray-three'].includes(palette))throw new Error('采样方式或色板无效');
+   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+   const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=sampling==='smooth'&&(width!==crop.w||height!==crop.h);ctx.imageSmoothingQuality='high';
+   const source=document.createElement('canvas');source.width=crop.w;source.height=crop.h;
+@@ -89,6 +101,7 @@ PE.imageToPixels=function(image,crop,width,{pixelize=true,colors=0,sampling='nea
+       if(best>=0)pixels.data.set(original.subarray(best,best+4),i);
+     }
+   }
++  if(palette==='otterisk-96')return PE.adaptOtterisk96(pixels);
+   if(palette==='hair-gray')return PE.hairGrayImage(pixels);
+   if(palette==='hair-gray-three')return PE.hairThreeGrayImage(pixels);
+   return pixelize?PE.quantizeImage(pixels,colors):pixels;
+@@ -222,10 +235,10 @@ document.addEventListener('DOMContentLoaded',()=>{
+     <div class="pixel-import-controls"><label><span data-width-label>像素宽度</span> <input type="number" min="1" max="512" value="32" aria-label="像素宽度"></label><button type="button" data-fit class="studio-button">适合当前画布</button>
+     <label><input type="checkbox" data-pixel>转成像素图</label><label>颜色 <select data-colors aria-label="颜色数量"><option value="0" selected>保留原图颜色</option><option>8</option><option>16</option><option>32</option><option>64</option></select></label>
+     <label>缩小方式 <select data-sampling aria-label="缩小方式"><option value="nearest">最近邻（保留像素形状）</option><option value="smooth">平滑缩小（照片 / 大图）</option></select></label>
+-    <label>色板 <select data-palette aria-label="输出色板"><option value="original">原色</option><option value="hair-gray">灰色去色（保留阴影）</option><option value="hair-gray-three">头发规则灰色（三色）</option></select></label></div>
++    <button type="button" data-adapt class="studio-button">自适应色板 · Otterisk 96</button><label>色板 <select data-palette aria-label="输出色板"><option value="original">原色</option><option value="otterisk-96">自适应 Otterisk 96 色卡</option><option value="hair-gray">灰色去色（保留阴影）</option><option value="hair-gray-three">头发规则灰色（三色）</option></select></label></div>
+     <div class="pixel-import-controls"><button type="button" data-flip-x class="studio-button" aria-pressed="false">水平翻转</button><button type="button" data-flip-y class="studio-button" aria-pressed="false">上下翻转</button><label><input type="checkbox" data-thin aria-label="保细线轮廓">保细线轮廓（可能增粗，默认关闭）</label><button type="button" data-photo class="studio-button">原图缩放（不做像素化）</button></div>
+     <div class="pixel-import-controls"><label><input type="checkbox" data-key>按颜色抠图</label><input type="color" data-key-color value="#303030" aria-label="抠除颜色"><button type="button" data-pick class="studio-button" aria-pressed="false">从原图取色</button><label>容差 <input type="number" data-tolerance value="32" min="0" max="255" aria-label="抠图容差"></label><label><input type="checkbox" data-neutral>只抠灰黑</label><button type="button" data-black class="studio-button">去黑色人形</button></div>
+-    <p>灰色去色：按原图亮度转灰，保留高光、阴影、深色描边与透明度，不限制为三色。头发规则灰色（三色）：描边 #777777 · 阴影 #B2B2B2 · 底色 #D1D1D1。裁框可拖出原图，外部留透明边；高清素材可用原图缩放保留半透明，不减色。预览不改原文件。</p>
++    <p>自适应色板：将每种颜色匹配到 Otterisk 96 中最接近的 RGB 色，保留透明度；点击上方按钮启用，原文件不变。原样1:1和高清原图模式不改色。<a href="https://lospec.com/palette-list/otterisk-96" target="_blank" rel="noopener noreferrer">色卡来源：Otterisk / Lospec</a>。</p><p>灰色去色：按原图亮度转灰，保留高光、阴影、深色描边与透明度，不限制为三色。头发规则灰色（三色）：描边 #777777 · 阴影 #B2B2B2 · 底色 #D1D1D1。裁框可拖出原图，外部留透明边；高清素材可用原图缩放保留半透明，不减色。预览不改原文件。</p>
+     <p>原样放进画布：裁框里的像素原封不动复制进来，不缩放、不量化颜色、不改色板，原图 24 × 16 放进来就是 24 × 16。纯像素图（自己画的、Aseprite 导出的）选这个就行，只有照片或大图才需要取消勾选改用缩放。</p>
+     <p data-status aria-live="polite">选择图片后可框选局部，再调整尺寸和颜色。</p><div class="image-import-actions"><button type="button" data-place class="studio-button save-primary" disabled>放到当前画布</button><button type="button" data-import class="studio-button" disabled>新建独立素材</button></div>
+     <p>放入后拖动图片移动，拖动右下角白色方块等比缩放。取消选中后，用“移动 / 缩放”点回图片；方向键微调，Ctrl+Z 撤销。</p>`;
+@@ -272,7 +285,7 @@ document.addEventListener('DOMContentLoaded',()=>{
+       preview.width=pixels.width;preview.height=pixels.height;preview.getContext('2d').putImageData(pixels,0,0);
+       submit.textContent=exactMode?'新建独立素材（'+pixels.width+' × '+pixels.height+' 原像素）':'新建独立素材';
+       const f=app.project.getCurrentFrame(),fits=f&&!f.locked&&w<=f.width&&h<=f.height;
+-      const size=exactMode?'原像素 '+pixels.width+' × '+pixels.height+' 原样放入 · 不缩放、不减色、不改色板':hd.checked?'高清原图 '+pixels.width+' × '+pixels.height+' 像素保持不变 · 放置 '+w+' × '+h+' 画布单位':'裁选 '+crop.w+' × '+crop.h+' → '+pixels.width+' × '+pixels.height+' 像素'+(palette.value==='hair-gray'?' · 灰色去色，保留阴影':palette.value==='hair-gray-three'?' · 头发三色灰':pixelize.checked&&Number(colors.value)?' · 最多 '+colors.value+' 色':' · 保留原图颜色');
++      const size=exactMode?'原像素 '+pixels.width+' × '+pixels.height+' 原样放入 · 不缩放、不减色、不改色板':hd.checked?'高清原图 '+pixels.width+' × '+pixels.height+' 像素保持不变 · 放置 '+w+' × '+h+' 画布单位':'裁选 '+crop.w+' × '+crop.h+' → '+pixels.width+' × '+pixels.height+' 像素'+(palette.value==='otterisk-96'?' · 已自适应 Otterisk 96 色卡':palette.value==='hair-gray'?' · 灰色去色，保留阴影':palette.value==='hair-gray-three'?' · 头发三色灰':pixelize.checked&&Number(colors.value)?' · 最多 '+colors.value+' 色':' · 保留原图颜色');
+       status.textContent=size+(key.checked&&!exactMode?' · 已抠色':'')+(fits?'':exactMode?'；比当前画布 '+(f?f.width+' × '+f.height:'')+' 大：可点「新建独立素材」按原像素存成一张，或取消勾选改用缩放':'；比当前画布大，可点“适合当前画布”或新建独立素材');
+       submit.disabled=false;place.disabled=!fits;
+     }catch(error){status.textContent=error.message;}
+@@ -330,6 +343,7 @@ document.addEventListener('DOMContentLoaded',()=>{
+   file.onchange=()=>{loadImageFile(file.files[0]);file.value='';};
+   width.oninput=colors.onchange=sampling.onchange=pixelize.onchange=render;
+   hd.onchange=()=>{if(hd.checked){exact.checked=false;rememberExact();pixelize.checked=false;colors.value='0';palette.value='original';sampling.value='nearest';thin.checked=false;}render();};
++  dialog.querySelector('[data-adapt]').onclick=()=>{const wasOriginal=exact.checked||hd.checked;exact.checked=false;rememberExact();hd.checked=false;if(wasOriginal&&crop)width.value=Math.min(512,crop.w);palette.value='otterisk-96';render();};
+   palette.onchange=key.onchange=keyColor.oninput=tolerance.oninput=neutral.onchange=render;
+   place.onclick=()=>{try{if(!pixels)return;PE.addImageLayer(app,pixels,filename);dialog.close();}catch(error){status.textContent=error.message;}};
+   submit.onclick=async()=>{
+diff --git a/test/image-import.cjs b/test/image-import.cjs
+index 44bf374..966b38a 100644
+--- a/test/image-import.cjs
++++ b/test/image-import.cjs
+@@ -44,3 +44,17 @@ assert(tools.nudgeSelection(1,0));assert.deepEqual([...layer.getFrameData('0_0_0
+ const count=p.layers.length;p.getCurrentFrame().addLockedRegion(3,2,1,1);assert.throws(()=>PE.addImageLayer(app,pixels,'protected'),/保护区域/);assert.equal(p.layers.length,count);p.getCurrentFrame().lockedRegions=[];assert.throws(()=>PE.addImageLayer(app,new ImageData(9,9),'large'),/比当前画布大/);assert.equal(p.layers.length,count);
+ const exporter=new PE.ExportManager();exporter.init(p,cm);exporter.exportProject(false).text().then(text=>{const saved=JSON.parse(text);assert.equal(saved.layers.at(-1).name,'导入 · blue crop');assert(saved.layers.at(-1).frameData['0_0_0'].dataURL.startsWith('data:image/png'));console.log('PASS: exact crop and transparency; distinct resizing modes; bounds; non-destructive placement; drag/nudge; undo/redo; locked-region rejection; saved PNG pixels.');}).catch(error=>{console.error(error);process.exitCode=1;});
+ 
++
++assert.equal(PE.otterisk96.length,96);
++const fixedColors=new Set(PE.otterisk96.map(c=>c.join(',')));
++assert.equal(fixedColors.size,96);
++const allColors={data:new Uint8ClampedArray(96*4)};
++PE.otterisk96.forEach((c,i)=>allColors.data.set([...c,128],i*4));
++const paletteBefore=allColors.data.slice();PE.adaptOtterisk96(allColors);assert.deepEqual(allColors.data,paletteBefore,'palette colors and alpha stay exact');
++const arbitrary={data:new Uint8ClampedArray([255,0,0,64,0,255,0,255,17,23,99,0])};PE.adaptOtterisk96(arbitrary);
++assert(fixedColors.has([...arbitrary.data.slice(0,3)].join(',')));assert.equal(arbitrary.data[3],64);assert.equal(arbitrary.data[7],255);assert.deepEqual([...arbitrary.data.slice(8)],[17,23,99,0]);
++const adapted=PE.imageToPixels(gradient,{x:0,y:0,w:32,h:1},32,{palette:'otterisk-96',colors:8});
++for(let i=0;i<adapted.data.length;i+=4)assert(fixedColors.has([...adapted.data.slice(i,i+3)].join(',')));
++const exactOriginal=PE.imageToPixels(gradient,{x:0,y:0,w:32,h:1},32,{palette:'otterisk-96',keepSource:true});assert.deepEqual(exactOriginal.data,preserved.data,'keep-source bypasses adaptation');
++console.log('PASS: Otterisk 96 membership, exact colors, alpha, transparency, conversion and keep-source bypass');
++

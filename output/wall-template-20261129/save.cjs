@@ -1,0 +1,22 @@
+const fs=require('fs'),assert=require('assert/strict'),crypto=require('crypto');
+const d=__dirname,id='scene-284b6a89-1371-49ab-a14c-b264a80c0e7c';
+const url=n=>'data:image/png;base64,'+fs.readFileSync(d+'/out/sprites/'+n+'.png').toString('base64');
+(async()=>{
+ const v=JSON.parse(fs.readFileSync(d+'/pixel-verification.json','utf8').replace(/^\uFEFF/,''));
+ assert.equal(v.alphaMismatch+v.outsideChanges+v.originalEdgeChanges,0);
+ const before=JSON.parse(fs.readFileSync(d+'/before.json','utf8')),p=structuredClone(before),si=p.spriteSheets.length,li=p.layers.length;
+ p.spriteSheets.push({name:'墙面 · 奶油竖纹暖木线',frameWidth:48,frameHeight:48,columns:1,rows:1,spacingX:0,spacingY:0,offsetX:0,offsetY:0,fps:8,imageDataURL:url('wall'),actions:[{name:'墙面',direction:'none',frames:[{sheetIndex:si,sourceX:0,sourceY:0,width:48,height:48,duration:0}]}]});
+ [['墙纸 · 奶油竖纹','01-wallpaper'],['木线 · 顶线与下沿','02-timber-mouldings'],['投影 · 保留模板','03-original-shadow']].forEach(([name,file])=>p.layers.push({name,sheetIndex:si,parent:null,visible:true,locked:false,opacity:1,frameData:{[`${si}_0_0`]:{width:48,height:48,dataURL:url('wall/'+file)}}}));
+ p.currentSheetIndex=si;p.currentActionIndex=0;p.currentFrameIndex=0;p.currentLayerIndex=li;
+ fs.writeFileSync(d+'/candidate.json',JSON.stringify(p));
+ const r=await fetch('http://127.0.0.1:8765/api/project?id='+id,{method:'PUT',headers:{'Content-Type':'application/json','X-Pixel-Editor':'1','If-Match':fs.readFileSync(d+'/before.etag','utf8')},body:JSON.stringify(p)});
+ const result=await r.text();fs.writeFileSync(d+'/save-response.json',JSON.stringify({status:r.status,body:result},null,2));if(!r.ok)throw Error(r.status+' '+result);
+ const rr=await fetch('http://127.0.0.1:8765/api/project?id='+id),raw=Buffer.from(await rr.arrayBuffer());assert.equal(rr.status,200);
+ fs.writeFileSync(d+'/readback.json',raw);fs.writeFileSync(d+'/saved.etag',rr.headers.get('etag'));
+ const q=JSON.parse(raw);
+ assert.deepEqual(q,p);assert.deepEqual(q.spriteSheets.slice(0,si),before.spriteSheets);assert.deepEqual(q.layers.slice(0,li),before.layers);
+ fs.writeFileSync(d+'/wall-readback.png',Buffer.from(q.spriteSheets[si].imageDataURL.split(',')[1],'base64'));
+ assert.deepEqual(fs.readFileSync(d+'/wall-readback.png'),fs.readFileSync(d+'/out/sprites/wall.png'));
+ const check={saveStatus:r.status,readbackStatus:rr.status,newSheet:si,size:[48,48],newLayers:3,originalSheetsUnchanged:true,originalLayersUnchanged:true,exactReadbackMatch:true,pixelVerification:v,readbackSHA256:crypto.createHash('sha256').update(raw).digest('hex'),etag:rr.headers.get('etag')};
+ fs.writeFileSync(d+'/verification.json',JSON.stringify(check,null,2));console.log(check);
+})();

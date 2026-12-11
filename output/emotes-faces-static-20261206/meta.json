@@ -1,0 +1,147 @@
+{
+  "etag": "\"289512f06e298fbb4698dad63dd51052bac7f8e17d9e3ef4bd5ef01ecee33d5f\"",
+  "sha256": "289512f06e298fbb4698dad63dd51052bac7f8e17d9e3ef4bd5ef01ecee33d5f",
+  "fetchedAt": "2026-12-06T04:40:43.680Z",
+  "additions": [
+    {
+      "name": "求饶",
+      "si": 109,
+      "li": 223,
+      "ei": 224,
+      "nonZeroPixels": 28
+    },
+    {
+      "name": "憋哭",
+      "si": 110,
+      "li": 225,
+      "ei": 226,
+      "nonZeroPixels": 28
+    },
+    {
+      "name": "撒娇",
+      "si": 111,
+      "li": 227,
+      "ei": 228,
+      "nonZeroPixels": 22
+    },
+    {
+      "name": "憨笑",
+      "si": 112,
+      "li": 229,
+      "ei": 230,
+      "nonZeroPixels": 32
+    },
+    {
+      "name": "狂喜",
+      "si": 113,
+      "li": 231,
+      "ei": 232,
+      "nonZeroPixels": 42
+    },
+    {
+      "name": "滑稽",
+      "si": 114,
+      "li": 233,
+      "ei": 234,
+      "nonZeroPixels": 32
+    },
+    {
+      "name": "怀疑",
+      "si": 115,
+      "li": 235,
+      "ei": 236,
+      "nonZeroPixels": 28
+    },
+    {
+      "name": "疑惑",
+      "si": 116,
+      "li": 237,
+      "ei": 238,
+      "nonZeroPixels": 14
+    },
+    {
+      "name": "心虚",
+      "si": 117,
+      "li": 239,
+      "ei": 240,
+      "nonZeroPixels": 20
+    },
+    {
+      "name": "无奈",
+      "si": 118,
+      "li": 241,
+      "ei": 242,
+      "nonZeroPixels": 19
+    },
+    {
+      "name": "打哈欠",
+      "si": 119,
+      "li": 243,
+      "ei": 244,
+      "nonZeroPixels": 20
+    },
+    {
+      "name": "慌张",
+      "si": 120,
+      "li": 245,
+      "ei": 246,
+      "nonZeroPixels": 34
+    },
+    {
+      "name": "惊恐",
+      "si": 121,
+      "li": 247,
+      "ei": 248,
+      "nonZeroPixels": 52
+    },
+    {
+      "name": "崩溃",
+      "si": 122,
+      "li": 249,
+      "ei": 250,
+      "nonZeroPixels": 28
+    },
+    {
+      "name": "傲娇",
+      "si": 123,
+      "li": 251,
+      "ei": 252,
+      "nonZeroPixels": 18
+    },
+    {
+      "name": "装傻",
+      "si": 124,
+      "li": 253,
+      "ei": 254,
+      "nonZeroPixels": 12
+    },
+    {
+      "name": "忍笑",
+      "si": 125,
+      "li": 255,
+      "ei": 256,
+      "nonZeroPixels": 22
+    },
+    {
+      "name": "惊呆",
+      "si": 126,
+      "li": 257,
+      "ei": 258,
+      "nonZeroPixels": 22
+    },
+    {
+      "name": "阴险",
+      "si": 127,
+      "li": 259,
+      "ei": 260,
+      "nonZeroPixels": 19
+    }
+  ],
+  "pendingNotSavedDueTo128Cap": [
+    "叹气",
+    "忍痛",
+    "不屑",
+    "迷茫",
+    "沉默"
+  ]
+}

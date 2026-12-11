@@ -1,0 +1,62 @@
+{
+  "etag": "\"fbca0802d18b42af0a22357d7996978bebf337e326fef26314659fd5a44e108b\"",
+  "sha256": "fbca0802d18b42af0a22357d7996978bebf337e326fef26314659fd5a44e108b",
+  "additions": [
+    {
+      "name": "好笑",
+      "si": 11,
+      "li": 21,
+      "ei": 22,
+      "asset": "static_0"
+    },
+    {
+      "name": "偷笑",
+      "si": 12,
+      "li": 23,
+      "ei": 24,
+      "asset": "static_1"
+    },
+    {
+      "name": "得意",
+      "si": 13,
+      "li": 25,
+      "ei": 26,
+      "asset": "static_2"
+    },
+    {
+      "name": "骄傲",
+      "si": 14,
+      "li": 27,
+      "ei": 28,
+      "asset": "static_3"
+    },
+    {
+      "name": "期待",
+      "si": 15,
+      "li": 29,
+      "ei": 30,
+      "asset": "static_4"
+    },
+    {
+      "name": "感动",
+      "si": 16,
+      "li": 31,
+      "ei": 32,
+      "asset": "static_5"
+    },
+    {
+      "name": "安心",
+      "si": 17,
+      "li": 33,
+      "ei": 34,
+      "asset": "static_6"
+    },
+    {
+      "name": "灵感",
+      "si": 18,
+      "li": 35,
+      "ei": 36,
+      "asset": "static_7"
+    }
+  ]
+}
